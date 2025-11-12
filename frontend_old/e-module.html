@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Module - Sikabayan</title>
+
+    <!-- Fonts -->
+    <link rel="preload" href="./img/logo-sikabayan.png?v=1.2.0" as="image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --secondary: #1a7a85;
+        --text-color: #fff;
+        --text-secondary: #ccc;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.95);
+        --border-color: #21646e;
+      }
+
+      [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: rgba(0, 0, 0, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+      }
+    </style>
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="./css/style.css?v=1.2.0" />
+
+    <!-- Auth System -->
+    <script src="./js/auth-system.js?v=1.3.0"></script>
+
+    <!-- Session Manager (Universal) -->
+    <script src="./js/session-manager.js?v=1.0.0"></script>
+  </head>
+
+  <body>
+    <!-- Nav bar start -->
+    <nav class="navbar">
+      <a href="index.html" class="navbar-logo">
+        <img
+          src="./img/logo-sikabayan.png?v=1.2.0"
+          alt="Logo Sikabayan"
+          loading="eager"
+          style="height: 40px; margin-right: 10px"
+        />
+      </a>
+
+      <div class="navbar-nav" style="display: none">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+
+        <!-- User Menu -->
+        <div class="user-menu" id="userMenu" style="display: none">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="#"
+          class="login-btn"
+          id="loginBtn"
+          onclick="openLoginModal(); return false;"
+          >Masuk</a
+        >
+        <a href="#" id="hamburger-menu" style="display: none"
+          ><i data-feather="menu"></i
+        ></a>
+      </div>
+    </nav>
+    <!-- Nav bar end -->
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Hamburger Toggle Button -->
+      <div class="sidebar-toggle-container">
+        <button
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Toggle sidebar"
+        >
+          <i data-feather="menu"></i>
+          <span class="menu-text">Menu</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a
+          href="index.html"
+          class="sidebar-link"
+          data-lang="nav.home"
+          data-tooltip="Beranda"
+        >
+          <i data-feather="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a
+          href="e-module.html"
+          class="sidebar-link active"
+          data-tooltip="E Module"
+        >
+          <i data-feather="book-open"></i>
+          <span>E Module</span>
+        </a>
+        <a href="games.html" class="sidebar-link" data-tooltip="Games">
+          <i data-feather="target"></i>
+          <span>Games</span>
+        </a>
+        <a
+          href="buku-digital.html"
+          class="sidebar-link"
+          data-tooltip="Story Book"
+        >
+          <i data-feather="book"></i>
+          <span>Story Book</span>
+        </a>
+        <a
+          href="portopolio.html"
+          class="sidebar-link"
+          data-tooltip="Portopolio"
+        >
+          <i data-feather="briefcase"></i>
+          <span>Portopolio</span>
+        </a>
+        <a
+          href="translator.html"
+          class="sidebar-link"
+          data-tooltip="Translator"
+        >
+          <i data-feather="type"></i>
+          <span>Translator</span>
+        </a>
+        <!-- Progress Report - Commented for now -->
+        <!-- <a
+          href="progress.html"
+          class="sidebar-link"
+          data-tooltip="Progress Report"
+        >
+          <i data-feather="trending-up"></i>
+          <span>Progress Report</span>
+        </a> -->
+      </nav>
+    </aside>
+
+    <!-- Main Content Start -->
+    <section
+      class="materi-section main-content-with-sidebar"
+      style="margin-top: 8rem; min-height: 80vh"
+    >
+      <div
+        class="container"
+        style="max-width: 1400px; margin: 0 auto; padding: 0 2rem"
+      >
+        <!-- Header Card -->
+        <div
+          class="section-header"
+          style="
+            text-align: center;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+          "
+        >
+          <div
+            style="
+              background: linear-gradient(135deg, #2093a4, #16a085);
+              border-radius: 20px;
+              padding: 2rem 3rem;
+              box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+              max-width: 1100px;
+              width: 100%;
+            "
+          >
+            <h1
+              style="
+                font-size: 2.5rem;
+                margin: 0;
+                color: white;
+                font-weight: 700;
+                letter-spacing: 1px;
+                line-height: 1.2;
+                white-space: nowrap;
+              "
+            >
+              MARI MENGENAL AKSARA SUNDA MELALUI E-MODULE
+            </h1>
+          </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div
+          class="filter-section"
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            width: 100%;
+          "
+        >
+          <select
+            id="babFilter"
+            style="
+              padding: 0.8rem 3rem 0.8rem 1.5rem;
+              border-radius: 25px;
+              border: 2px solid var(--primary);
+              background: white;
+              color: var(--text-color);
+              font-size: 1rem;
+              cursor: pointer;
+              min-width: 250px;
+              appearance: none;
+              -webkit-appearance: none;
+              -moz-appearance: none;
+              background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%232093a4%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e');
+              background-repeat: no-repeat;
+              background-position: right 1rem center;
+              background-size: 20px;
+            "
+          >
+            <option value="">Pilih BAB</option>
+            <option value="1">BAB 1 - Sejarah</option>
+            <option value="2">BAB 2 - Pengenalan Aksara</option>
+            <option value="3">BAB 3 - Pengenalan Kata</option>
+            <option value="4">BAB 4 - Pengenalan Angka</option>
+            <option value="5">BAB 5 - Latihan Membaca</option>
+            <option value="6">BAB 6 - Kartu Kata</option>
+          </select>
+        </div>
+
+        <!-- Cards Container -->
+        <div style="display: flex; justify-content: center; width: 100%">
+          <div
+            class="materi-grid"
+            id="materiGrid"
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: center;
+              gap: 2rem;
+              padding: 1rem;
+              max-width: 1200px;
+            "
+          >
+            <!-- Cards will be generated dynamically by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Main Content End -->
+
+    <!-- Footer Start -->
+    <footer>
+      <div class="links">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#contact">Kontak</a>
+      </div>
+      <div class="credit">
+        <p>Created by <a href="">Sikabayan</a> | &copy; 2025.</p>
+      </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Custom CSS for hover effects -->
+    <style>
+      .module-card {
+        width: 300px;
+        flex-shrink: 0;
+      }
+
+      .module-card:not(.locked):hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-module:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .module-card.locked {
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 1200px) {
+        .section-header h1 {
+          font-size: 2rem !important;
+          white-space: normal !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .section-header h1 {
+          font-size: 1.5rem !important;
+          letter-spacing: 0.5px !important;
+          white-space: normal !important;
+        }
+
+        .section-header > div {
+          padding: 1.5rem 2rem !important;
+          max-width: 95% !important;
+        }
+
+        .container {
+          padding: 0 1rem !important;
+        }
+
+        .module-card {
+          width: 100%;
+          max-width: 350px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .section-header h1 {
+          font-size: 1.2rem !important;
+          white-space: normal !important;
+        }
+
+        .section-header > div {
+          padding: 1.2rem 1.5rem !important;
+        }
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Sidebar Toggle Button */
+      .sidebar-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--card-bg) 0%,
+          rgba(32, 147, 164, 0.1) 100%
+        );
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        gap: 0.75rem;
+      }
+
+      .sidebar-toggle-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .sidebar-toggle-btn:hover::before {
+        opacity: 1;
+      }
+
+      .sidebar-toggle-btn:hover {
+        color: white;
+        transform: translateX(4px);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+        border-color: var(--primary);
+      }
+
+      .sidebar-toggle-btn:active {
+        transform: scale(0.98);
+      }
+
+      .sidebar-toggle-btn i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-toggle-btn .menu-text {
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-toggle-btn:hover i {
+        transform: rotate(180deg);
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background: linear-gradient(
+          135deg,
+          var(--navbar-bg) 0%,
+          rgba(32, 147, 164, 0.05) 100%
+        );
+        border-right: 1px solid var(--border-color);
+        z-index: 999;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        backdrop-filter: blur(10px);
+        box-shadow: 2px 0 20px rgba(32, 147, 164, 0.1);
+      }
+
+      .sidebar-toggle-container {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1rem;
+        right: 1rem;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border-color),
+          transparent
+        );
+        margin-bottom: 1rem;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 1.5rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border-left: 4px solid transparent;
+        margin: 0.3rem 0.5rem;
+        border-radius: 0 1rem 1rem 0;
+        position: relative;
+        font-weight: 500;
+        overflow: hidden;
+      }
+
+      .sidebar-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: -1;
+      }
+
+      .sidebar-link::after {
+        content: "";
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 6px;
+        height: 6px;
+        border: 2px solid transparent;
+        border-right-color: var(--primary);
+        border-bottom-color: var(--primary);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-link:hover::before {
+        width: 100%;
+      }
+
+      .sidebar-link:hover::after {
+        opacity: 0;
+        transform: translateY(-50%) translateX(5px) rotate(45deg);
+      }
+
+      .sidebar-link:hover {
+        color: white;
+        transform: translateX(8px);
+        border-left-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+      }
+
+      .sidebar-link.active {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        border-left-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 30px rgba(32, 147, 164, 0.4);
+        transform: translateX(5px);
+      }
+
+      .sidebar-link.active::before {
+        width: 100%;
+      }
+
+      .sidebar-link.active::after {
+        opacity: 1;
+        border-right-color: white;
+        border-bottom-color: white;
+      }
+
+      .sidebar-link i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-link:hover i {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .sidebar-link.active i {
+        transform: scale(1.1);
+      }
+
+      .sidebar-link span {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .sidebar-link:hover span,
+      .sidebar-link.active span {
+        font-weight: 600;
+      }
+
+      /* Collapsed Sidebar Styles */
+      .sidebar.collapsed {
+        width: 70px;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container {
+        padding: 0.5rem;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container .sidebar-toggle-btn {
+        justify-content: center;
+        padding: 0.75rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-btn .menu-text {
+        opacity: 0;
+        width: 0;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link {
+        padding: 1.2rem 1rem;
+        justify-content: center;
+        border-radius: 0.5rem;
+        margin: 0.3rem 0.5rem;
+        border-left: none;
+        position: relative;
+      }
+
+      .sidebar.collapsed .sidebar-link span {
+        opacity: 0;
+        transform: translateX(-20px);
+        pointer-events: none;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link::after {
+        display: none;
+      }
+
+      /* Tooltip for collapsed sidebar */
+      .sidebar.collapsed .sidebar-link:hover::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 1000;
+        margin-left: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar.collapsed .sidebar-link:hover::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-8px);
+        border: 4px solid transparent;
+        border-right-color: var(--primary);
+        z-index: 1000;
+      }
+
+      /* Sidebar Mobile Styles */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 300px;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+      }
+    </style>
+
+    <!-- Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Theme Manager -->
+    <script src="./js/theme.js?v=1.2.0"></script>
+
+    <!-- Main Script -->
+    <script src="./js/script.js?v=1.2.0"></script>
+
+    <!-- Dynamic Module Loading Script -->
+    <script>
+      // Module data with latihan links and PDF files
+      const modules = [
+        {
+          id: 1,
+          title: "BAB 1 - Sejarah",
+          description: "Mengenal sejarah tentang aksara sunda",
+          icon: "📖",
+          pdfFile: "e-module/emodule-bab1.pdf",
+          latihanLink: "./emodule-latihan/emodule-bab1.html",
+          type: "module",
+        },
+        {
+          id: 2,
+          title: "BAB 2 - Pengenalan Aksara",
+          description: "Mengenalkan cara membaca aksara sunda",
+          icon: "✍️",
+          pdfFile: "e-module/emodule-bab2.pdf",
+          latihanLink: "./emodule-latihan/emodule-bab2.html",
+          type: "module",
+        },
+        {
+          id: 3,
+          title: "BAB 3 - Pengenalan Kata",
+          description: "Mengenalkan cara membaca kata aksara sunda",
+          icon: "📝",
+          pdfFile: "e-module/emodule-bab3.pdf",
+          latihanLink: "./emodule-latihan/emodule-bab3.html",
+          type: "module",
+        },
+        {
+          id: 4,
+          title: "BAB 4 - Pengenalan Angka",
+          description: "Mengenalkan cara membaca angka aksara sunda",
+          icon: "🔢",
+          pdfFile: "e-module/emodule-bab4.pdf",
+          latihanLink: "./emodule-latihan/emodule-bab4.html",
+          type: "module",
+        },
+        {
+          id: 5,
+          title: "BAB 5 - Latihan membaca",
+          description: "Mulai latihan baca aksara sunda",
+          icon: "📚",
+          pdfFile: "e-module/emodule-bab5.pdf",
+          latihanLink: "./emodule-latihan/emodule-bab5.html",
+          type: "module",
+        },
+        {
+          id: 6,
+          title: "BAB 6 - Kartu Kata",
+          description: "Mengenalkan berbagai kata aksara sunda",
+          icon: "🎴",
+          pdfFile: "e-module/emodule-bab6.pdf",
+          latihanLink: "./emodule-latihan/emodule-bab6.html",
+          type: "module",
+        },
+      ];
+
+      // Store module progress from database
+      let moduleProgress = {};
+
+      // Fetch module progress from database
+      async function fetchModuleProgress() {
+        try {
+          const response = await fetch("../api/get-emodule-progress.php", {
+            method: "GET",
+            credentials: "include",
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            // Convert array to object keyed by chapter_number (1-6)
+            moduleProgress = {};
+            result.data.forEach((item) => {
+              // Map chapter data to moduleProgress using chapter_number as key
+              moduleProgress[item.chapter_number] = {
+                id: item.id,
+                chapter_id: item.id,
+                chapter_number: item.chapter_number,
+                title: item.title,
+                unlocked: item.unlocked,
+                completed: item.completed,
+                score: item.quiz_score || 0,
+                best_score: item.best_quiz_score || 0,
+                can_proceed: item.can_proceed,
+                attempts: item.quiz_attempts || 0,
+                progress_percentage: item.progress_percentage || 0,
+                status: item.status,
+              };
+            });
+            console.log(
+              "✅ Module progress loaded from database:",
+              moduleProgress
+            );
+          } else {
+            console.error("❌ Failed to load progress:", result.message);
+            // Fallback: Chapter 1 unlocked
+            moduleProgress = {
+              1: {
+                chapter_number: 1,
+                unlocked: true,
+                completed: false,
+                score: 0,
+                best_score: 0,
+                can_proceed: false,
+                attempts: 0,
+              },
+            };
+          }
+        } catch (error) {
+          console.error("❌ Error loading module progress:", error);
+          // Fallback: Chapter 1 unlocked
+          moduleProgress = {
+            1: {
+              chapter_number: 1,
+              unlocked: true,
+              completed: false,
+              score: 0,
+              best_score: 0,
+              can_proceed: false,
+              attempts: 0,
+            },
+          };
+        }
+      }
+
+      // Check if module is unlocked
+      function isModuleUnlocked(moduleId) {
+        return moduleProgress[moduleId]?.unlocked || false;
+      }
+
+      // Get module status
+      function getModuleStatus(moduleId) {
+        const progress = moduleProgress[moduleId];
+        if (!progress)
+          return {
+            unlocked: false,
+            completed: false,
+            score: 0,
+            canProceed: false,
+          };
+
+        return {
+          unlocked: progress.unlocked,
+          completed: progress.completed,
+          score: progress.best_score || 0,
+          canProceed: progress.can_proceed || false,
+          attempts: progress.attempts || 0,
+        };
+      }
+
+      // Create module card HTML
+      function createModuleCard(module) {
+        const status = getModuleStatus(module.id);
+        const unlocked = status.unlocked;
+        const completed = status.completed;
+        const score = status.score;
+        const canProceed = status.canProceed;
+
+        const cardDiv = document.createElement("div");
+        cardDiv.className = `module-card ${!unlocked ? "locked" : ""}`;
+        cardDiv.dataset.bab = module.id;
+        cardDiv.style.cssText = `
+          background: linear-gradient(135deg, ${
+            unlocked ? "#2093a4, #16a085" : "#6c757d, #5a6268"
+          });
+          border-radius: 20px;
+          padding: 2rem;
+          position: relative;
+          color: white;
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          transition: transform 0.3s ease;
+          ${!unlocked ? "opacity: 0.7;" : ""}
+        `;
+
+        let cardHTML = "";
+
+        if (!unlocked) {
+          cardHTML += `
+            <div class="lock-overlay" style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              background: rgba(0, 0, 0, 0.4);
+              border-radius: 20px;
+              backdrop-filter: blur(2px);
+              z-index: 10;
+            ">
+              <div style="font-size: 3rem; margin-bottom: 1rem">🔒</div>
+              <p style="font-size: 0.9rem; text-align: center">
+                Selesaikan latihan BAB sebelumnya<br/>dengan nilai minimal 70
+              </p>
+            </div>
+          `;
+        }
+
+        cardHTML += `
+          <div class="module-icon" style="
+            background: rgba(255, 255, 255, 0.2);
+            width: 80px;
+            height: 80px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+          ">
+            ${module.icon}
+          </div>
+          <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem">
+            ${module.title}${completed ? " ✓" : ""}
+          </h3>
+          <p style="opacity: 0.9; margin-bottom: 1rem; line-height: 1.6">
+            ${module.description}
+          </p>
+        `;
+
+        // Show score if unlocked
+        if (unlocked && score > 0) {
+          const scoreColor = score >= 70 ? "#4CAF50" : "#FF9800";
+          cardHTML += `
+            <div style="
+              background: rgba(255,255,255,0.2);
+              padding: 0.5rem 1rem;
+              border-radius: 15px;
+              margin-bottom: 1rem;
+              display: inline-block;
+            ">
+              <span style="font-size: 0.9rem; opacity: 0.9">Nilai Terbaik:</span>
+              <span style="font-size: 1.3rem; font-weight: 700; margin-left: 0.5rem; color: ${scoreColor}">
+                ${score}/100
+              </span>
+            </div>
+          `;
+        }
+
+        if (unlocked) {
+          // Create flipbook viewer URL with PDF file
+          const flipbookUrl = `flipbook-viewer-modern.html?file=${encodeURIComponent(
+            module.pdfFile
+          )}&title=${encodeURIComponent(module.title)}`;
+
+          cardHTML += `
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;">
+              <a href="${flipbookUrl}" target="_blank" class="btn-module" style="
+                background: white;
+                color: #2093a4;
+                padding: 0.8rem 1.5rem;
+                border-radius: 25px;
+                text-decoration: none;
+                font-weight: 600;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: all 0.3s ease;
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+              ">
+                📖 Materi
+              </a>
+              <a href="${module.latihanLink}" class="btn-module" style="
+                background: ${
+                  canProceed
+                    ? "rgba(76, 175, 80, 0.9)"
+                    : "rgba(255, 152, 0, 0.9)"
+                };
+                color: white;
+                padding: 0.8rem 1.5rem;
+                border-radius: 25px;
+                text-decoration: none;
+                font-weight: 600;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                transition: all 0.3s ease;
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+              ">
+                ${canProceed ? "✓" : "📝"} Latihan
+              </a>
+            </div>
+          `;
+        } else {
+          cardHTML += `
+            <button disabled class="btn-module" style="
+              background: rgba(255, 255, 255, 0.3);
+              color: white;
+              padding: 0.8rem 2rem;
+              border-radius: 25px;
+              border: none;
+              font-weight: 600;
+              cursor: not-allowed;
+              opacity: 0.6;
+              width: 100%;
+            ">
+              🔒 Terkunci
+            </button>
+          `;
+        }
+
+        cardDiv.innerHTML = cardHTML;
+        return cardDiv;
+      }
+
+      // Render all modules
+      function renderModules() {
+        const grid = document.getElementById("materiGrid");
+        grid.innerHTML = "";
+
+        modules.forEach((module) => {
+          const card = createModuleCard(module);
+          grid.appendChild(card);
+        });
+
+        if (typeof feather !== "undefined") {
+          feather.replace();
+        }
+
+        console.log("🎨 Modules rendered");
+      }
+
+      // Filter functionality
+      document
+        .getElementById("babFilter")
+        .addEventListener("change", function () {
+          const selectedBab = this.value;
+          const cards = document.querySelectorAll(".module-card");
+
+          cards.forEach((card) => {
+            if (selectedBab === "" || card.dataset.bab === selectedBab) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+
+      // Initialize on page load
+      document.addEventListener("DOMContentLoaded", async function () {
+        console.log("🚀 E-Module page loaded");
+
+        // Check authentication first
+        setTimeout(async () => {
+          const loggedIn = await requireLogin();
+          if (loggedIn) {
+            // Load modules after auth confirmed
+            await fetchModuleProgress();
+            renderModules();
+          }
+        }, 500);
+      });
+
+      // Refresh progress (called from latihan page)
+      window.refreshEmoduleProgress = async function () {
+        await fetchModuleProgress();
+        renderModules();
+        console.log("🔄 Progress refreshed");
+      };
+    </script>
+
+    <!-- Auth Check -->
+    <script>
+      async function requireLogin() {
+        try {
+          console.log("🔍 Checking session...");
+
+          // SessionManager already initialized by session-manager.js
+          const isLoggedIn =
+            window.SessionManager && window.SessionManager.isLoggedIn();
+
+          console.log("✅ Session check result:", isLoggedIn);
+
+          if (!isLoggedIn) {
+            console.log("⚠️ User not logged in, redirecting...");
+            alert(
+              "⚠️ Anda belum login!\n\nSilakan login terlebih dahulu untuk mengakses e-module."
+            );
+            window.location.href = "index.html";
+            return false;
+          }
+
+          console.log(
+            "✅ User authenticated:",
+            window.SessionManager.getCurrentUser()
+          );
+          return true;
+        } catch (error) {
+          console.error("❌ Error in requireLogin:", error);
+          return true;
+        }
+      }
+
+      // User menu functions
+      function toggleDropdown(event) {
+        event.stopPropagation();
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (dropdownMenu) {
+          dropdownMenu.classList.toggle("show");
+        }
+      }
+
+      async function logout() {
+        if (confirm("Apakah Anda yakin ingin keluar?")) {
+          // Use SessionManager logout if available
+          if (
+            window.SessionManager &&
+            typeof window.SessionManager.handleLogout === "function"
+          ) {
+            await window.SessionManager.handleLogout();
+          } else {
+            // Fallback manual logout
+            try {
+              await fetch("../api/logout.php", {
+                method: "POST",
+                credentials: "include",
+              });
+            } catch (e) {
+              console.error("Logout error:", e);
+            }
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "index.html";
+          }
+        }
+      }
+
+      // Close dropdown on outside click
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (userMenu && !userMenu.contains(event.target)) {
+          if (dropdownMenu) dropdownMenu.classList.remove("show");
+        }
+      });
+
+      // Sidebar Toggle Functionality
+      const sidebarToggle = document.querySelector("#sidebar-toggle");
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content-with-sidebar");
+      let sidebarState = "expanded"; // "expanded" or "collapsed"
+
+      if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            // Mobile behavior - show/hide
+            sidebar.classList.toggle("active");
+          } else {
+            // Desktop behavior - expand/collapse only
+            if (sidebarState === "expanded") {
+              sidebarState = "collapsed";
+              sidebar.classList.add("collapsed");
+              mainContent.classList.add("sidebar-collapsed");
+            } else {
+              sidebarState = "expanded";
+              sidebar.classList.remove("collapsed");
+              mainContent.classList.remove("sidebar-collapsed");
+            }
+          }
+
+          // Store sidebar state
+          localStorage.setItem("sidebarState", sidebarState);
+        });
+      }
+
+      // Restore sidebar state from localStorage
+      const savedSidebarState = localStorage.getItem("sidebarState");
+      if (savedSidebarState && window.innerWidth > 768) {
+        sidebarState = savedSidebarState;
+
+        if (sidebarState === "collapsed") {
+          sidebar.classList.add("collapsed");
+          mainContent.classList.add("sidebar-collapsed");
+        }
+      }
+
+      // Handle mobile behavior
+      if (window.innerWidth <= 768) {
+        sidebar.classList.add("hidden");
+        mainContent.classList.add("expanded");
+        sidebarState = "hidden";
+      }
+
+      // Close sidebar when clicking outside on mobile
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+          if (
+            !sidebarToggle.contains(e.target) &&
+            !sidebar.contains(e.target)
+          ) {
+            sidebar.classList.remove("active");
+          }
+        }
+      });
+
+      // Close sidebar when clicking on a link (mobile)
+      const sidebarLinks = document.querySelectorAll(".sidebar-link");
+      sidebarLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+          }
+        });
+      });
+
+      // Handle window resize
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove("active");
+
+          // Reset to saved desktop state
+          const savedState = localStorage.getItem("sidebarState") || "expanded";
+          sidebarState = savedState;
+
+          sidebar.classList.remove("hidden", "collapsed");
+          mainContent.classList.remove("expanded", "sidebar-collapsed");
+
+          if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+            mainContent.classList.add("sidebar-collapsed");
+          } else if (sidebarState === "hidden") {
+            sidebar.classList.add("hidden");
+            mainContent.classList.add("expanded");
+          }
+        } else {
+          // Mobile: always start hidden
+          sidebar.classList.remove("collapsed");
+          sidebar.classList.add("hidden");
+          mainContent.classList.add("expanded");
+          mainContent.classList.remove("sidebar-collapsed");
+        }
+      });
+    </script>
+  </body>
+</html>

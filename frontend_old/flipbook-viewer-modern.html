@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flipbook Viewer Modern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.111/pdf.min.js"></script>
+    <style>
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #0a0f1c;
+        color: #e2e8f0;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      .viewer-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: rgba(10, 15, 28, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .viewer-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .pdf-container {
+        margin-top: 70px;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 2rem;
+        padding: 2rem;
+        scroll-behavior: smooth;
+        min-height: 90vh;
+      }
+      .pdf-page {
+        background: #181f2e;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(32, 147, 164, 0.1);
+        padding: 1rem;
+        min-width: 350px;
+        max-width: 90vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: box-shadow 0.2s;
+      }
+      .pdf-page:hover {
+        box-shadow: 0 8px 32px rgba(32, 147, 164, 0.18);
+      }
+      .pdf-canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .no-print {
+        display: none !important;
+      }
+      @media print {
+        body * {
+          display: none !important;
+        }
+      }
+      @media (max-width: 600px) {
+        .pdf-container {
+          padding: 0.5rem;
+          gap: 0.5rem;
+        }
+        .pdf-page {
+          min-width: 220px;
+          padding: 0.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="viewer-header">
+      <div class="viewer-title" id="viewerTitle">Flipbook Viewer</div>
+      <div style="color: #fff; opacity: 0.7; font-size: 0.95rem">
+        Geser &rarr; untuk halaman berikutnya
+      </div>
+    </div>
+    <div class="pdf-container" id="pdfContainer"></div>
+    <script>
+      // Disable print (extra protection)
+      window.onbeforeprint = () =>
+        (document.body.innerHTML =
+          '<h2 style="color:#c00;text-align:center;margin-top:4rem;">Print dinonaktifkan untuk dokumen ini.</h2>');
+      window.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "p") {
+          e.preventDefault();
+          alert("Print dinonaktifkan untuk dokumen ini.");
+        }
+      });
+
+      // Get params
+      function getQueryParam(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+      }
+      const filename = getQueryParam("file");
+      const title = getQueryParam("title") || "Flipbook Viewer";
+      document.getElementById("viewerTitle").textContent = title;
+
+      if (!filename) {
+        document.getElementById("pdfContainer").innerHTML =
+          '<p style="color:#f66">File tidak ditemukan.</p>';
+      } else {
+        // Use absolute URL (URLSearchParams already decoded filename)
+        const baseUrl = window.location.origin;
+        // Encode each path segment separately, not the slashes
+        const encodedFilename = filename
+          .split("/")
+          .map((segment) => encodeURIComponent(segment))
+          .join("/");
+        const url = `${baseUrl}/materials/story-book/${encodedFilename}`;
+        console.log("Loading PDF from:", url);
+        console.log("Filename (decoded):", filename);
+        const container = document.getElementById("pdfContainer");
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.111/pdf.worker.min.js";
+        pdfjsLib
+          .getDocument(url)
+          .promise.then(async function (pdf) {
+            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+              const page = await pdf.getPage(pageNum);
+              const viewport = page.getViewport({ scale: 1.2 });
+              const pageDiv = document.createElement("div");
+              pageDiv.className = "pdf-page";
+              const canvas = document.createElement("canvas");
+              canvas.className = "pdf-canvas";
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              await page.render({
+                canvasContext: canvas.getContext("2d"),
+                viewport: viewport,
+              }).promise;
+              pageDiv.appendChild(canvas);
+              const pageLabel = document.createElement("div");
+              pageLabel.style =
+                "color:#8ee;opacity:0.7;font-size:0.95rem;margin-top:0.5rem;";
+              pageLabel.textContent = `Halaman ${pageNum}`;
+              pageDiv.appendChild(pageLabel);
+              container.appendChild(pageDiv);
+            }
+          })
+          .catch(function (err) {
+            container.innerHTML =
+              '<p style="color:#f66">Gagal memuat PDF: ' + err.message + "</p>";
+          });
+      }
+    </script>
+  </body>
+</html>

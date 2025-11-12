@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perpustakaan Digital Sunda</title>
+
+    <!-- Fonts -->
+    <link rel="preload" href="./img/logo-sikabayan.png?v=1.2.0" as="image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --secondary: #1a7a85;
+        --text-color: #fff;
+        --text-secondary: #ccc;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.95);
+        --border-color: #21646e;
+      }
+
+      [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: rgba(0, 0, 0, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+      }
+    </style>
+
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.111/pdf.min.js"></script>
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="./css/style.css?v=1.2.0" as="style" />
+    <link rel="preload" href="./js/theme.js?v=1.2.0" as="script" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css?v=1.2.0" />
+
+    <!-- AlpineJS -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <!-- Auth Manager -->
+    <script src="./js/auth.js?v=1.2.0"></script>
+
+    <!-- Session Manager (Universal) -->
+    <script src="./js/session-manager.js?v=1.0.0"></script>
+
+    <!-- APP -->
+    <script src="./src/app.js?v=1.2.0" async></script>
+
+    <style>
+      /* Library specific styles */
+      .library-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem;
+        padding-top: 8rem; /* Space for fixed navbar */
+        min-height: 100vh;
+        background: var(--bg);
+      }
+
+      .library-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 3rem 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .library-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+      }
+
+      .library-header h1 {
+        color: var(--text-color);
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      .library-header h1 span {
+        color: var(--primary);
+      }
+
+      .library-subtitle {
+        color: var(--text-color);
+        opacity: 0.9;
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .library-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        color: var(--text-color);
+        opacity: 0.8;
+        font-size: 1.1rem;
+      }
+
+      .stat-number {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      /* Search and Filter */
+      .search-filter-section {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .search-container {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 300px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 1rem 1rem 1rem 3rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.8rem;
+        color: var(--text-color);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-color);
+        opacity: 0.6;
+      }
+
+      .filter-buttons {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        padding: 0.7rem 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.5rem;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      /* Books Grid */
+      .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .book-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .book-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        border-color: var(--primary);
+      }
+
+      /* Light mode styling for book cards */
+      [data-theme="light"] .book-card {
+        background: rgba(128, 128, 128, 0.15);
+        border: 1px solid rgba(128, 128, 128, 0.25);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      [data-theme="light"] .book-card:hover {
+        background: rgba(128, 128, 128, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        border-color: var(--primary);
+      }
+
+      [data-theme="light"] .book-title {
+        color: #1a202c;
+      }
+
+      [data-theme="light"] .book-language {
+        background: rgba(128, 128, 128, 0.2);
+        color: #2d3748;
+      }
+
+      [data-theme="light"] .book-category {
+        background: rgba(128, 128, 128, 0.2);
+        color: #2d3748;
+      }
+
+      [data-theme="light"] .btn-download {
+        background: rgba(128, 128, 128, 0.15);
+        border: 1px solid rgba(128, 128, 128, 0.3);
+        color: #2d3748;
+      }
+
+      [data-theme="light"] .btn-download:hover {
+        background: rgba(128, 128, 128, 0.25);
+        border-color: var(--primary);
+      }
+
+      .book-cover {
+        position: relative;
+        height: 250px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .book-cover::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+        opacity: 0.3;
+      }
+
+      .book-icon {
+        font-size: 4rem;
+        color: white;
+        z-index: 1;
+        position: relative;
+      }
+
+      .book-preview {
+        position: absolute;
+        inset: 0;
+        background: white;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .book-preview canvas {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .book-info {
+        padding: 1.5rem;
+      }
+
+      .book-title {
+        color: var(--text-color);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .book-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .book-language {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-color);
+        opacity: 0.8;
+        width: fit-content;
+      }
+
+      .book-category {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.8rem;
+        background: rgba(32, 147, 164, 0.2);
+        border: 1px solid var(--primary);
+        border-radius: 1rem;
+        font-size: 0.85rem;
+        color: var(--primary);
+        width: fit-content;
+      }
+
+      .book-actions {
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .btn-read {
+        flex: 1;
+        padding: 0.8rem 1rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .btn-read:hover {
+        transform: translateY(-1px);
+        background: var(--secondary);
+        box-shadow: 0 5px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      .btn-download {
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.5rem;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-download:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      /* Loading State */
+      .loading-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+
+      .loading-content {
+        background: var(--bg);
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(255, 255, 255, 0.1);
+        border-top: 3px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1rem;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-color);
+        opacity: 0.6;
+      }
+
+      .empty-state i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .library-container {
+          padding: 1rem;
+          padding-top: 7rem; /* Extra space for mobile navbar */
+        }
+
+        .library-header {
+          padding: 2rem 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .library-header h1 {
+          font-size: 2rem;
+          line-height: 1.2;
+        }
+
+        .library-stats {
+          gap: 1.5rem;
+          flex-wrap: wrap;
+        }
+
+        .search-container {
+          flex-direction: column;
+          gap: 1rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .search-box {
+          min-width: auto;
+          width: 100%;
+          font-size: 1rem;
+          padding: 1rem 1.2rem;
+          margin-bottom: 1rem;
+        }
+
+        .search-input {
+          font-size: 1rem;
+          padding: 1rem 1rem 1rem 3rem;
+          -webkit-appearance: none;
+          appearance: none;
+          border-radius: 0.8rem;
+        }
+
+        .search-input:focus {
+          outline: none;
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px rgba(32, 147, 164, 0.1);
+        }
+
+        .filter-buttons {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          justify-content: center;
+        }
+
+        .filter-btn {
+          padding: 0.6rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .books-grid {
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 1.5rem;
+        }
+
+        .book-actions {
+          flex-direction: column;
+        }
+      }
+
+      /* Small mobile responsiveness */
+      @media (max-width: 480px) {
+        .library-container {
+          padding: 0.5rem;
+          padding-top: 6.5rem; /* Adjusted for smaller mobile navbar */
+        }
+
+        .library-header {
+          padding: 1.5rem 0.8rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .library-header h1 {
+          font-size: 1.5rem;
+        }
+
+        .library-header p {
+          font-size: 0.9rem;
+        }
+
+        .search-box {
+          padding: 0.8rem 1rem;
+          font-size: 0.9rem;
+        }
+
+        .search-input {
+          padding: 0.8rem 0.8rem 0.8rem 2.5rem;
+          font-size: 0.9rem;
+        }
+
+        .search-icon {
+          left: 0.8rem;
+          width: 16px;
+          height: 16px;
+        }
+
+        .filter-btn {
+          padding: 0.5rem 0.8rem;
+          font-size: 0.8rem;
+        }
+
+        .books-grid {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 1rem;
+        }
+
+        .book-card {
+          margin-bottom: 1rem;
+        }
+
+        .book-title {
+          font-size: 1rem;
+        }
+
+        .btn-read,
+        .btn-download {
+          padding: 0.6rem 0.8rem;
+          font-size: 0.9rem;
+        }
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Sidebar Toggle Button */
+      .sidebar-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--card-bg) 0%,
+          rgba(32, 147, 164, 0.1) 100%
+        );
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        gap: 0.75rem;
+      }
+
+      .sidebar-toggle-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .sidebar-toggle-btn:hover::before {
+        opacity: 1;
+      }
+
+      .sidebar-toggle-btn:hover {
+        color: white;
+        transform: translateX(4px);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+        border-color: var(--primary);
+      }
+
+      .sidebar-toggle-btn:active {
+        transform: scale(0.98);
+      }
+
+      .sidebar-toggle-btn i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-toggle-btn .menu-text {
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-toggle-btn:hover i {
+        transform: rotate(180deg);
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background: linear-gradient(
+          135deg,
+          var(--navbar-bg) 0%,
+          rgba(32, 147, 164, 0.05) 100%
+        );
+        border-right: 1px solid var(--border-color);
+        z-index: 999;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        backdrop-filter: blur(10px);
+        box-shadow: 2px 0 20px rgba(32, 147, 164, 0.1);
+      }
+
+      .sidebar-toggle-container {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1rem;
+        right: 1rem;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border-color),
+          transparent
+        );
+        margin-bottom: 1rem;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 1.5rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border-left: 4px solid transparent;
+        margin: 0.3rem 0.5rem;
+        border-radius: 0 1rem 1rem 0;
+        position: relative;
+        font-weight: 500;
+        overflow: hidden;
+      }
+
+      .sidebar-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: -1;
+      }
+
+      .sidebar-link::after {
+        content: "";
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 6px;
+        height: 6px;
+        border: 2px solid transparent;
+        border-right-color: var(--primary);
+        border-bottom-color: var(--primary);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-link:hover::before {
+        width: 100%;
+      }
+
+      .sidebar-link:hover::after {
+        opacity: 0;
+        transform: translateY(-50%) translateX(5px) rotate(45deg);
+      }
+
+      .sidebar-link:hover {
+        color: white;
+        transform: translateX(8px);
+        border-left-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+      }
+
+      .sidebar-link.active {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        border-left-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 30px rgba(32, 147, 164, 0.4);
+        transform: translateX(5px);
+      }
+
+      .sidebar-link.active::before {
+        width: 100%;
+      }
+
+      .sidebar-link.active::after {
+        opacity: 1;
+        border-right-color: white;
+        border-bottom-color: white;
+      }
+
+      .sidebar-link i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-link:hover i {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .sidebar-link.active i {
+        transform: scale(1.1);
+      }
+
+      .sidebar-link span {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .sidebar-link:hover span,
+      .sidebar-link.active span {
+        font-weight: 600;
+      }
+
+      /* Collapsed Sidebar Styles */
+      .sidebar.collapsed {
+        width: 70px;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container {
+        padding: 0.5rem;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container .sidebar-toggle-btn {
+        justify-content: center;
+        padding: 0.75rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-btn .menu-text {
+        opacity: 0;
+        width: 0;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link {
+        padding: 1.2rem 1rem;
+        justify-content: center;
+        border-radius: 0.5rem;
+        margin: 0.3rem 0.5rem;
+        border-left: none;
+        position: relative;
+      }
+
+      .sidebar.collapsed .sidebar-link span {
+        opacity: 0;
+        transform: translateX(-20px);
+        pointer-events: none;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link::after {
+        display: none;
+      }
+
+      /* Tooltip for collapsed sidebar */
+      .sidebar.collapsed .sidebar-link:hover::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 1000;
+        margin-left: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar.collapsed .sidebar-link:hover::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-8px);
+        border: 4px solid transparent;
+        border-right-color: var(--primary);
+        z-index: 1000;
+      }
+
+      /* Sidebar Mobile Styles */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 300px;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nav bar start -->
+    <nav class="navbar" x-data>
+      <a href="#" class="navbar-logo">
+        <img
+          src="./img/logo-sikabayan.png?v=1.2.0"
+          alt="Logo Sikabayan"
+          loading="eager"
+          style="height: 40px; margin-right: 10px"
+          onerror="this.style.display='none'"
+        />
+        <!--<span class="logo-text">SIKABAYAN</span>-->
+      </a>
+
+      <div class="navbar-nav" style="display: none">
+        <a href="index.html#home" data-lang="nav.home">Beranda</a>
+        <a href="index.html#about" data-lang="nav.about">Tentang</a>
+        <!--<a href="daftar-konten.html" data-lang="nav.content">Daftar Konten</a>-->
+        <a href="index.html#testimoni" data-lang="nav.testimonials"
+          >Testimoni</a
+        >
+        <a href="index.html#contact" data-lang="nav.contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#" id="search-button"><i data-feather="search"></i></a>
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+        <!-- Language Toggle -->
+        <div class="language-toggle-container">
+          <button
+            id="languageToggle"
+            class="language-toggle"
+            aria-label="Switch language"
+          >
+            <span id="languageToggleText">ID</span>
+            <i data-feather="globe"></i>
+          </button>
+        </div>
+        <!-- User Menu for authenticated users -->
+        <div class="user-menu" id="userMenu" style="display: none">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+        <!-- Login button for non-authenticated users -->
+        <a
+          href="login.html"
+          class="login-btn"
+          id="loginBtn"
+          data-lang="user.login"
+          >Masuk</a
+        >
+        <a href="#" id="hamburger-menu" style="display: none"
+          ><i data-feather="menu"></i
+        ></a>
+      </div>
+
+      <!-- Search form start -->
+      <div class="search-form">
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Search here..."
+          data-lang-placeholder="form.search"
+        />
+        <label for="search-box"><i data-feather="search"></i></label>
+      </div>
+      <!-- Search form end -->
+    </nav>
+    <!-- Navbar end -->
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-toggle-container">
+        <button
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Toggle sidebar"
+        >
+          <i data-feather="menu"></i>
+          <span class="menu-text">Menu</span>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <a
+          href="index.html"
+          class="sidebar-link"
+          data-lang="nav.home"
+          data-tooltip="Beranda"
+        >
+          <i data-feather="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="e-module.html" class="sidebar-link" data-tooltip="E Module">
+          <i data-feather="book-open"></i>
+          <span>E Module</span>
+        </a>
+        <a href="games.html" class="sidebar-link" data-tooltip="Games">
+          <i data-feather="target"></i>
+          <span>Games</span>
+        </a>
+        <a
+          href="buku-digital.html"
+          class="sidebar-link active"
+          data-tooltip="Story Book"
+        >
+          <i data-feather="book"></i>
+          <span>Story Book</span>
+        </a>
+        <a
+          href="portopolio.html"
+          class="sidebar-link"
+          data-tooltip="Portopolio"
+        >
+          <i data-feather="briefcase"></i>
+          <span>Portopolio</span>
+        </a>
+        <a
+          href="translator.html"
+          class="sidebar-link"
+          data-tooltip="Translator"
+        >
+          <i data-feather="type"></i>
+          <span>Translator</span>
+        </a>
+        <!-- Progress Report - Commented for now -->
+        <!-- <a
+          href="progress.html"
+          class="sidebar-link"
+          data-tooltip="Progress Report"
+        >
+          <i data-feather="trending-up"></i>
+          <span>Progress Report</span>
+        </a> -->
+      </nav>
+    </aside>
+
+    <div class="library-container main-content-with-sidebar">
+      <!-- Library Header -->
+      <div class="library-header">
+        <h1><span>📚</span> Perpustakaan Digital Sunda</h1>
+        <p class="library-subtitle">
+          Koleksi cerita dan dongeng dalam bahasa Sunda untuk memperkaya
+          literasi budaya
+        </p>
+
+        <div class="library-stats">
+          <div class="stat-item">
+            <i data-feather="book"></i>
+            <span><span class="stat-number" id="totalBooks">0</span> Buku</span>
+          </div>
+          <div class="stat-item">
+            <i data-feather="globe"></i>
+            <span
+              ><span class="stat-number" id="languageCount">2</span>
+              Bahasa</span
+            >
+          </div>
+          <div class="stat-item">
+            <i data-feather="bookmark"></i>
+            <span
+              ><span class="stat-number" id="categoryCount">3</span>
+              Kategori</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="search-filter-section">
+        <div class="search-container">
+          <div class="search-box">
+            <i data-feather="search" class="search-icon"></i>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Cari judul buku atau cerita..."
+              id="searchInput"
+            />
+          </div>
+        </div>
+
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">
+            Semua Buku
+          </button>
+          <button class="filter-btn" data-filter="sunda">Bahasa Sunda</button>
+          <button class="filter-btn" data-filter="indonesia">
+            Bahasa Indonesia
+          </button>
+          <button class="filter-btn" data-filter="dongeng">Dongeng</button>
+          <button class="filter-btn" data-filter="sejarah">Sejarah</button>
+          <button class="filter-btn" data-filter="budaya">Budaya</button>
+        </div>
+      </div>
+
+      <!-- Books Grid -->
+      <div class="books-grid" id="booksGrid">
+        <!-- Books will be loaded here -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none">
+        <i data-feather="search"></i>
+        <h3>Tidak ada buku yang ditemukan</h3>
+        <p>Coba ubah kata kunci pencarian atau filter yang dipilih</p>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p style="color: var(--text-color)">Memuat buku...</p>
+      </div>
+    </div>
+
+    <script>
+      // PDF.js worker
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.10.111/pdf.worker.min.js";
+
+      // Book data - would normally come from a database
+      const booksData = [
+        {
+          filename: "misteri batu di situ gede.pdf",
+          title: "Misteri Batu di Situ Gede",
+          language: "sunda",
+          category: "dongeng",
+          description: "Cerita tentang misteri batu di Situ Gede",
+        },
+      ];
+
+      let allBooks = [];
+      let filteredBooks = [];
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeLibrary();
+        setupEventListeners();
+        feather.replace();
+      });
+
+      function initializeLibrary() {
+        allBooks = booksData;
+        filteredBooks = [...allBooks];
+        updateStats();
+        renderBooks();
+      }
+
+      function setupEventListeners() {
+        // Search functionality
+        const searchInput = document.getElementById("searchInput");
+        searchInput.addEventListener("input", handleSearch);
+
+        // Filter buttons
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", handleFilter);
+        });
+      }
+
+      function handleSearch(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const activeFilter =
+          document.querySelector(".filter-btn.active").dataset.filter;
+
+        filteredBooks = allBooks.filter((book) => {
+          const matchesSearch =
+            book.title.toLowerCase().includes(searchTerm) ||
+            book.description.toLowerCase().includes(searchTerm);
+          const matchesFilter =
+            activeFilter === "all" ||
+            book.language === activeFilter ||
+            book.category === activeFilter;
+
+          return matchesSearch && matchesFilter;
+        });
+
+        renderBooks();
+      }
+
+      function handleFilter(e) {
+        // Update active filter button
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        e.target.classList.add("active");
+
+        // Apply filter
+        const filterValue = e.target.dataset.filter;
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        filteredBooks = allBooks.filter((book) => {
+          const matchesSearch =
+            searchTerm === "" ||
+            book.title.toLowerCase().includes(searchTerm) ||
+            book.description.toLowerCase().includes(searchTerm);
+          const matchesFilter =
+            filterValue === "all" ||
+            book.language === filterValue ||
+            book.category === filterValue;
+
+          return matchesSearch && matchesFilter;
+        });
+
+        renderBooks();
+      }
+
+      function updateStats() {
+        const totalBooks = allBooks.length;
+        const languages = [...new Set(allBooks.map((book) => book.language))]
+          .length;
+        const categories = [...new Set(allBooks.map((book) => book.category))]
+          .length;
+
+        document.getElementById("totalBooks").textContent = totalBooks;
+        document.getElementById("languageCount").textContent = languages;
+        document.getElementById("categoryCount").textContent = categories;
+      }
+
+      function renderBooks() {
+        const booksGrid = document.getElementById("booksGrid");
+        const emptyState = document.getElementById("emptyState");
+
+        if (filteredBooks.length === 0) {
+          booksGrid.style.display = "none";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        booksGrid.style.display = "grid";
+        emptyState.style.display = "none";
+
+        booksGrid.innerHTML = filteredBooks
+          .map((book) => createBookCard(book))
+          .join("");
+
+        // Re-initialize feather icons
+        feather.replace();
+
+        // Load PDF previews
+        setTimeout(() => {
+          filteredBooks.forEach((book, index) => {
+            loadPDFPreview(book.filename, index);
+          });
+        }, 100);
+      }
+
+      function createBookCard(book) {
+        const languageIcon = book.language === "sunda" ? "🇮🇩" : "🌐";
+        const categoryIcon = getCategoryIcon(book.category);
+
+        return `
+                <div class="book-card" onclick="openBook('${book.filename}', '${
+          book.title
+        }')">
+                    <div class="book-cover">
+                        <i data-feather="book-open" class="book-icon"></i>
+                        <div class="book-preview" id="preview-${filteredBooks.indexOf(
+                          book
+                        )}">
+                            <canvas id="canvas-${filteredBooks.indexOf(
+                              book
+                            )}"></canvas>
+                        </div>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <div class="book-meta">
+                            <div class="book-language">
+                                <span>${languageIcon}</span>
+                                <span>${
+                                  book.language === "sunda"
+                                    ? "Bahasa Sunda"
+                                    : "Bahasa Indonesia"
+                                }</span>
+                            </div>
+                            <div class="book-category">
+                                <span>${categoryIcon}</span>
+                                <span>${capitalizeFirst(book.category)}</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <button class="btn-read" onclick="event.stopPropagation(); openBook('${
+                              book.filename
+                            }', '${book.title}')">
+                                <i data-feather="book-open"></i>
+                                Baca Buku
+                            </button>
+                            <button class="btn-download" disabled style="opacity: 0.5; cursor: not-allowed;" title="Fitur unduh sedang dalam pengembangan">
+                                <i data-feather="download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+      }
+
+      function getCategoryIcon(category) {
+        const icons = {
+          dongeng: "🧚",
+          sejarah: "🏛️",
+          budaya: "🎭",
+        };
+        return icons[category] || "📖";
+      }
+
+      function capitalizeFirst(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+      }
+
+      async function loadPDFPreview(filename, index) {
+        try {
+          // Use absolute URL to avoid path resolution issues
+          const baseUrl = window.location.origin;
+          // Encode each path segment separately, not the slashes
+          const encodedFilename = filename
+            .split("/")
+            .map((segment) => encodeURIComponent(segment))
+            .join("/");
+          const url = `${baseUrl}/materials/story-book/${encodedFilename}`;
+          console.log(`Loading preview for ${filename} from:`, url);
+          const pdf = await pdfjsLib.getDocument(url).promise;
+          const page = await pdf.getPage(1);
+
+          const canvas = document.getElementById(`canvas-${index}`);
+          if (!canvas) return;
+
+          const context = canvas.getContext("2d");
+          const viewport = page.getViewport({ scale: 0.5 });
+
+          canvas.height = viewport.height;
+          canvas.width = viewport.width;
+
+          await page.render({
+            canvasContext: context,
+            viewport: viewport,
+          }).promise;
+
+          // Show preview, hide icon
+          const preview = document.getElementById(`preview-${index}`);
+          const bookIcon = canvas
+            .closest(".book-cover")
+            .querySelector(".book-icon");
+
+          if (preview && bookIcon) {
+            preview.style.display = "flex";
+            bookIcon.style.display = "none";
+          }
+        } catch (error) {
+          console.log(`Could not load preview for ${filename}:`, error);
+          // Keep the default book icon
+        }
+      }
+
+      function openBook(filename, title) {
+        showLoading();
+
+        // Create URL with parameters for the flipbook viewer
+        const viewerUrl = `flipbook-viewer.html?file=${encodeURIComponent(
+          filename
+        )}&title=${encodeURIComponent(title)}`;
+
+        // Simulate loading time
+        setTimeout(() => {
+          hideLoading();
+          window.open(viewerUrl, "_blank");
+        }, 1000);
+      }
+
+      function downloadBook(filename, title) {
+        const link = document.createElement("a");
+        const baseUrl = window.location.origin;
+        // Encode each path segment separately, not the slashes
+        const encodedFilename = filename
+          .split("/")
+          .map((segment) => encodeURIComponent(segment))
+          .join("/");
+        link.href = `${baseUrl}/materials/story-book/${encodedFilename}`;
+        link.download = `${title}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      function showLoading() {
+        document.getElementById("loadingOverlay").style.display = "flex";
+      }
+
+      function hideLoading() {
+        document.getElementById("loadingOverlay").style.display = "none";
+      }
+    </script>
+
+    <!-- Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Universal Theme Manager -->
+    <script src="./js/theme.js?v=1.2.0"></script>
+
+    <!-- Cache Manager -->
+    <script src="./js/cache-manager.js?v=1.2.0"></script>
+
+    <!-- My Javascript -->
+    <script src="./js/script.js?v=1.2.0"></script>
+
+    <!-- User Menu Script -->
+    <script>
+      // User Menu Initialization (no login required)
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeUserMenu();
+      });
+
+      // User Menu Functions
+      function initializeUserMenu() {
+        const isLoggedIn = localStorage.getItem("user_logged_in") === "true";
+        const userMenu = document.getElementById("userMenu");
+        const loginBtn = document.getElementById("loginBtn");
+
+        if (isLoggedIn) {
+          // Show user menu, hide login button
+          if (userMenu) {
+            userMenu.style.display = "flex";
+            const userName = localStorage.getItem("user_name") || "User";
+            document.getElementById("userName").textContent = userName;
+            document.getElementById("userAvatar").textContent = userName
+              .charAt(0)
+              .toUpperCase();
+          }
+          if (loginBtn) {
+            loginBtn.style.display = "none";
+          }
+        } else {
+          // Show login button, hide user menu
+          if (userMenu) {
+            userMenu.style.display = "none";
+          }
+          if (loginBtn) {
+            loginBtn.style.display = "block";
+          }
+        }
+      }
+
+      function toggleDropdown(event) {
+        if (event) event.stopPropagation();
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (dropdownMenu) {
+          dropdownMenu.classList.toggle("show");
+        }
+      }
+
+      function logout() {
+        localStorage.removeItem("user_logged_in");
+        localStorage.removeItem("user_name");
+        initializeUserMenu();
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+
+        if (dropdownMenu && userMenu) {
+          // Check if click is outside the user menu
+          if (!userMenu.contains(event.target)) {
+            if (dropdownMenu.classList.contains("show")) {
+              dropdownMenu.classList.remove("show");
+              console.log("🔽 Dropdown closed by outside click");
+            }
+          }
+        }
+      });
+
+      // Initialize on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeUserMenu();
+      });
+
+      // Sidebar Toggle Functionality
+      const sidebarToggle = document.querySelector("#sidebar-toggle");
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content-with-sidebar");
+      let sidebarState = "expanded";
+
+      if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.toggle("active");
+          } else {
+            if (sidebarState === "expanded") {
+              sidebarState = "collapsed";
+              sidebar.classList.add("collapsed");
+              mainContent.classList.add("sidebar-collapsed");
+            } else {
+              sidebarState = "expanded";
+              sidebar.classList.remove("collapsed");
+              mainContent.classList.remove("sidebar-collapsed");
+            }
+          }
+          localStorage.setItem("sidebarState", sidebarState);
+        });
+      }
+
+      const savedSidebarState = localStorage.getItem("sidebarState");
+      if (savedSidebarState && window.innerWidth > 768) {
+        sidebarState = savedSidebarState;
+        if (sidebarState === "collapsed") {
+          sidebar.classList.add("collapsed");
+          mainContent.classList.add("sidebar-collapsed");
+        }
+      }
+
+      if (window.innerWidth <= 768) {
+        sidebar.classList.add("hidden");
+        mainContent.classList.add("expanded");
+        sidebarState = "hidden";
+      }
+
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+          if (
+            !sidebarToggle.contains(e.target) &&
+            !sidebar.contains(e.target)
+          ) {
+            sidebar.classList.remove("active");
+          }
+        }
+      });
+
+      const sidebarLinks = document.querySelectorAll(".sidebar-link");
+      sidebarLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+          }
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove("active");
+          const savedState = localStorage.getItem("sidebarState") || "expanded";
+          sidebarState = savedState;
+          sidebar.classList.remove("hidden", "collapsed");
+          mainContent.classList.remove("expanded", "sidebar-collapsed");
+          if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+            mainContent.classList.add("sidebar-collapsed");
+          } else if (sidebarState === "hidden") {
+            sidebar.classList.add("hidden");
+            mainContent.classList.add("expanded");
+          }
+        } else {
+          sidebar.classList.remove("collapsed");
+          sidebar.classList.add("hidden");
+          mainContent.classList.add("expanded");
+          mainContent.classList.remove("sidebar-collapsed");
+        }
+      });
+    </script>
+  </body>
+</html>

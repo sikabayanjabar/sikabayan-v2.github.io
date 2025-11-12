@@ -1,0 +1,972 @@
+/**
+ * Login Modal Styles - 2 Column Layout with Blackboard
+ * SIKABAYAN - Desain dengan Papan Tulis
+ */
+
+/* ==================== MODAL OVERLAY ==================== */
+.login-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.login-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==================== MODAL CONTAINER ==================== */
+.login-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  max-width: 950px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.login-modal-overlay.active .login-modal {
+  transform: scale(1);
+}
+
+/* Close Button */
+.login-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  font-size: 2.5rem;
+  color: #666;
+  cursor: pointer;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  z-index: 10001;
+  line-height: 1;
+}
+
+.login-close-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  color: #2093a4;
+  transform: rotate(90deg);
+}
+
+/* ==================== 2 COLUMN LAYOUT ==================== */
+.login-modal-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  min-height: 600px;
+}
+
+/* ==================== LEFT SIDE - Forms ==================== */
+.login-modal-left {
+  background: linear-gradient(135deg, #4a5ab8 0%, #3d4ca0 100%);
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+/* Modal Header */
+.modal-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-logo {
+  width: 70px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.modal-header h2 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  white-space: nowrap; /* Jadikan 1 baris */
+}
+
+/* ==================== CONTENT AREA ==================== */
+.modal-content-area {
+  flex: 1;
+  position: relative;
+}
+
+.login-step {
+  display: none;
+  animation: slideIn 0.3s ease;
+}
+
+.login-step.active {
+  display: block;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Back Button */
+.back-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.back-btn i {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==================== LOGIN OPTIONS (4 Buttons) ==================== */
+.login-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.login-option-btn {
+  padding: 1.2rem 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: all 0.3s ease;
+  min-height: 100px;
+}
+
+.login-option-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.login-option-btn .btn-icon {
+  width: 28px;
+  height: 28px;
+  background: white; /* Background putih bulat */
+  border-radius: 50%; /* Bulat penuh */
+  padding: 6px; /* Padding dalam lingkaran */
+}
+
+.login-option-btn img.btn-icon {
+  border-radius: 50%;
+  background: white;
+  padding: 4px;
+}
+
+.login-option-btn span {
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Icon Colors for Social Media */
+.google-btn .btn-icon {
+  color: #4285f4 !important; /* Google Blue */
+}
+
+.facebook-btn .btn-icon {
+  color: #1877f2 !important; /* Facebook Blue */
+}
+
+.email-btn .btn-icon {
+  color: #ff6b6b !important; /* Red for email */
+}
+
+.phone-btn .btn-icon {
+  color: #4caf50 !important; /* Green for phone */
+}
+
+/* ==================== FORM MODE TOGGLE ==================== */
+.form-mode-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 0.3rem;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.95);
+  color: #4a5ab8;
+}
+
+/* ==================== FORM STYLES ==================== */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.required {
+  color: #ff6b6b;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper i {
+  position: absolute;
+  left: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  width: 20px;
+  height: 20px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 3rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Password Toggle */
+.password-toggle {
+  position: absolute;
+  right: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  z-index: 10;
+}
+
+.password-toggle:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+.password-toggle:active {
+  transform: scale(0.95);
+}
+
+.password-toggle i {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+/* Form Options */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.forgot-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Password Hint */
+.password-hint {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  margin-top: -0.3rem;
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2093a4 0%, #1a7a85 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(32, 147, 164, 0.4);
+}
+
+.submit-btn i {
+  width: 20px;
+  height: 20px;
+}
+
+/* Info Text */
+.info-text {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 0.8rem;
+  color: #ffffff;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.info-text i {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* OTP Inputs */
+.otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.otp-input {
+  width: 100%;
+  height: 50px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.otp-info {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.otp-info strong {
+  color: #ffffff;
+}
+
+.otp-info a {
+  color: #ffffff;
+  text-decoration: underline;
+  margin-left: 0.5rem;
+}
+
+.resend-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.resend-text a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ==================== MODAL FOOTER ==================== */
+.modal-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+.modal-footer p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.modal-footer a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.modal-footer a:hover {
+  text-decoration: none;
+}
+
+/* ==================== RIGHT SIDE - Illustration ==================== */
+.login-modal-right {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Blackboard Container */
+.blackboard-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 2rem;
+}
+
+.blackboard {
+  background: #2d3436;
+  border: 12px solid #8b4513;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.blackboard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.03) 2px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+.chalk-text {
+  position: relative;
+  z-index: 1;
+}
+
+.chalk-text h3 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  font-family: "Comic Sans MS", cursive;
+}
+
+.chalk-text p {
+  color: #f0f0f0;
+  font-size: 1.1rem;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  font-family: "Comic Sans MS", cursive;
+}
+
+.chalk-text .highlight {
+  color: #ffd700;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.chalk-text .footer-text {
+  color: #ff6b6b;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+/* Blackboard Stand */
+.blackboard-stand {
+  width: 100%;
+  height: 15px;
+  background: linear-gradient(to bottom, #654321, #8b4513);
+  border-radius: 5px;
+  margin-top: 0.5rem;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Character Illustration */
+.character-illustration {
+  width: 100%;
+  max-width: 200px;
+  margin-top: 1rem;
+}
+
+.character-illustration img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+/* ==================== ALERT MESSAGES ==================== */
+.modal-alert {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 500px;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  z-index: 10002;
+  animation: slideDown 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.modal-alert.success {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.modal-alert.error {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.modal-alert.warning {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+}
+
+.modal-alert.info {
+  background: #d1ecf1;
+  border: 1px solid #bee5eb;
+  color: #0c5460;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .login-modal {
+    max-width: 95%;
+    max-height: 95vh;
+  }
+
+  .login-modal-container {
+    grid-template-columns: 1fr;
+  }
+
+  .login-modal-right {
+    display: none;
+  }
+
+  .login-modal-left {
+    max-height: 95vh;
+  }
+
+  .login-options {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-header h2 {
+    font-size: 1.3rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-modal {
+    width: 95%;
+    border-radius: 15px;
+  }
+
+  .login-modal-left {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .modal-logo {
+    width: 55px;
+  }
+
+  .modal-header {
+    margin-bottom: 1rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .login-options {
+    gap: 0.8rem;
+  }
+
+  .login-option-btn {
+    padding: 0.9rem 0.7rem;
+    min-height: 80px;
+    font-size: 0.95rem;
+  }
+
+  .login-option-btn .btn-icon {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+  }
+
+  .login-option-btn span {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  /* Form Group Spacing */
+  .login-form {
+    gap: 0.9rem;
+  }
+
+  .form-group {
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* Input Fields - Bigger Font */
+  .input-wrapper {
+    height: auto;
+  }
+
+  .input-wrapper input {
+    padding: 0.85rem 0.9rem 0.85rem 2.7rem;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    height: 50px;
+    font-weight: 400;
+  }
+
+  .input-wrapper input::placeholder {
+    font-size: 1rem;
+  }
+
+  .input-wrapper i {
+    left: 0.9rem;
+    width: 20px;
+    height: 20px;
+  }
+
+  .password-toggle {
+    right: 0.9rem;
+  }
+
+  .password-toggle i {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Form Options */
+  .form-options {
+    margin-top: 0.7rem;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .checkbox-label {
+    font-size: 0.95rem;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+
+  .forgot-link {
+    font-size: 0.95rem;
+  }
+
+  /* Submit Button */
+  .submit-btn {
+    padding: 0.95rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0.7rem;
+  }
+
+  .submit-btn i {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Back Button */
+  .back-btn {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .back-btn i {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Info Text */
+  .info-text {
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .info-text i {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* OTP Inputs */
+  .otp-inputs {
+    gap: 0.4rem;
+  }
+
+  .otp-input {
+    height: 48px;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .otp-info {
+    font-size: 0.95rem;
+  }
+
+  .resend-text {
+    font-size: 0.95rem;
+  }
+
+  /* Modal Footer */
+  .modal-footer {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+  }
+
+  .modal-footer p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* Password Hint */
+  .password-hint {
+    font-size: 0.9rem;
+  }
+
+  /* Form Mode Toggle */
+  .form-mode-toggle {
+    margin-bottom: 1.2rem;
+    padding: 0.4rem;
+  }
+
+  .mode-btn {
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* Close Button */
+  .login-close-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 2rem;
+  }
+
+  /* Required asterisk */
+  .required {
+    font-size: 1rem;
+  }
+}
+
+/* ==================== DARK THEME SUPPORT ==================== */
+[data-theme="dark"] .login-modal {
+  background: #1a1a1a;
+}
+
+[data-theme="dark"] .login-modal-right {
+  background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+}
+
+[data-theme="dark"] .blackboard {
+  background: #1a1a1a;
+  border-color: #654321;
+}
+
+[data-theme="dark"] .modal-alert.success {
+  background: #1e4620;
+  border-color: #2d6a31;
+  color: #a3d9a5;
+}
+
+[data-theme="dark"] .modal-alert.error {
+  background: #4a1c1c;
+  border-color: #6b2a2a;
+  color: #f5b7b1;
+}
+
+[data-theme="dark"] .modal-alert.warning {
+  background: #4a3c1c;
+  border-color: #6b5a2a;
+  color: #f9e79f;
+}
+
+[data-theme="dark"] .modal-alert.info {
+  background: #1c3a4a;
+  border-color: #2a5a6b;
+  color: #a9cce3;
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+.login-modal-left::-webkit-scrollbar {
+  width: 8px;
+}
+
+.login-modal-left::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.login-modal-left::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.login-modal-left::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

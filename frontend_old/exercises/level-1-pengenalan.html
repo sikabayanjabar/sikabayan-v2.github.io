@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="icon" href="../img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Level 1: Pengenalan Huruf - Sikabayan</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Audio Manager & Game Timer -->
+    <script src="../js/audio-manager.js"></script>
+    <script src="../js/game-timer.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <style>
+      /* Exercise specific styles */
+      .exercise-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+        min-height: 100vh;
+        background: var(--bg);
+      }
+
+      .exercise-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .exercise-header h1 {
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .exercise-header h1 span {
+        color: var(--primary);
+      }
+
+      .level-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-color);
+        opacity: 0.8;
+      }
+
+      .progress-container {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .progress-text {
+        color: var(--text-color);
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .question-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none;
+      }
+
+      .question-card.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .question-number {
+        color: var(--primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .question-text {
+        color: var(--text-color);
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .aksara-display {
+        font-size: 4rem;
+        text-align: center;
+        margin: 2rem 0;
+        color: var(--primary);
+        font-family: "Times New Roman", serif;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 2rem;
+        border-radius: 0.5rem;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .option-btn {
+        padding: 1rem 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.5rem;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      .option-btn:hover {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.1);
+      }
+
+      .option-btn.selected {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.2);
+        color: var(--primary);
+      }
+
+      .option-btn.correct {
+        border-color: #10b981;
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+      }
+
+      .option-btn.incorrect {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+      }
+
+      .btn {
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-color);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .feedback {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        display: none;
+      }
+
+      .feedback.correct {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid #10b981;
+        color: #10b981;
+      }
+
+      .feedback.incorrect {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid #ef4444;
+        color: #ef4444;
+      }
+
+      .result-screen {
+        display: none;
+        text-align: center;
+      }
+
+      .result-screen.show {
+        display: block;
+      }
+
+      .score-display {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+      }
+
+      .result-message {
+        font-size: 1.2rem;
+        color: var(--text-color);
+        margin-bottom: 2rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .stat-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-color);
+        opacity: 0.8;
+        font-size: 0.9rem;
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .exercise-container {
+          padding: 1rem;
+        }
+
+        .level-info {
+          gap: 1rem;
+        }
+
+        .aksara-display {
+          font-size: 3rem;
+          padding: 1.5rem;
+        }
+
+        .options-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .controls {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="exercise-container">
+      <!-- Exercise Header -->
+      <div class="exercise-header">
+        <h1><span>Level 1:</span> Pengenalan Huruf Aksara Sunda</h1>
+        <p>Pelajari 20 huruf dasar aksara Sunda dan cara membacanya</p>
+        <div class="level-info">
+          <div class="info-item">
+            <i data-feather="target"></i>
+            <span>Target: 80% untuk lulus</span>
+          </div>
+          <div class="info-item">
+            <i data-feather="clock"></i>
+            <span id="game-timer">0:00</span>
+          </div>
+          <div class="info-item">
+            <i data-feather="help-circle"></i>
+            <span>10 Soal</span>
+          </div>
+          <div class="info-item">
+            <button
+              onclick="toggleAudio()"
+              id="audioToggle"
+              class="audio-toggle"
+              style="
+                background: transparent;
+                border: 2px solid var(--border-color);
+                border-radius: 8px;
+                padding: 0.5rem;
+                cursor: pointer;
+              "
+            >
+              <i data-feather="volume-2" id="audioIcon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Soal 1 dari 10</div>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="quizContainer">
+        <!-- Questions will be generated by JavaScript -->
+      </div>
+
+      <!-- Result Screen -->
+      <div class="result-screen" id="resultScreen">
+        <div class="question-card">
+          <h2>🎉 Level 1 Selesai!</h2>
+          <div class="score-display" id="finalScore">85/100</div>
+          <div class="result-message" id="resultMessage">
+            Bagus sekali! Anda berhasil mengenal huruf dasar aksara Sunda.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number" id="correctAnswers">8</div>
+              <div class="stat-label">Jawaban Benar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="wrongAnswers">2</div>
+              <div class="stat-label">Jawaban Salah</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="timeTaken">12:34</div>
+              <div class="stat-label">Waktu</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="accuracy">80%</div>
+              <div class="stat-label">Akurasi</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button
+              class="btn btn-secondary"
+              onclick="window.location.href='../latihan.html'"
+            >
+              <i data-feather="arrow-left"></i> Kembali ke Menu
+            </button>
+            <button class="btn btn-primary" onclick="nextLevel()">
+              Level Selanjutnya <i data-feather="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ============================================
+      // GAME CONFIGURATION
+      // ============================================
+      const LEVEL_ID = 1;
+      const PASSING_GRADE = 60; // Minimal 60% untuk lulus
+
+      // Initialize Game Manager & Audio
+      let gameManager = null;
+      let audioManager = window.audioManager;
+
+      // ============================================
+      // QUESTION BANK - 200 Soal Pengenalan Aksara Sunda
+      // ============================================
+      const questionBank = [
+        // Huruf Ka (ᮊ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮊ",
+          correctAnswer: "ka",
+          wrongAnswers: ["ga", "ja", "ta"],
+          explanation: "Huruf ᮊ dibaca 'ka' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ka' adalah:",
+          aksara: "",
+          correctAnswer: "ᮊ",
+          wrongAnswers: ["ᮌ", "ᮍ", "ᮎ"],
+          explanation: "Huruf ᮊ adalah aksara Sunda untuk 'ka'.",
+        },
+        {
+          question: "Manakah aksara Sunda yang benar untuk 'ka'?",
+          aksara: "",
+          correctAnswer: "ᮊ",
+          wrongAnswers: ["ᮘ", "ᮓ", "ᮕ"],
+          explanation: "ᮊ adalah aksara untuk 'ka'.",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮊ",
+          correctAnswer: "ka",
+          wrongAnswers: ["ki", "ku", "ke"],
+          explanation: "Aksara ᮊ dibaca 'ka'.",
+        },
+        {
+          question: "Huruf ᮊ dalam aksara Latin adalah:",
+          aksara: "ᮊ",
+          correctAnswer: "ka",
+          wrongAnswers: ["ga", "nga", "ca"],
+          explanation: "ᮊ = ka",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ka':",
+          aksara: "",
+          correctAnswer: "ᮊ",
+          wrongAnswers: ["ᮌ", "ᮎ", "ᮐ"],
+          explanation: "ᮊ dibaca 'ka'.",
+        },
+        {
+          question: "Transliterasi dari ᮊ adalah:",
+          aksara: "ᮊ",
+          correctAnswer: "ka",
+          wrongAnswers: ["kha", "qa", "xa"],
+          explanation: "ᮊ = ka",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'k' adalah:",
+          aksara: "",
+          correctAnswer: "ᮊ",
+          wrongAnswers: ["ᮋ", "ᮌ", "ᮍ"],
+          explanation: "ᮊ adalah aksara dasar 'ka'.",
+        },
+        {
+          question: "Huruf ᮊ termasuk aksara:",
+          aksara: "ᮊ",
+          correctAnswer: "ka",
+          wrongAnswers: ["ga", "ta", "pa"],
+          explanation: "ᮊ adalah aksara 'ka'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk suku kata 'ka' adalah:",
+          aksara: "",
+          correctAnswer: "ᮊ",
+          wrongAnswers: ["ᮓ", "ᮔ", "ᮕ"],
+          explanation: "ᮊ = ka",
+        },
+
+        // Huruf Ga (ᮌ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮌ",
+          correctAnswer: "ga",
+          wrongAnswers: ["ka", "ja", "ta"],
+          explanation: "Huruf ᮌ dibaca 'ga' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ga' adalah:",
+          aksara: "",
+          correctAnswer: "ᮌ",
+          wrongAnswers: ["ᮊ", "ᮍ", "ᮎ"],
+          explanation: "Huruf ᮌ adalah aksara Sunda untuk 'ga'.",
+        },
+        {
+          question: "Manakah aksara Sunda yang benar untuk 'ga'?",
+          aksara: "",
+          correctAnswer: "ᮌ",
+          wrongAnswers: ["ᮘ", "ᮓ", "ᮕ"],
+          explanation: "ᮌ adalah aksara untuk 'ga'.",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮌ",
+          correctAnswer: "ga",
+          wrongAnswers: ["gi", "gu", "ge"],
+          explanation: "Aksara ᮌ dibaca 'ga'.",
+        },
+        {
+          question: "Huruf ᮌ dalam aksara Latin adalah:",
+          aksara: "ᮌ",
+          correctAnswer: "ga",
+          wrongAnswers: ["ka", "nga", "ca"],
+          explanation: "ᮌ = ga",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ga':",
+          aksara: "",
+          correctAnswer: "ᮌ",
+          wrongAnswers: ["ᮊ", "ᮎ", "ᮐ"],
+          explanation: "ᮌ dibaca 'ga'.",
+        },
+        {
+          question: "Transliterasi dari ᮌ adalah:",
+          aksara: "ᮌ",
+          correctAnswer: "ga",
+          wrongAnswers: ["gha", "qa", "xa"],
+          explanation: "ᮌ = ga",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'g' adalah:",
+          aksara: "",
+          correctAnswer: "ᮌ",
+          wrongAnswers: ["ᮋ", "ᮊ", "ᮍ"],
+          explanation: "ᮌ adalah aksara dasar 'ga'.",
+        },
+        {
+          question: "Huruf ᮌ termasuk aksara:",
+          aksara: "ᮌ",
+          correctAnswer: "ga",
+          wrongAnswers: ["ka", "ta", "pa"],
+          explanation: "ᮌ adalah aksara 'ga'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk suku kata 'ga' adalah:",
+          aksara: "",
+          correctAnswer: "ᮌ",
+          wrongAnswers: ["ᮓ", "ᮔ", "ᮕ"],
+          explanation: "ᮌ = ga",
+        },
+
+        // Huruf Nga (ᮍ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮍ",
+          correctAnswer: "nga",
+          wrongAnswers: ["na", "ma", "nya"],
+          explanation: "Huruf ᮍ dibaca 'nga' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'nga' adalah:",
+          aksara: "",
+          correctAnswer: "ᮍ",
+          wrongAnswers: ["ᮔ", "ᮙ", "ᮚ"],
+          explanation: "Huruf ᮍ adalah aksara Sunda untuk 'nga'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'nga'?",
+          aksara: "",
+          correctAnswer: "ᮍ",
+          wrongAnswers: ["ᮊ", "ᮌ", "ᮎ"],
+          explanation: "ᮍ = nga",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮍ",
+          correctAnswer: "nga",
+          wrongAnswers: ["na", "ma", "nya"],
+          explanation: "Aksara ᮍ dibaca 'nga'.",
+        },
+        {
+          question: "Huruf ᮍ dalam aksara Latin adalah:",
+          aksara: "ᮍ",
+          correctAnswer: "nga",
+          wrongAnswers: ["ga", "na", "ca"],
+          explanation: "ᮍ = nga",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'nga':",
+          aksara: "",
+          correctAnswer: "ᮍ",
+          wrongAnswers: ["ᮌ", "ᮎ", "ᮐ"],
+          explanation: "ᮍ dibaca 'nga'.",
+        },
+        {
+          question: "Transliterasi dari ᮍ adalah:",
+          aksara: "ᮍ",
+          correctAnswer: "nga",
+          wrongAnswers: ["ngi", "ngu", "nge"],
+          explanation: "ᮍ = nga",
+        },
+        {
+          question: "Aksara dasar untuk 'nga' adalah:",
+          aksara: "",
+          correctAnswer: "ᮍ",
+          wrongAnswers: ["ᮔ", "ᮊ", "ᮙ"],
+          explanation: "ᮍ adalah aksara 'nga'.",
+        },
+        {
+          question: "Huruf ᮍ termasuk aksara:",
+          aksara: "ᮍ",
+          correctAnswer: "nga",
+          wrongAnswers: ["na", "ma", "pa"],
+          explanation: "ᮍ adalah aksara 'nga'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'nga' adalah:",
+          aksara: "",
+          correctAnswer: "ᮍ",
+          wrongAnswers: ["ᮓ", "ᮔ", "ᮕ"],
+          explanation: "ᮍ = nga",
+        },
+
+        // Huruf Ca (ᮎ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮎ",
+          correctAnswer: "ca",
+          wrongAnswers: ["ja", "sa", "ta"],
+          explanation: "Huruf ᮎ dibaca 'ca' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ca' adalah:",
+          aksara: "",
+          correctAnswer: "ᮎ",
+          wrongAnswers: ["ᮏ", "ᮞ", "ᮒ"],
+          explanation: "Huruf ᮎ adalah aksara Sunda untuk 'ca'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ca'?",
+          aksara: "",
+          correctAnswer: "ᮎ",
+          wrongAnswers: ["ᮊ", "ᮌ", "ᮏ"],
+          explanation: "ᮎ = ca",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮎ",
+          correctAnswer: "ca",
+          wrongAnswers: ["ci", "cu", "ce"],
+          explanation: "Aksara ᮎ dibaca 'ca'.",
+        },
+        {
+          question: "Huruf ᮎ dalam aksara Latin adalah:",
+          aksara: "ᮎ",
+          correctAnswer: "ca",
+          wrongAnswers: ["ja", "sa", "ta"],
+          explanation: "ᮎ = ca",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ca':",
+          aksara: "",
+          correctAnswer: "ᮎ",
+          wrongAnswers: ["ᮏ", "ᮐ", "ᮞ"],
+          explanation: "ᮎ dibaca 'ca'.",
+        },
+        {
+          question: "Transliterasi dari ᮎ adalah:",
+          aksara: "ᮎ",
+          correctAnswer: "ca",
+          wrongAnswers: ["cha", "tsa", "za"],
+          explanation: "ᮎ = ca",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'c' adalah:",
+          aksara: "",
+          correctAnswer: "ᮎ",
+          wrongAnswers: ["ᮏ", "ᮊ", "ᮞ"],
+          explanation: "ᮎ adalah aksara dasar 'ca'.",
+        },
+        {
+          question: "Huruf ᮎ termasuk aksara:",
+          aksara: "ᮎ",
+          correctAnswer: "ca",
+          wrongAnswers: ["ja", "ta", "sa"],
+          explanation: "ᮎ adalah aksara 'ca'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ca' adalah:",
+          aksara: "",
+          correctAnswer: "ᮎ",
+          wrongAnswers: ["ᮏ", "ᮔ", "ᮕ"],
+          explanation: "ᮎ = ca",
+        },
+
+        // Huruf Ja (ᮏ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮏ",
+          correctAnswer: "ja",
+          wrongAnswers: ["ca", "sa", "ta"],
+          explanation: "Huruf ᮏ dibaca 'ja' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ja' adalah:",
+          aksara: "",
+          correctAnswer: "ᮏ",
+          wrongAnswers: ["ᮎ", "ᮞ", "ᮒ"],
+          explanation: "Huruf ᮏ adalah aksara Sunda untuk 'ja'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ja'?",
+          aksara: "",
+          correctAnswer: "ᮏ",
+          wrongAnswers: ["ᮊ", "ᮌ", "ᮎ"],
+          explanation: "ᮏ = ja",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮏ",
+          correctAnswer: "ja",
+          wrongAnswers: ["ji", "ju", "je"],
+          explanation: "Aksara ᮏ dibaca 'ja'.",
+        },
+        {
+          question: "Huruf ᮏ dalam aksara Latin adalah:",
+          aksara: "ᮏ",
+          correctAnswer: "ja",
+          wrongAnswers: ["ca", "sa", "ta"],
+          explanation: "ᮏ = ja",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ja':",
+          aksara: "",
+          correctAnswer: "ᮏ",
+          wrongAnswers: ["ᮎ", "ᮐ", "ᮞ"],
+          explanation: "ᮏ dibaca 'ja'.",
+        },
+        {
+          question: "Transliterasi dari ᮏ adalah:",
+          aksara: "ᮏ",
+          correctAnswer: "ja",
+          wrongAnswers: ["jha", "za", "dza"],
+          explanation: "ᮏ = ja",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'j' adalah:",
+          aksara: "",
+          correctAnswer: "ᮏ",
+          wrongAnswers: ["ᮎ", "ᮊ", "ᮞ"],
+          explanation: "ᮏ adalah aksara dasar 'ja'.",
+        },
+        {
+          question: "Huruf ᮏ termasuk aksara:",
+          aksara: "ᮏ",
+          correctAnswer: "ja",
+          wrongAnswers: ["ca", "ta", "sa"],
+          explanation: "ᮏ adalah aksara 'ja'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ja' adalah:",
+          aksara: "",
+          correctAnswer: "ᮏ",
+          wrongAnswers: ["ᮎ", "ᮔ", "ᮕ"],
+          explanation: "ᮏ = ja",
+        },
+
+        // Huruf Nya (ᮚ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮚ",
+          correctAnswer: "nya",
+          wrongAnswers: ["na", "ma", "nga"],
+          explanation: "Huruf ᮚ dibaca 'nya' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'nya' adalah:",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮔ", "ᮙ", "ᮍ"],
+          explanation: "Huruf ᮚ adalah aksara Sunda untuk 'nya'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'nya'?",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮔ", "ᮙ", "ᮍ"],
+          explanation: "ᮚ = nya",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮚ",
+          correctAnswer: "nya",
+          wrongAnswers: ["na", "ma", "nga"],
+          explanation: "Aksara ᮚ dibaca 'nya'.",
+        },
+        {
+          question: "Huruf ᮚ dalam aksara Latin adalah:",
+          aksara: "ᮚ",
+          correctAnswer: "nya",
+          wrongAnswers: ["na", "ma", "nga"],
+          explanation: "ᮚ = nya",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'nya':",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮔ", "ᮍ", "ᮙ"],
+          explanation: "ᮚ dibaca 'nya'.",
+        },
+        {
+          question: "Transliterasi dari ᮚ adalah:",
+          aksara: "ᮚ",
+          correctAnswer: "nya",
+          wrongAnswers: ["nyi", "nyu", "nye"],
+          explanation: "ᮚ = nya",
+        },
+        {
+          question: "Aksara dasar untuk 'nya' adalah:",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮔ", "ᮙ", "ᮍ"],
+          explanation: "ᮚ adalah aksara 'nya'.",
+        },
+        {
+          question: "Huruf ᮚ termasuk aksara:",
+          aksara: "ᮚ",
+          correctAnswer: "nya",
+          wrongAnswers: ["na", "ma", "nga"],
+          explanation: "ᮚ adalah aksara 'nya'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'nya' adalah:",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮔ", "ᮙ", "ᮕ"],
+          explanation: "ᮚ = nya",
+        },
+
+        // Huruf Ta (ᮒ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮒ",
+          correctAnswer: "ta",
+          wrongAnswers: ["da", "pa", "ka"],
+          explanation: "Huruf ᮒ dibaca 'ta' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ta' adalah:",
+          aksara: "",
+          correctAnswer: "ᮒ",
+          wrongAnswers: ["ᮓ", "ᮕ", "ᮊ"],
+          explanation: "Huruf ᮒ adalah aksara Sunda untuk 'ta'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ta'?",
+          aksara: "",
+          correctAnswer: "ᮒ",
+          wrongAnswers: ["ᮓ", "ᮔ", "ᮕ"],
+          explanation: "ᮒ = ta",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮒ",
+          correctAnswer: "ta",
+          wrongAnswers: ["ti", "tu", "te"],
+          explanation: "Aksara ᮒ dibaca 'ta'.",
+        },
+        {
+          question: "Huruf ᮒ dalam aksara Latin adalah:",
+          aksara: "ᮒ",
+          correctAnswer: "ta",
+          wrongAnswers: ["da", "pa", "ka"],
+          explanation: "ᮒ = ta",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ta':",
+          aksara: "",
+          correctAnswer: "ᮒ",
+          wrongAnswers: ["ᮓ", "ᮕ", "ᮊ"],
+          explanation: "ᮒ dibaca 'ta'.",
+        },
+        {
+          question: "Transliterasi dari ᮒ adalah:",
+          aksara: "ᮒ",
+          correctAnswer: "ta",
+          wrongAnswers: ["tha", "tsa", "da"],
+          explanation: "ᮒ = ta",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 't' adalah:",
+          aksara: "",
+          correctAnswer: "ᮒ",
+          wrongAnswers: ["ᮓ", "ᮕ", "ᮊ"],
+          explanation: "ᮒ adalah aksara dasar 'ta'.",
+        },
+        {
+          question: "Huruf ᮒ termasuk aksara:",
+          aksara: "ᮒ",
+          correctAnswer: "ta",
+          wrongAnswers: ["da", "pa", "ka"],
+          explanation: "ᮒ adalah aksara 'ta'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ta' adalah:",
+          aksara: "",
+          correctAnswer: "ᮒ",
+          wrongAnswers: ["ᮓ", "ᮔ", "ᮕ"],
+          explanation: "ᮒ = ta",
+        },
+
+        // Huruf Da (ᮓ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮓ",
+          correctAnswer: "da",
+          wrongAnswers: ["ta", "pa", "ba"],
+          explanation: "Huruf ᮓ dibaca 'da' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'da' adalah:",
+          aksara: "",
+          correctAnswer: "ᮓ",
+          wrongAnswers: ["ᮒ", "ᮕ", "ᮘ"],
+          explanation: "Huruf ᮓ adalah aksara Sunda untuk 'da'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'da'?",
+          aksara: "",
+          correctAnswer: "ᮓ",
+          wrongAnswers: ["ᮒ", "ᮔ", "ᮕ"],
+          explanation: "ᮓ = da",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮓ",
+          correctAnswer: "da",
+          wrongAnswers: ["di", "du", "de"],
+          explanation: "Aksara ᮓ dibaca 'da'.",
+        },
+        {
+          question: "Huruf ᮓ dalam aksara Latin adalah:",
+          aksara: "ᮓ",
+          correctAnswer: "da",
+          wrongAnswers: ["ta", "pa", "ba"],
+          explanation: "ᮓ = da",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'da':",
+          aksara: "",
+          correctAnswer: "ᮓ",
+          wrongAnswers: ["ᮒ", "ᮕ", "ᮘ"],
+          explanation: "ᮓ dibaca 'da'.",
+        },
+        {
+          question: "Transliterasi dari ᮓ adalah:",
+          aksara: "ᮓ",
+          correctAnswer: "da",
+          wrongAnswers: ["dha", "dza", "ta"],
+          explanation: "ᮓ = da",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'd' adalah:",
+          aksara: "",
+          correctAnswer: "ᮓ",
+          wrongAnswers: ["ᮒ", "ᮕ", "ᮘ"],
+          explanation: "ᮓ adalah aksara dasar 'da'.",
+        },
+        {
+          question: "Huruf ᮓ termasuk aksara:",
+          aksara: "ᮓ",
+          correctAnswer: "da",
+          wrongAnswers: ["ta", "pa", "ba"],
+          explanation: "ᮓ adalah aksara 'da'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'da' adalah:",
+          aksara: "",
+          correctAnswer: "ᮓ",
+          wrongAnswers: ["ᮒ", "ᮔ", "ᮕ"],
+          explanation: "ᮓ = da",
+        },
+
+        // Huruf Na (ᮔ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮔ",
+          correctAnswer: "na",
+          wrongAnswers: ["ma", "nga", "nya"],
+          explanation: "Huruf ᮔ dibaca 'na' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'na' adalah:",
+          aksara: "",
+          correctAnswer: "ᮔ",
+          wrongAnswers: ["ᮙ", "ᮍ", "ᮚ"],
+          explanation: "Huruf ᮔ adalah aksara Sunda untuk 'na'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'na'?",
+          aksara: "",
+          correctAnswer: "ᮔ",
+          wrongAnswers: ["ᮙ", "ᮍ", "ᮚ"],
+          explanation: "ᮔ = na",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮔ",
+          correctAnswer: "na",
+          wrongAnswers: ["ni", "nu", "ne"],
+          explanation: "Aksara ᮔ dibaca 'na'.",
+        },
+        {
+          question: "Huruf ᮔ dalam aksara Latin adalah:",
+          aksara: "ᮔ",
+          correctAnswer: "na",
+          wrongAnswers: ["ma", "nga", "nya"],
+          explanation: "ᮔ = na",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'na':",
+          aksara: "",
+          correctAnswer: "ᮔ",
+          wrongAnswers: ["ᮙ", "ᮍ", "ᮚ"],
+          explanation: "ᮔ dibaca 'na'.",
+        },
+        {
+          question: "Transliterasi dari ᮔ adalah:",
+          aksara: "ᮔ",
+          correctAnswer: "na",
+          wrongAnswers: ["nya", "nga", "ma"],
+          explanation: "ᮔ = na",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'n' adalah:",
+          aksara: "",
+          correctAnswer: "ᮔ",
+          wrongAnswers: ["ᮙ", "ᮍ", "ᮚ"],
+          explanation: "ᮔ adalah aksara dasar 'na'.",
+        },
+        {
+          question: "Huruf ᮔ termasuk aksara:",
+          aksara: "ᮔ",
+          correctAnswer: "na",
+          wrongAnswers: ["ma", "nga", "nya"],
+          explanation: "ᮔ adalah aksara 'na'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'na' adalah:",
+          aksara: "",
+          correctAnswer: "ᮔ",
+          wrongAnswers: ["ᮙ", "ᮍ", "ᮕ"],
+          explanation: "ᮔ = na",
+        },
+
+        // Huruf Pa (ᮕ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮕ",
+          correctAnswer: "pa",
+          wrongAnswers: ["ba", "ma", "fa"],
+          explanation: "Huruf ᮕ dibaca 'pa' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'pa' adalah:",
+          aksara: "",
+          correctAnswer: "ᮕ",
+          wrongAnswers: ["ᮘ", "ᮙ", "ᮖ"],
+          explanation: "Huruf ᮕ adalah aksara Sunda untuk 'pa'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'pa'?",
+          aksara: "",
+          correctAnswer: "ᮕ",
+          wrongAnswers: ["ᮘ", "ᮙ", "ᮓ"],
+          explanation: "ᮕ = pa",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮕ",
+          correctAnswer: "pa",
+          wrongAnswers: ["pi", "pu", "pe"],
+          explanation: "Aksara ᮕ dibaca 'pa'.",
+        },
+        {
+          question: "Huruf ᮕ dalam aksara Latin adalah:",
+          aksara: "ᮕ",
+          correctAnswer: "pa",
+          wrongAnswers: ["ba", "ma", "fa"],
+          explanation: "ᮕ = pa",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'pa':",
+          aksara: "",
+          correctAnswer: "ᮕ",
+          wrongAnswers: ["ᮘ", "ᮙ", "ᮖ"],
+          explanation: "ᮕ dibaca 'pa'.",
+        },
+        {
+          question: "Transliterasi dari ᮕ adalah:",
+          aksara: "ᮕ",
+          correctAnswer: "pa",
+          wrongAnswers: ["pha", "ba", "fa"],
+          explanation: "ᮕ = pa",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'p' adalah:",
+          aksara: "",
+          correctAnswer: "ᮕ",
+          wrongAnswers: ["ᮘ", "ᮙ", "ᮖ"],
+          explanation: "ᮕ adalah aksara dasar 'pa'.",
+        },
+        {
+          question: "Huruf ᮕ termasuk aksara:",
+          aksara: "ᮕ",
+          correctAnswer: "pa",
+          wrongAnswers: ["ba", "ma", "fa"],
+          explanation: "ᮕ adalah aksara 'pa'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'pa' adalah:",
+          aksara: "",
+          correctAnswer: "ᮕ",
+          wrongAnswers: ["ᮘ", "ᮙ", "ᮓ"],
+          explanation: "ᮕ = pa",
+        },
+
+        // Huruf Ba (ᮘ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮘ",
+          correctAnswer: "ba",
+          wrongAnswers: ["pa", "ma", "wa"],
+          explanation: "Huruf ᮘ dibaca 'ba' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ba' adalah:",
+          aksara: "",
+          correctAnswer: "ᮘ",
+          wrongAnswers: ["ᮕ", "ᮙ", "ᮝ"],
+          explanation: "Huruf ᮘ adalah aksara Sunda untuk 'ba'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ba'?",
+          aksara: "",
+          correctAnswer: "ᮘ",
+          wrongAnswers: ["ᮕ", "ᮙ", "ᮝ"],
+          explanation: "ᮘ = ba",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮘ",
+          correctAnswer: "ba",
+          wrongAnswers: ["bi", "bu", "be"],
+          explanation: "Aksara ᮘ dibaca 'ba'.",
+        },
+        {
+          question: "Huruf ᮘ dalam aksara Latin adalah:",
+          aksara: "ᮘ",
+          correctAnswer: "ba",
+          wrongAnswers: ["pa", "ma", "wa"],
+          explanation: "ᮘ = ba",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ba':",
+          aksara: "",
+          correctAnswer: "ᮘ",
+          wrongAnswers: ["ᮕ", "ᮙ", "ᮝ"],
+          explanation: "ᮘ dibaca 'ba'.",
+        },
+        {
+          question: "Transliterasi dari ᮘ adalah:",
+          aksara: "ᮘ",
+          correctAnswer: "ba",
+          wrongAnswers: ["bha", "pa", "wa"],
+          explanation: "ᮘ = ba",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'b' adalah:",
+          aksara: "",
+          correctAnswer: "ᮘ",
+          wrongAnswers: ["ᮕ", "ᮙ", "ᮝ"],
+          explanation: "ᮘ adalah aksara dasar 'ba'.",
+        },
+        {
+          question: "Huruf ᮘ termasuk aksara:",
+          aksara: "ᮘ",
+          correctAnswer: "ba",
+          wrongAnswers: ["pa", "ma", "wa"],
+          explanation: "ᮘ adalah aksara 'ba'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ba' adalah:",
+          aksara: "",
+          correctAnswer: "ᮘ",
+          wrongAnswers: ["ᮕ", "ᮙ", "ᮓ"],
+          explanation: "ᮘ = ba",
+        },
+
+        // Huruf Ma (ᮙ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮙ",
+          correctAnswer: "ma",
+          wrongAnswers: ["na", "ba", "wa"],
+          explanation: "Huruf ᮙ dibaca 'ma' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ma' adalah:",
+          aksara: "",
+          correctAnswer: "ᮙ",
+          wrongAnswers: ["ᮔ", "ᮘ", "ᮝ"],
+          explanation: "Huruf ᮙ adalah aksara Sunda untuk 'ma'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ma'?",
+          aksara: "",
+          correctAnswer: "ᮙ",
+          wrongAnswers: ["ᮔ", "ᮘ", "ᮝ"],
+          explanation: "ᮙ = ma",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮙ",
+          correctAnswer: "ma",
+          wrongAnswers: ["mi", "mu", "me"],
+          explanation: "Aksara ᮙ dibaca 'ma'.",
+        },
+        {
+          question: "Huruf ᮙ dalam aksara Latin adalah:",
+          aksara: "ᮙ",
+          correctAnswer: "ma",
+          wrongAnswers: ["na", "ba", "wa"],
+          explanation: "ᮙ = ma",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ma':",
+          aksara: "",
+          correctAnswer: "ᮙ",
+          wrongAnswers: ["ᮔ", "ᮘ", "ᮝ"],
+          explanation: "ᮙ dibaca 'ma'.",
+        },
+        {
+          question: "Transliterasi dari ᮙ adalah:",
+          aksara: "ᮙ",
+          correctAnswer: "ma",
+          wrongAnswers: ["mha", "na", "ba"],
+          explanation: "ᮙ = ma",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'm' adalah:",
+          aksara: "",
+          correctAnswer: "ᮙ",
+          wrongAnswers: ["ᮔ", "ᮘ", "ᮝ"],
+          explanation: "ᮙ adalah aksara dasar 'ma'.",
+        },
+        {
+          question: "Huruf ᮙ termasuk aksara:",
+          aksara: "ᮙ",
+          correctAnswer: "ma",
+          wrongAnswers: ["na", "ba", "wa"],
+          explanation: "ᮙ adalah aksara 'ma'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ma' adalah:",
+          aksara: "",
+          correctAnswer: "ᮙ",
+          wrongAnswers: ["ᮔ", "ᮘ", "ᮓ"],
+          explanation: "ᮙ = ma",
+        },
+
+        // Huruf Ya (ᮚ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮚ",
+          correctAnswer: "ya",
+          wrongAnswers: ["wa", "ra", "la"],
+          explanation: "Huruf ᮚ dibaca 'ya' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ya' adalah:",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮝ", "ᮛ", "ᮜ"],
+          explanation: "Huruf ᮚ adalah aksara Sunda untuk 'ya'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ya'?",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮝ", "ᮛ", "ᮜ"],
+          explanation: "ᮚ = ya",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮚ",
+          correctAnswer: "ya",
+          wrongAnswers: ["yi", "yu", "ye"],
+          explanation: "Aksara ᮚ dibaca 'ya'.",
+        },
+        {
+          question: "Huruf ᮚ dalam aksara Latin adalah:",
+          aksara: "ᮚ",
+          correctAnswer: "ya",
+          wrongAnswers: ["wa", "ra", "la"],
+          explanation: "ᮚ = ya",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ya':",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮝ", "ᮛ", "ᮜ"],
+          explanation: "ᮚ dibaca 'ya'.",
+        },
+        {
+          question: "Transliterasi dari ᮚ adalah:",
+          aksara: "ᮚ",
+          correctAnswer: "ya",
+          wrongAnswers: ["yha", "wa", "ra"],
+          explanation: "ᮚ = ya",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'y' adalah:",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮝ", "ᮛ", "ᮜ"],
+          explanation: "ᮚ adalah aksara dasar 'ya'.",
+        },
+        {
+          question: "Huruf ᮚ termasuk aksara:",
+          aksara: "ᮚ",
+          correctAnswer: "ya",
+          wrongAnswers: ["wa", "ra", "la"],
+          explanation: "ᮚ adalah aksara 'ya'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ya' adalah:",
+          aksara: "",
+          correctAnswer: "ᮚ",
+          wrongAnswers: ["ᮝ", "ᮛ", "ᮓ"],
+          explanation: "ᮚ = ya",
+        },
+
+        // Huruf Ra (ᮛ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮛ",
+          correctAnswer: "ra",
+          wrongAnswers: ["la", "wa", "ya"],
+          explanation: "Huruf ᮛ dibaca 'ra' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ra' adalah:",
+          aksara: "",
+          correctAnswer: "ᮛ",
+          wrongAnswers: ["ᮜ", "ᮝ", "ᮚ"],
+          explanation: "Huruf ᮛ adalah aksara Sunda untuk 'ra'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ra'?",
+          aksara: "",
+          correctAnswer: "ᮛ",
+          wrongAnswers: ["ᮜ", "ᮝ", "ᮚ"],
+          explanation: "ᮛ = ra",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮛ",
+          correctAnswer: "ra",
+          wrongAnswers: ["ri", "ru", "re"],
+          explanation: "Aksara ᮛ dibaca 'ra'.",
+        },
+        {
+          question: "Huruf ᮛ dalam aksara Latin adalah:",
+          aksara: "ᮛ",
+          correctAnswer: "ra",
+          wrongAnswers: ["la", "wa", "ya"],
+          explanation: "ᮛ = ra",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ra':",
+          aksara: "",
+          correctAnswer: "ᮛ",
+          wrongAnswers: ["ᮜ", "ᮝ", "ᮚ"],
+          explanation: "ᮛ dibaca 'ra'.",
+        },
+        {
+          question: "Transliterasi dari ᮛ adalah:",
+          aksara: "ᮛ",
+          correctAnswer: "ra",
+          wrongAnswers: ["rha", "la", "wa"],
+          explanation: "ᮛ = ra",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'r' adalah:",
+          aksara: "",
+          correctAnswer: "ᮛ",
+          wrongAnswers: ["ᮜ", "ᮝ", "ᮚ"],
+          explanation: "ᮛ adalah aksara dasar 'ra'.",
+        },
+        {
+          question: "Huruf ᮛ termasuk aksara:",
+          aksara: "ᮛ",
+          correctAnswer: "ra",
+          wrongAnswers: ["la", "wa", "ya"],
+          explanation: "ᮛ adalah aksara 'ra'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ra' adalah:",
+          aksara: "",
+          correctAnswer: "ᮛ",
+          wrongAnswers: ["ᮜ", "ᮝ", "ᮓ"],
+          explanation: "ᮛ = ra",
+        },
+
+        // Huruf La (ᮜ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮜ",
+          correctAnswer: "la",
+          wrongAnswers: ["ra", "wa", "ya"],
+          explanation: "Huruf ᮜ dibaca 'la' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'la' adalah:",
+          aksara: "",
+          correctAnswer: "ᮜ",
+          wrongAnswers: ["ᮛ", "ᮝ", "ᮚ"],
+          explanation: "Huruf ᮜ adalah aksara Sunda untuk 'la'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'la'?",
+          aksara: "",
+          correctAnswer: "ᮜ",
+          wrongAnswers: ["ᮛ", "ᮝ", "ᮚ"],
+          explanation: "ᮜ = la",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮜ",
+          correctAnswer: "la",
+          wrongAnswers: ["li", "lu", "le"],
+          explanation: "Aksara ᮜ dibaca 'la'.",
+        },
+        {
+          question: "Huruf ᮜ dalam aksara Latin adalah:",
+          aksara: "ᮜ",
+          correctAnswer: "la",
+          wrongAnswers: ["ra", "wa", "ya"],
+          explanation: "ᮜ = la",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'la':",
+          aksara: "",
+          correctAnswer: "ᮜ",
+          wrongAnswers: ["ᮛ", "ᮝ", "ᮚ"],
+          explanation: "ᮜ dibaca 'la'.",
+        },
+        {
+          question: "Transliterasi dari ᮜ adalah:",
+          aksara: "ᮜ",
+          correctAnswer: "la",
+          wrongAnswers: ["lha", "ra", "wa"],
+          explanation: "ᮜ = la",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'l' adalah:",
+          aksara: "",
+          correctAnswer: "ᮜ",
+          wrongAnswers: ["ᮛ", "ᮝ", "ᮚ"],
+          explanation: "ᮜ adalah aksara dasar 'la'.",
+        },
+        {
+          question: "Huruf ᮜ termasuk aksara:",
+          aksara: "ᮜ",
+          correctAnswer: "la",
+          wrongAnswers: ["ra", "wa", "ya"],
+          explanation: "ᮜ adalah aksara 'la'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'la' adalah:",
+          aksara: "",
+          correctAnswer: "ᮜ",
+          wrongAnswers: ["ᮛ", "ᮝ", "ᮓ"],
+          explanation: "ᮜ = la",
+        },
+
+        // Huruf Wa (ᮝ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮝ",
+          correctAnswer: "wa",
+          wrongAnswers: ["ya", "ra", "la"],
+          explanation: "Huruf ᮝ dibaca 'wa' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'wa' adalah:",
+          aksara: "",
+          correctAnswer: "ᮝ",
+          wrongAnswers: ["ᮚ", "ᮛ", "ᮜ"],
+          explanation: "Huruf ᮝ adalah aksara Sunda untuk 'wa'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'wa'?",
+          aksara: "",
+          correctAnswer: "ᮝ",
+          wrongAnswers: ["ᮚ", "ᮛ", "ᮜ"],
+          explanation: "ᮝ = wa",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮝ",
+          correctAnswer: "wa",
+          wrongAnswers: ["wi", "wu", "we"],
+          explanation: "Aksara ᮝ dibaca 'wa'.",
+        },
+        {
+          question: "Huruf ᮝ dalam aksara Latin adalah:",
+          aksara: "ᮝ",
+          correctAnswer: "wa",
+          wrongAnswers: ["ya", "ra", "la"],
+          explanation: "ᮝ = wa",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'wa':",
+          aksara: "",
+          correctAnswer: "ᮝ",
+          wrongAnswers: ["ᮚ", "ᮛ", "ᮜ"],
+          explanation: "ᮝ dibaca 'wa'.",
+        },
+        {
+          question: "Transliterasi dari ᮝ adalah:",
+          aksara: "ᮝ",
+          correctAnswer: "wa",
+          wrongAnswers: ["wha", "ya", "ra"],
+          explanation: "ᮝ = wa",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'w' adalah:",
+          aksara: "",
+          correctAnswer: "ᮝ",
+          wrongAnswers: ["ᮚ", "ᮛ", "ᮜ"],
+          explanation: "ᮝ adalah aksara dasar 'wa'.",
+        },
+        {
+          question: "Huruf ᮝ termasuk aksara:",
+          aksara: "ᮝ",
+          correctAnswer: "wa",
+          wrongAnswers: ["ya", "ra", "la"],
+          explanation: "ᮝ adalah aksara 'wa'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'wa' adalah:",
+          aksara: "",
+          correctAnswer: "ᮝ",
+          wrongAnswers: ["ᮚ", "ᮛ", "ᮓ"],
+          explanation: "ᮝ = wa",
+        },
+
+        // Huruf Sa (ᮞ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮞ",
+          correctAnswer: "sa",
+          wrongAnswers: ["ca", "ja", "ta"],
+          explanation: "Huruf ᮞ dibaca 'sa' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'sa' adalah:",
+          aksara: "",
+          correctAnswer: "ᮞ",
+          wrongAnswers: ["ᮎ", "ᮏ", "ᮒ"],
+          explanation: "Huruf ᮞ adalah aksara Sunda untuk 'sa'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'sa'?",
+          aksara: "",
+          correctAnswer: "ᮞ",
+          wrongAnswers: ["ᮎ", "ᮏ", "ᮒ"],
+          explanation: "ᮞ = sa",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮞ",
+          correctAnswer: "sa",
+          wrongAnswers: ["si", "su", "se"],
+          explanation: "Aksara ᮞ dibaca 'sa'.",
+        },
+        {
+          question: "Huruf ᮞ dalam aksara Latin adalah:",
+          aksara: "ᮞ",
+          correctAnswer: "sa",
+          wrongAnswers: ["ca", "ja", "ta"],
+          explanation: "ᮞ = sa",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'sa':",
+          aksara: "",
+          correctAnswer: "ᮞ",
+          wrongAnswers: ["ᮎ", "ᮏ", "ᮒ"],
+          explanation: "ᮞ dibaca 'sa'.",
+        },
+        {
+          question: "Transliterasi dari ᮞ adalah:",
+          aksara: "ᮞ",
+          correctAnswer: "sa",
+          wrongAnswers: ["sha", "ca", "ja"],
+          explanation: "ᮞ = sa",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 's' adalah:",
+          aksara: "",
+          correctAnswer: "ᮞ",
+          wrongAnswers: ["ᮎ", "ᮏ", "ᮒ"],
+          explanation: "ᮞ adalah aksara dasar 'sa'.",
+        },
+        {
+          question: "Huruf ᮞ termasuk aksara:",
+          aksara: "ᮞ",
+          correctAnswer: "sa",
+          wrongAnswers: ["ca", "ja", "ta"],
+          explanation: "ᮞ adalah aksara 'sa'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'sa' adalah:",
+          aksara: "",
+          correctAnswer: "ᮞ",
+          wrongAnswers: ["ᮎ", "ᮏ", "ᮓ"],
+          explanation: "ᮞ = sa",
+        },
+
+        // Huruf Ha (ᮠ) - 10 soal
+        {
+          question: "Huruf aksara Sunda berikut ini dibaca:",
+          aksara: "ᮠ",
+          correctAnswer: "ha",
+          wrongAnswers: ["ka", "sa", "nga"],
+          explanation: "Huruf ᮠ dibaca 'ha' dalam aksara Sunda.",
+        },
+        {
+          question: "Aksara Sunda untuk huruf 'ha' adalah:",
+          aksara: "",
+          correctAnswer: "ᮠ",
+          wrongAnswers: ["ᮊ", "ᮞ", "ᮍ"],
+          explanation: "Huruf ᮠ adalah aksara Sunda untuk 'ha'.",
+        },
+        {
+          question: "Manakah aksara yang dibaca 'ha'?",
+          aksara: "",
+          correctAnswer: "ᮠ",
+          wrongAnswers: ["ᮊ", "ᮞ", "ᮍ"],
+          explanation: "ᮠ = ha",
+        },
+        {
+          question: "Bagaimana cara membaca aksara ini?",
+          aksara: "ᮠ",
+          correctAnswer: "ha",
+          wrongAnswers: ["hi", "hu", "he"],
+          explanation: "Aksara ᮠ dibaca 'ha'.",
+        },
+        {
+          question: "Huruf ᮠ dalam aksara Latin adalah:",
+          aksara: "ᮠ",
+          correctAnswer: "ha",
+          wrongAnswers: ["ka", "sa", "nga"],
+          explanation: "ᮠ = ha",
+        },
+        {
+          question: "Pilih aksara yang dibaca 'ha':",
+          aksara: "",
+          correctAnswer: "ᮠ",
+          wrongAnswers: ["ᮊ", "ᮞ", "ᮍ"],
+          explanation: "ᮠ dibaca 'ha'.",
+        },
+        {
+          question: "Transliterasi dari ᮠ adalah:",
+          aksara: "ᮠ",
+          correctAnswer: "ha",
+          wrongAnswers: ["kha", "sa", "xa"],
+          explanation: "ᮠ = ha",
+        },
+        {
+          question: "Aksara dasar untuk konsonan 'h' adalah:",
+          aksara: "",
+          correctAnswer: "ᮠ",
+          wrongAnswers: ["ᮊ", "ᮞ", "ᮍ"],
+          explanation: "ᮠ adalah aksara dasar 'ha'.",
+        },
+        {
+          question: "Huruf ᮠ termasuk aksara:",
+          aksara: "ᮠ",
+          correctAnswer: "ha",
+          wrongAnswers: ["ka", "sa", "nga"],
+          explanation: "ᮠ adalah aksara 'ha'.",
+        },
+        {
+          question: "Bentuk aksara Sunda untuk 'ha' adalah:",
+          aksara: "",
+          correctAnswer: "ᮠ",
+          wrongAnswers: ["ᮊ", "ᮞ", "ᮓ"],
+          explanation: "ᮠ = ha",
+        },
+      ];
+
+      // ============================================
+      // QUIZ RANDOMIZATION FUNCTIONS
+      // ============================================
+
+      /**
+       * Shuffle array using Fisher-Yates algorithm
+       */
+      function shuffleArray(array) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled;
+      }
+
+      /**
+       * Select random questions from question bank
+       */
+      function selectRandomQuestions(bank, count = 10) {
+        const shuffled = shuffleArray(bank);
+        return shuffled.slice(0, count);
+      }
+
+      /**
+       * Randomize answer options for a question
+       */
+      function randomizeAnswers(question) {
+        // Create options array with correct answer and wrong answers
+        const allOptions = [question.correctAnswer, ...question.wrongAnswers];
+
+        // Shuffle options
+        const shuffledOptions = shuffleArray(allOptions);
+
+        // Find new index of correct answer
+        const correctIndex = shuffledOptions.indexOf(question.correctAnswer);
+
+        return {
+          question: question.question,
+          aksara: question.aksara,
+          options: shuffledOptions,
+          correct: correctIndex,
+          explanation: question.explanation,
+        };
+      }
+
+      /**
+       * Prepare quiz data: select random questions and randomize answers
+       */
+      function prepareQuizData() {
+        const selectedQuestions = selectRandomQuestions(questionBank, 10);
+        return selectedQuestions.map((q) => randomizeAnswers(q));
+      }
+
+      // Generate quiz data
+      const quizData = prepareQuizData();
+      console.log(
+        "📝 Quiz generated with 10 random questions from 200 questions bank"
+      );
+      console.log("🔀 Answer options randomized for each question");
+
+      let currentQuestion = 0;
+      let score = 0;
+      let userAnswers = [];
+      let startTime = Date.now();
+      let selectedAnswer = null;
+
+      function initializeQuiz() {
+        generateQuizHTML();
+        showQuestion(0);
+        updateProgress();
+      }
+
+      function generateQuizHTML() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+
+        quizData.forEach((q, index) => {
+          const questionHTML = `
+                    <div class="question-card" id="question-${index}">
+                        <div class="question-number">Soal ${index + 1} dari ${
+            quizData.length
+          }</div>
+                        <div class="question-text">${q.question}</div>
+                        ${
+                          q.aksara
+                            ? `<div class="aksara-display">${q.aksara}</div>`
+                            : ""
+                        }
+                        <div class="options-grid">
+                            ${q.options
+                              .map(
+                                (option, optIndex) => `
+                                <button class="option-btn" onclick="selectAnswer(${index}, ${optIndex})">
+                                    ${option}
+                                </button>
+                            `
+                              )
+                              .join("")}
+                        </div>
+                        <div class="feedback" id="feedback-${index}"></div>
+                        <div class="controls">
+                            <button class="btn btn-secondary" onclick="previousQuestion()" ${
+                              index === 0 ? 'style="visibility: hidden"' : ""
+                            }>
+                                <i data-feather="arrow-left"></i> Sebelumnya
+                            </button>
+                            <button class="btn btn-primary" id="nextBtn-${index}" onclick="nextQuestion()" disabled>
+                                ${
+                                  index === quizData.length - 1
+                                    ? "Selesai"
+                                    : "Selanjutnya"
+                                } 
+                                <i data-feather="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+          container.innerHTML += questionHTML;
+        });
+      }
+
+      function showQuestion(index) {
+        // Hide all questions
+        document.querySelectorAll(".question-card").forEach((card) => {
+          card.classList.remove("active");
+        });
+
+        // Show current question
+        document.getElementById(`question-${index}`).classList.add("active");
+
+        // Update progress
+        updateProgress();
+
+        // Re-initialize feather icons
+        feather.replace();
+      }
+
+      function selectAnswer(questionIndex, answerIndex) {
+        if (questionIndex !== currentQuestion) return;
+
+        // Play click sound
+        if (audioManager) {
+          audioManager.playClick();
+        }
+
+        selectedAnswer = answerIndex;
+
+        // Remove previous selections
+        document
+          .querySelectorAll(`#question-${questionIndex} .option-btn`)
+          .forEach((btn) => {
+            btn.classList.remove("selected");
+          });
+
+        // Mark selected answer
+        document
+          .querySelectorAll(`#question-${questionIndex} .option-btn`)
+          [answerIndex].classList.add("selected");
+
+        // Enable next button
+        document.getElementById(`nextBtn-${questionIndex}`).disabled = false;
+
+        // Show feedback
+        showFeedback(questionIndex, answerIndex);
+      }
+
+      function showFeedback(questionIndex, answerIndex) {
+        const question = quizData[questionIndex];
+        const feedback = document.getElementById(`feedback-${questionIndex}`);
+        const options = document.querySelectorAll(
+          `#question-${questionIndex} .option-btn`
+        );
+
+        // Mark correct answer
+        options[question.correct].classList.add("correct");
+
+        if (answerIndex === question.correct) {
+          // Play correct sound
+          if (audioManager) {
+            audioManager.playCorrect();
+          }
+
+          feedback.className = "feedback correct";
+          feedback.innerHTML = `<strong>✓ Benar!</strong> ${question.explanation}`;
+          score += 10;
+        } else {
+          // Play wrong sound
+          if (audioManager) {
+            audioManager.playWrong();
+          }
+
+          options[answerIndex].classList.add("incorrect");
+          feedback.className = "feedback incorrect";
+          feedback.innerHTML = `<strong>✗ Salah.</strong> ${question.explanation}`;
+        }
+
+        feedback.style.display = "block";
+        userAnswers[questionIndex] = answerIndex;
+      }
+
+      function nextQuestion() {
+        if (selectedAnswer === null) return;
+
+        // Play click sound for next button
+        if (audioManager) {
+          audioManager.playClick();
+        }
+
+        if (currentQuestion < quizData.length - 1) {
+          currentQuestion++;
+          selectedAnswer = null;
+          showQuestion(currentQuestion);
+        } else {
+          showResults();
+        }
+      }
+
+      function previousQuestion() {
+        if (currentQuestion > 0) {
+          // Play click sound for previous button
+          if (audioManager) {
+            audioManager.playClick();
+          }
+
+          currentQuestion--;
+          selectedAnswer =
+            userAnswers[currentQuestion] !== undefined
+              ? userAnswers[currentQuestion]
+              : null;
+          showQuestion(currentQuestion);
+        }
+      }
+
+      function updateProgress() {
+        const progress = (currentQuestion / quizData.length) * 100;
+        document.getElementById("progressFill").style.width = progress + "%";
+        document.getElementById("progressText").textContent = `Soal ${
+          currentQuestion + 1
+        } dari ${quizData.length}`;
+      }
+
+      async function showResults() {
+        const endTime = Date.now();
+        const timeTaken = Math.floor((endTime - startTime) / 1000);
+        const minutes = Math.floor(timeTaken / 60);
+        const seconds = timeTaken % 60;
+
+        const correctCount = userAnswers.filter(
+          (answer, index) => answer === quizData[index].correct
+        ).length;
+        const wrongCount = quizData.length - correctCount;
+        const accuracy = Math.round((correctCount / quizData.length) * 100);
+
+        // Calculate score (10 points per correct answer)
+        const finalScore = correctCount * 10;
+        const maxScore = quizData.length * 10;
+
+        console.log(`📊 Final Results:`);
+        console.log(`   Score: ${finalScore}/${maxScore}`);
+        console.log(`   Correct: ${correctCount}/${quizData.length}`);
+        console.log(`   Accuracy: ${accuracy}%`);
+
+        // Use GameProgressManager to complete game
+        if (gameManager) {
+          await gameManager.completeGame(finalScore, maxScore, true);
+        } else {
+          // Fallback jika gameManager tidak ada
+          alert(`Skor Anda: ${finalScore}/${maxScore}\nAkurasi: ${accuracy}%`);
+          window.location.href = "../games.html";
+        }
+      }
+
+      function nextLevel() {
+        window.location.href = "level-2-menulis.html";
+      }
+
+      // Audio toggle function
+      function toggleAudio() {
+        if (audioManager) {
+          const enabled = audioManager.toggle();
+          updateAudioButton();
+          console.log(`🔊 Audio ${enabled ? "enabled" : "disabled"}`);
+        }
+      }
+
+      function updateAudioButton() {
+        const audioIcon = document.getElementById("audioIcon");
+        const audioToggle = document.getElementById("audioToggle");
+
+        if (!audioIcon || !audioToggle) return;
+
+        if (audioManager && audioManager.isEnabled()) {
+          audioIcon.setAttribute("data-feather", "volume-2");
+          audioToggle.style.opacity = "1";
+        } else {
+          audioIcon.setAttribute("data-feather", "volume-x");
+          audioToggle.style.opacity = "0.5";
+        }
+
+        feather.replace();
+      }
+
+      // Initialize quiz when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("🎮 Level 1: Pengenalan - Starting...");
+
+        // Initialize Game Manager (with error handling)
+        try {
+          if (typeof GameProgressManager !== "undefined") {
+            gameManager = new GameProgressManager(LEVEL_ID, PASSING_GRADE);
+            gameManager.startGame(); // Timer sudah otomatis update display
+            console.log("✅ GameProgressManager initialized");
+            console.log("⏱️ Timer started automatically");
+          } else {
+            console.warn("⚠️ GameProgressManager not loaded, using fallback");
+          }
+        } catch (error) {
+          console.error("❌ Error initializing GameProgressManager:", error);
+        }
+
+        // Initialize quiz
+        initializeQuiz();
+
+        // Update audio button
+        updateAudioButton();
+
+        // Replace feather icons
+        feather.replace();
+      });
+    </script>
+  </body>
+</html>
+

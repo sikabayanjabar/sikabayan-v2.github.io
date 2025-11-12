@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="icon" href="../img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Level 7: Kata Sederhana - Sikabayan</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <style>
+      /* Exercise specific styles */
+      .exercise-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+        min-height: 100vh;
+        background: var(--bg);
+      }
+
+      .exercise-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .exercise-header h1 {
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .exercise-header h1 span {
+        color: var(--primary);
+      }
+
+      .level-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-color);
+        opacity: 0.8;
+      }
+
+      .progress-container {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .progress-text {
+        color: var(--text-color);
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .question-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none;
+      }
+
+      .question-card.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .question-number {
+        color: var(--primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .question-text {
+        color: var(--text-color);
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .word-showcase {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 2rem 0;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+
+      .word-display {
+        text-align: center;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 0.5rem;
+        border: 2px solid var(--primary);
+        min-width: 200px;
+      }
+
+      .sunda-word {
+        font-size: 3rem;
+        color: var(--primary);
+        font-family: "Times New Roman", serif;
+        margin-bottom: 1rem;
+      }
+
+      .latin-word {
+        color: var(--text-color);
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .word-meaning {
+        color: var(--text-color);
+        opacity: 0.7;
+        font-size: 1rem;
+      }
+
+      .syllable-breakdown {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .breakdown-title {
+        text-align: center;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .syllables {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .syllable {
+        text-align: center;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 0.3rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        min-width: 80px;
+      }
+
+      .syllable-sunda {
+        font-size: 2rem;
+        color: var(--primary);
+        font-family: "Times New Roman", serif;
+        margin-bottom: 0.3rem;
+      }
+
+      .syllable-latin {
+        color: var(--text-color);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .plus-sign {
+        font-size: 1.5rem;
+        color: var(--secondary);
+        font-weight: bold;
+      }
+
+      .word-construction {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 0.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+      }
+
+      .construction-title {
+        text-align: center;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .syllable-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      .syllable-option {
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.3rem;
+        padding: 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .syllable-option:hover {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.1);
+      }
+
+      .syllable-option.selected {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.2);
+      }
+
+      .syllable-option.disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      .option-sunda {
+        font-size: 1.5rem;
+        font-family: "Times New Roman", serif;
+        color: var(--primary);
+        margin-bottom: 0.3rem;
+      }
+
+      .option-latin {
+        color: var(--text-color);
+        font-size: 0.8rem;
+      }
+
+      .construction-result {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 0.3rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .result-word {
+        font-size: 2.5rem;
+        color: var(--primary);
+        font-family: "Times New Roman", serif;
+        margin-bottom: 0.5rem;
+      }
+
+      .result-latin {
+        color: var(--text-color);
+        font-weight: 600;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .option {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .option:hover {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.1);
+      }
+
+      .option.selected {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.2);
+      }
+
+      .option.correct {
+        border-color: #10b981;
+        background: rgba(16, 185, 129, 0.2);
+        color: #10b981;
+      }
+
+      .option.incorrect {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+      }
+
+      .option-word-sunda {
+        font-size: 2rem;
+        font-family: "Times New Roman", serif;
+        margin-bottom: 0.5rem;
+      }
+
+      .option-word-latin {
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      .option-word-meaning {
+        color: var(--text-color);
+        opacity: 0.7;
+        font-size: 0.9rem;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+      }
+
+      .btn {
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-color);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .feedback {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        display: none;
+      }
+
+      .feedback.correct {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid #10b981;
+        color: #10b981;
+      }
+
+      .feedback.incorrect {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid #ef4444;
+        color: #ef4444;
+      }
+
+      .result-screen {
+        display: none;
+        text-align: center;
+      }
+
+      .result-screen.show {
+        display: block;
+      }
+
+      .score-display {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+      }
+
+      .result-message {
+        font-size: 1.2rem;
+        color: var(--text-color);
+        margin-bottom: 2rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .stat-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-color);
+        opacity: 0.8;
+        font-size: 0.9rem;
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .exercise-container {
+          padding: 1rem;
+        }
+
+        .level-info {
+          gap: 1rem;
+        }
+
+        .sunda-word {
+          font-size: 2.5rem;
+        }
+
+        .syllables {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .syllable-options {
+          grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+        }
+
+        .controls {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .options {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="exercise-container">
+      <!-- Exercise Header -->
+      <div class="exercise-header">
+        <h1><span>Level 7:</span> Kata Sederhana Aksara Sunda</h1>
+        <p>
+          Pelajari cara membaca dan menyusun kata-kata sederhana dalam aksara
+          Sunda
+        </p>
+        <div class="level-info">
+          <div class="info-item">
+            <i data-feather="target"></i>
+            <span>Target: 80% untuk lulus</span>
+          </div>
+          <div class="info-item">
+            <i data-feather="clock"></i>
+            <span>Waktu: ~20 menit</span>
+          </div>
+          <div class="info-item">
+            <i data-feather="type"></i>
+            <span>9 Soal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Soal 1 dari 9</div>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="quizContainer">
+        <!-- Questions will be generated by JavaScript -->
+      </div>
+
+      <!-- Result Screen -->
+      <div class="result-screen" id="resultScreen">
+        <div class="question-card">
+          <h2>🎉 Level 7 Selesai!</h2>
+          <div class="score-display" id="finalScore">89/100</div>
+          <div class="result-message" id="resultMessage">
+            Bagus! Anda sudah mampu membaca kata-kata sederhana dalam aksara
+            Sunda.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number" id="correctAnswers">8</div>
+              <div class="stat-label">Jawaban Benar</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="incorrectAnswers">1</div>
+              <div class="stat-label">Jawaban Salah</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="timeTaken">18:20</div>
+              <div class="stat-label">Waktu</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="accuracy">89%</div>
+              <div class="stat-label">Akurasi</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button
+              class="btn btn-secondary"
+              onclick="window.location.href='../latihan.html'"
+            >
+              <i data-feather="arrow-left"></i> Kembali ke Menu
+            </button>
+            <button class="btn btn-primary" onclick="nextLevel()">
+              Level Selanjutnya <i data-feather="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Quiz data
+      const quizData = [
+        {
+          question: "Bacalah kata aksara Sunda berikut: ᮊᮥᮓᮤ",
+          type: "reading",
+          targetWord: "ᮊᮥᮓᮤ",
+          syllables: [
+            { sunda: "ᮊᮥ", latin: "ku" },
+            { sunda: "ᮓᮤ", latin: "di" },
+          ],
+          options: [
+            { sunda: "ᮊᮥᮓᮤ", latin: "kudi", meaning: "kulit", correct: true },
+            {
+              sunda: "ᮊᮥᮓᮤ",
+              latin: "kadi",
+              meaning: "seperti",
+              correct: false,
+            },
+            { sunda: "ᮊᮥᮓᮤ", latin: "kodu", meaning: "kode", correct: false },
+            {
+              sunda: "ᮊᮥᮓᮤ",
+              latin: "kidi",
+              meaning: "tidak ada",
+              correct: false,
+            },
+          ],
+          explanation:
+            "Kata ᮊᮥᮓᮤ dibaca 'kudi' yang artinya kulit. Terdiri dari ᮊᮥ (ku) + ᮓᮤ (di).",
+        },
+        {
+          question: "Identifikasi arti dari kata aksara Sunda: ᮘᮥᮊᮥ",
+          type: "meaning_identification",
+          targetWord: "ᮘᮥᮊᮥ",
+          targetReading: "buku",
+          syllables: [
+            { sunda: "ᮘᮥ", latin: "bu" },
+            { sunda: "ᮊᮥ", latin: "ku" },
+          ],
+          options: [
+            { sunda: "ᮘᮥᮊᮥ", latin: "buku", meaning: "buku", correct: true },
+            { sunda: "ᮘᮥᮊᮥ", latin: "buku", meaning: "batu", correct: false },
+            { sunda: "ᮘᮥᮊᮥ", latin: "buku", meaning: "bunga", correct: false },
+            { sunda: "ᮘᮥᮊᮥ", latin: "buku", meaning: "busur", correct: false },
+          ],
+          explanation:
+            "Kata ᮘᮥᮊᮥ (buku) berarti buku, sama seperti dalam bahasa Indonesia.",
+        },
+        {
+          question: "Susun kata 'lima' dalam aksara Sunda:",
+          type: "word_construction",
+          targetWord: "ᮜᮤᮙ",
+          targetReading: "lima",
+          targetMeaning: "lima",
+          syllableOptions: [
+            { sunda: "ᮜᮤ", latin: "li", correct: true },
+            { sunda: "ᮙ", latin: "ma", correct: true },
+            { sunda: "ᮊᮤ", latin: "ki", correct: false },
+            { sunda: "ᮔ", latin: "na", correct: false },
+            { sunda: "ᮞᮤ", latin: "si", correct: false },
+            { sunda: "ᮛ", latin: "ra", correct: false },
+          ],
+          explanation:
+            "Kata 'lima' ditulis sebagai ᮜᮤᮙ, terdiri dari ᮜᮤ (li) + ᮙ (ma).",
+        },
+        {
+          question: "Bacalah kata berikut dan pilih artinya: ᮙᮒ",
+          type: "reading_comprehension",
+          targetWord: "ᮙᮒ",
+          syllables: [
+            { sunda: "ᮙ", latin: "ma" },
+            { sunda: "ᮒ", latin: "ta" },
+          ],
+          options: [
+            { sunda: "ᮙᮒ", latin: "mata", meaning: "mata", correct: true },
+            { sunda: "ᮙᮒ", latin: "mata", meaning: "mata", correct: false },
+            { sunda: "ᮙᮒ", latin: "mata", meaning: "meta", correct: false },
+            { sunda: "ᮙᮒ", latin: "mata", meaning: "moto", correct: false },
+          ],
+          explanation:
+            "Kata ᮙᮒ dibaca 'mata' yang berarti mata, organ penglihatan.",
+        },
+        {
+          question: "Identifikasi kata yang benar untuk 'bapa' (ayah):",
+          type: "word_identification",
+          targetReading: "bapa",
+          targetMeaning: "ayah",
+          options: [
+            { sunda: "ᮘᮕ", latin: "bapa", meaning: "ayah", correct: true },
+            { sunda: "ᮘᮙ", latin: "bama", meaning: "nama", correct: false },
+            { sunda: "ᮘᮔ", latin: "bana", meaning: "benar", correct: false },
+            { sunda: "ᮘᮒ", latin: "bata", meaning: "bata", correct: false },
+          ],
+          explanation:
+            "Kata 'bapa' (ayah) ditulis sebagai ᮘᮕ dalam aksara Sunda.",
+        },
+        {
+          question: "Susun kata 'nami' (nama) dari suku kata berikut:",
+          type: "syllable_arrangement",
+          targetWord: "ᮔᮙᮤ",
+          targetReading: "nami",
+          targetMeaning: "nama",
+          syllableOptions: [
+            { sunda: "ᮔ", latin: "na", position: 0, correct: true },
+            { sunda: "ᮙᮤ", latin: "mi", position: 1, correct: true },
+            { sunda: "ᮊᮤ", latin: "ki", position: null, correct: false },
+            { sunda: "ᮞᮤ", latin: "si", position: null, correct: false },
+            { sunda: "ᮛᮤ", latin: "ri", position: null, correct: false },
+            { sunda: "ᮝᮤ", latin: "wi", position: null, correct: false },
+          ],
+          explanation:
+            "Kata 'nami' (nama) ditulis sebagai ᮔᮙᮤ, terdiri dari ᮔ (na) + ᮙᮤ (mi).",
+        },
+        {
+          question: "Bacalah kata: ᮞᮤᮞ dan tentukan artinya:",
+          type: "reading_comprehension",
+          targetWord: "ᮞᮤᮞ",
+          syllables: [
+            { sunda: "ᮞᮤ", latin: "si" },
+            { sunda: "ᮞ", latin: "sa" },
+          ],
+          options: [
+            { sunda: "ᮞᮤᮞ", latin: "sisa", meaning: "sisa", correct: true },
+            { sunda: "ᮞᮤᮞ", latin: "sisa", meaning: "sasar", correct: false },
+            { sunda: "ᮞᮤᮞ", latin: "sisa", meaning: "susah", correct: false },
+            { sunda: "ᮞᮤᮞ", latin: "sisa", meaning: "sisar", correct: false },
+          ],
+          explanation:
+            "Kata ᮞᮤᮞ dibaca 'sisa' yang artinya sisa atau yang tersisa.",
+        },
+        {
+          question: "Pilih kata aksara Sunda yang tepat untuk 'buah':",
+          type: "word_selection",
+          targetReading: "buah",
+          targetMeaning: "buah",
+          options: [
+            { sunda: "ᮘᮥᮃᮂ", latin: "buah", meaning: "buah", correct: true },
+            { sunda: "ᮘᮥᮞᮂ", latin: "busah", meaning: "busuk", correct: false },
+            { sunda: "ᮘᮥᮔᮂ", latin: "bunah", meaning: "bunuh", correct: false },
+            { sunda: "ᮘᮥᮛᮂ", latin: "burah", meaning: "burah", correct: false },
+          ],
+          explanation: "Kata 'buah' ditulis sebagai ᮘᮥᮃᮂ dalam aksara Sunda.",
+        },
+        {
+          question: "Susun kata 'guru' (guru) dengan benar:",
+          type: "word_construction",
+          targetWord: "ᮌᮥᮛᮥ",
+          targetReading: "guru",
+          targetMeaning: "guru",
+          syllableOptions: [
+            { sunda: "ᮌᮥ", latin: "gu", correct: true },
+            { sunda: "ᮛᮥ", latin: "ru", correct: true },
+            { sunda: "ᮊᮥ", latin: "ku", correct: false },
+            { sunda: "ᮞᮥ", latin: "su", correct: false },
+            { sunda: "ᮔᮥ", latin: "nu", correct: false },
+            { sunda: "ᮘᮥ", latin: "bu", correct: false },
+          ],
+          explanation:
+            "Kata 'guru' ditulis sebagai ᮌᮥᮛᮥ, terdiri dari ᮌᮥ (gu) + ᮛᮥ (ru).",
+        },
+      ];
+
+      let currentQuestion = 0;
+      let score = 0;
+      let userAnswers = [];
+      let startTime = Date.now();
+      let selectedSyllables = [];
+
+      function initializeQuiz() {
+        generateQuizHTML();
+        showQuestion(0);
+        updateProgress();
+      }
+
+      function generateQuizHTML() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+
+        quizData.forEach((question, index) => {
+          let questionHTML = `
+                    <div class="question-card" id="question-${index}">
+                        <div class="question-number">Soal ${index + 1} dari ${
+            quizData.length
+          }</div>
+                        <div class="question-text">${question.question}</div>
+                `;
+
+          // Add word showcase for reading questions
+          if (
+            question.type === "reading" ||
+            question.type === "reading_comprehension" ||
+            question.type === "meaning_identification"
+          ) {
+            questionHTML += `
+                        <div class="word-showcase">
+                            <div class="word-display">
+                                <div class="sunda-word">${
+                                  question.targetWord
+                                }</div>
+                                <div class="latin-word">${
+                                  question.targetReading || "?"
+                                }</div>
+                                <div class="word-meaning">${
+                                  question.targetMeaning || "Tentukan artinya"
+                                }</div>
+                            </div>
+                        </div>
+                    `;
+
+            if (question.syllables) {
+              questionHTML += `
+                            <div class="syllable-breakdown">
+                                <div class="breakdown-title">Pemecahan Suku Kata:</div>
+                                <div class="syllables">
+                                    ${question.syllables
+                                      .map(
+                                        (syllable) => `
+                                        <div class="syllable">
+                                            <div class="syllable-sunda">${syllable.sunda}</div>
+                                            <div class="syllable-latin">${syllable.latin}</div>
+                                        </div>
+                                    `
+                                      )
+                                      .join('<div class="plus-sign">+</div>')}
+                                </div>
+                            </div>
+                        `;
+            }
+          }
+
+          // Add construction area for word building questions
+          if (
+            question.type === "word_construction" ||
+            question.type === "syllable_arrangement"
+          ) {
+            questionHTML += `
+                        <div class="word-construction">
+                            <div class="construction-title">Pilih suku kata yang tepat untuk membentuk kata "${
+                              question.targetReading
+                            }":</div>
+                            <div class="syllable-options" id="syllable-options-${index}">
+                                ${question.syllableOptions
+                                  .map(
+                                    (syllable, syllableIndex) => `
+                                    <div class="syllable-option" onclick="selectSyllable(${index}, ${syllableIndex}, '${syllable.sunda}', '${syllable.latin}')">
+                                        <div class="option-sunda">${syllable.sunda}</div>
+                                        <div class="option-latin">${syllable.latin}</div>
+                                    </div>
+                                `
+                                  )
+                                  .join("")}
+                            </div>
+                            <div class="construction-result" id="construction-result-${index}">
+                                <div class="result-word" id="result-word-${index}">?</div>
+                                <div class="result-latin" id="result-latin-${index}">Pilih suku kata di atas</div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="checkConstruction(${index})" style="margin-top: 1rem;">
+                                <i data-feather="check"></i> Periksa Kata
+                            </button>
+                        </div>
+                    `;
+          } else {
+            // Regular options for other question types
+            questionHTML += `
+                        <div class="options" id="options-${index}">
+                            ${question.options
+                              .map(
+                                (option, optionIndex) => `
+                                <div class="option" onclick="selectAnswer(${index}, ${optionIndex})">
+                                    <div class="option-word-sunda">${option.sunda}</div>
+                                    <div class="option-word-latin">${option.latin}</div>
+                                    <div class="option-word-meaning">${option.meaning}</div>
+                                </div>
+                            `
+                              )
+                              .join("")}
+                        </div>
+                    `;
+          }
+
+          questionHTML += `
+                        <div class="feedback" id="feedback-${index}"></div>
+                        
+                        <div class="controls">
+                            <button class="btn btn-secondary" onclick="previousQuestion()" ${
+                              index === 0 ? 'style="visibility: hidden"' : ""
+                            }>
+                                <i data-feather="arrow-left"></i> Sebelumnya
+                            </button>
+                            <button class="btn btn-primary" id="nextBtn-${index}" onclick="nextQuestion()" disabled>
+                                ${
+                                  index === quizData.length - 1
+                                    ? "Selesai"
+                                    : "Selanjutnya"
+                                } 
+                                <i data-feather="arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+          container.innerHTML += questionHTML;
+        });
+      }
+
+      function selectSyllable(questionIndex, syllableIndex, sunda, latin) {
+        if (!selectedSyllables[questionIndex]) {
+          selectedSyllables[questionIndex] = [];
+        }
+
+        const syllableElement = document.querySelectorAll(
+          `#syllable-options-${questionIndex} .syllable-option`
+        )[syllableIndex];
+
+        if (syllableElement.classList.contains("selected")) {
+          // Deselect
+          syllableElement.classList.remove("selected");
+          selectedSyllables[questionIndex] = selectedSyllables[
+            questionIndex
+          ].filter((s) => s.sunda !== sunda);
+        } else {
+          // Select
+          syllableElement.classList.add("selected");
+          selectedSyllables[questionIndex].push({ sunda, latin });
+        }
+
+        updateConstructionResult(questionIndex);
+      }
+
+      function updateConstructionResult(questionIndex) {
+        const syllables = selectedSyllables[questionIndex] || [];
+        const resultWord = document.getElementById(
+          `result-word-${questionIndex}`
+        );
+        const resultLatin = document.getElementById(
+          `result-latin-${questionIndex}`
+        );
+
+        if (syllables.length === 0) {
+          resultWord.textContent = "?";
+          resultLatin.textContent = "Pilih suku kata di atas";
+        } else {
+          const combinedSunda = syllables.map((s) => s.sunda).join("");
+          const combinedLatin = syllables.map((s) => s.latin).join("");
+          resultWord.textContent = combinedSunda;
+          resultLatin.textContent = combinedLatin;
+        }
+      }
+
+      function checkConstruction(questionIndex) {
+        const question = quizData[questionIndex];
+        const userSyllables = selectedSyllables[questionIndex] || [];
+
+        // Check if the constructed word matches the target
+        const constructedWord = userSyllables.map((s) => s.sunda).join("");
+        const isCorrect = constructedWord === question.targetWord;
+
+        if (isCorrect) {
+          score += Math.round(100 / quizData.length);
+          showFeedback(
+            questionIndex,
+            "correct",
+            "✓ Benar! " + question.explanation
+          );
+        } else {
+          showFeedback(
+            questionIndex,
+            "incorrect",
+            "✗ Salah. " + question.explanation
+          );
+        }
+
+        // Enable next button
+        document.getElementById(`nextBtn-${questionIndex}`).disabled = false;
+      }
+
+      function selectAnswer(questionIndex, answerIndex) {
+        const options = document.querySelectorAll(
+          `#options-${questionIndex} .option`
+        );
+        const question = quizData[questionIndex];
+
+        // Remove previous selections
+        options.forEach((option) => {
+          option.classList.remove("selected", "correct", "incorrect");
+        });
+
+        // Mark selected answer
+        options[answerIndex].classList.add("selected");
+
+        // Store user answer
+        userAnswers[questionIndex] = answerIndex;
+
+        // Check if correct
+        const isCorrect = question.options[answerIndex].correct;
+
+        if (isCorrect) {
+          options[answerIndex].classList.add("correct");
+          score += Math.round(100 / quizData.length);
+          showFeedback(
+            questionIndex,
+            "correct",
+            "✓ Benar! " + question.explanation
+          );
+        } else {
+          options[answerIndex].classList.add("incorrect");
+          // Show correct answer
+          question.options.forEach((option, index) => {
+            if (option.correct) {
+              options[index].classList.add("correct");
+            }
+          });
+          showFeedback(
+            questionIndex,
+            "incorrect",
+            "✗ Salah. " + question.explanation
+          );
+        }
+
+        // Enable next button
+        document.getElementById(`nextBtn-${questionIndex}`).disabled = false;
+      }
+
+      function showFeedback(questionIndex, type, message) {
+        const feedback = document.getElementById(`feedback-${questionIndex}`);
+        feedback.className = `feedback ${type}`;
+        feedback.innerHTML = message;
+        feedback.style.display = "block";
+      }
+
+      function showQuestion(index) {
+        // Hide all questions
+        document.querySelectorAll(".question-card").forEach((card) => {
+          card.classList.remove("active");
+        });
+
+        // Show current question
+        document.getElementById(`question-${index}`).classList.add("active");
+
+        // Update progress
+        updateProgress();
+
+        // Re-initialize feather icons
+        feather.replace();
+      }
+
+      function nextQuestion() {
+        if (currentQuestion < quizData.length - 1) {
+          currentQuestion++;
+          showQuestion(currentQuestion);
+        } else {
+          showResults();
+        }
+      }
+
+      function previousQuestion() {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          showQuestion(currentQuestion);
+        }
+      }
+
+      function updateProgress() {
+        const progress = (currentQuestion / quizData.length) * 100;
+        document.getElementById("progressFill").style.width = progress + "%";
+        document.getElementById("progressText").textContent = `Soal ${
+          currentQuestion + 1
+        } dari ${quizData.length}`;
+      }
+
+      function showResults() {
+        const endTime = Date.now();
+        const timeTaken = Math.floor((endTime - startTime) / 1000);
+        const minutes = Math.floor(timeTaken / 60);
+        const seconds = timeTaken % 60;
+
+        const correctCount = Math.round(score / (100 / quizData.length));
+        const incorrectCount = quizData.length - correctCount;
+
+        // Hide quiz container
+        document.getElementById("quizContainer").style.display = "none";
+        document.querySelector(".progress-container").style.display = "none";
+
+        // Show results
+        document.getElementById("resultScreen").classList.add("show");
+        document.getElementById("finalScore").textContent = score + "/100";
+        document.getElementById("correctAnswers").textContent = correctCount;
+        document.getElementById("incorrectAnswers").textContent =
+          incorrectCount;
+        document.getElementById("timeTaken").textContent = `${minutes}:${seconds
+          .toString()
+          .padStart(2, "0")}`;
+        document.getElementById("accuracy").textContent = score + "%";
+
+        // Update result message
+        let message = "";
+        if (score >= 90) {
+          message =
+            "🌟 Luar biasa! Anda sangat mahir membaca kata-kata aksara Sunda!";
+        } else if (score >= 80) {
+          message =
+            "👏 Bagus! Anda sudah mampu membaca kata-kata sederhana dalam aksara Sunda.";
+        } else if (score >= 70) {
+          message =
+            "👍 Cukup baik! Terus berlatih membaca dan menyusun kata-kata.";
+        } else {
+          message =
+            "💪 Jangan menyerah! Latihan membaca kata akan memperkuat kemampuan Anda.";
+        }
+
+        document.getElementById("resultMessage").textContent = message;
+
+        // Re-initialize feather icons
+        feather.replace();
+      }
+
+      function nextLevel() {
+        window.location.href = "level-8-kalimat-pendek.html";
+      }
+
+      // Initialize quiz when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeQuiz();
+        feather.replace();
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portopolio - Sikabayan</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --secondary: #1a7a85;
+        --text-color: #fff;
+        --text-secondary: #ccc;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.95);
+        --border-color: #21646e;
+      }
+
+      [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: rgba(0, 0, 0, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+      }
+    </style>
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="./css/style.css?v=1.2.0" />
+
+    <!-- Auth System -->
+    <script src="./js/auth-system.js?v=1.3.0"></script>
+
+    <!-- Session Manager (Universal) -->
+    <script src="./js/session-manager.js?v=1.0.0"></script>
+
+    <style>
+      /* Portfolio specific styles */
+      .portfolio-section {
+        margin-top: 8rem;
+        min-height: 80vh;
+        padding: 2rem;
+      }
+
+      .portfolio-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .portfolio-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .portfolio-header p {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+      }
+
+      .portfolio-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+      }
+
+      .stat-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 15px var(--shadow-color);
+        border: 2px solid var(--border-color);
+      }
+
+      .stat-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 1.8rem;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 1rem;
+      }
+
+      .portfolio-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .portfolio-tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--border-color);
+        overflow-x: auto;
+      }
+
+      .tab-btn {
+        padding: 1rem 2rem;
+        background: none;
+        border: none;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .tab-btn.active {
+        color: var(--primary);
+      }
+
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--primary);
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .achievement-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      .achievement-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px var(--shadow-color);
+        border: 2px solid transparent;
+        transition: all 0.3s ease;
+      }
+
+      .achievement-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      .achievement-badge {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        font-size: 2.5rem;
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      }
+
+      .achievement-card.locked .achievement-badge {
+        background: linear-gradient(135deg, #666, #999);
+        opacity: 0.5;
+      }
+
+      .achievement-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+        text-align: center;
+      }
+
+      .achievement-desc {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .achievement-progress {
+        width: 100%;
+        height: 8px;
+        background: var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        transition: width 0.5s ease;
+      }
+
+      .progress-text {
+        text-align: center;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+      }
+
+      .work-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .work-item {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px var(--shadow-color);
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .work-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+        flex-shrink: 0;
+      }
+
+      .work-details {
+        flex: 1;
+      }
+
+      .work-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .work-meta {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .work-desc {
+        color: var(--text-secondary);
+      }
+
+      .work-actions {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn-action {
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .btn-view {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-view:hover {
+        transform: scale(1.05);
+      }
+
+      .btn-download {
+        background: var(--card-bg);
+        color: var(--text-color);
+        border: 2px solid var(--border-color);
+      }
+
+      .btn-download:hover {
+        border-color: var(--primary);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+      }
+
+      .empty-icon {
+        font-size: 4rem;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .empty-text {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .btn-start {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+        transition: all 0.3s ease;
+      }
+
+      .btn-start:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .portfolio-header h1 {
+          font-size: 2rem;
+        }
+
+        .portfolio-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .work-item {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .work-actions {
+          flex-direction: column;
+          width: 100%;
+        }
+
+        .btn-action {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Sidebar Toggle Button */
+      .sidebar-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--card-bg) 0%,
+          rgba(32, 147, 164, 0.1) 100%
+        );
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        gap: 0.75rem;
+      }
+
+      .sidebar-toggle-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .sidebar-toggle-btn:hover::before {
+        opacity: 1;
+      }
+
+      .sidebar-toggle-btn:hover {
+        color: white;
+        transform: translateX(4px);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+        border-color: var(--primary);
+      }
+
+      .sidebar-toggle-btn:active {
+        transform: scale(0.98);
+      }
+
+      .sidebar-toggle-btn i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-toggle-btn .menu-text {
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-toggle-btn:hover i {
+        transform: rotate(180deg);
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background: linear-gradient(
+          135deg,
+          var(--navbar-bg) 0%,
+          rgba(32, 147, 164, 0.05) 100%
+        );
+        border-right: 1px solid var(--border-color);
+        z-index: 999;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        backdrop-filter: blur(10px);
+        box-shadow: 2px 0 20px rgba(32, 147, 164, 0.1);
+      }
+
+      .sidebar-toggle-container {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1rem;
+        right: 1rem;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border-color),
+          transparent
+        );
+        margin-bottom: 1rem;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 1.5rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border-left: 4px solid transparent;
+        margin: 0.3rem 0.5rem;
+        border-radius: 0 1rem 1rem 0;
+        position: relative;
+        font-weight: 500;
+        overflow: hidden;
+      }
+
+      .sidebar-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: -1;
+      }
+
+      .sidebar-link::after {
+        content: "";
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 6px;
+        height: 6px;
+        border: 2px solid transparent;
+        border-right-color: var(--primary);
+        border-bottom-color: var(--primary);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-link:hover::before {
+        width: 100%;
+      }
+
+      .sidebar-link:hover::after {
+        opacity: 0;
+        transform: translateY(-50%) translateX(5px) rotate(45deg);
+      }
+
+      .sidebar-link:hover {
+        color: white;
+        transform: translateX(8px);
+        border-left-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+      }
+
+      .sidebar-link.active {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        border-left-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 30px rgba(32, 147, 164, 0.4);
+        transform: translateX(5px);
+      }
+
+      .sidebar-link.active::before {
+        width: 100%;
+      }
+
+      .sidebar-link.active::after {
+        opacity: 1;
+        border-right-color: white;
+        border-bottom-color: white;
+      }
+
+      .sidebar-link i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-link:hover i {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .sidebar-link.active i {
+        transform: scale(1.1);
+      }
+
+      .sidebar-link span {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .sidebar-link:hover span,
+      .sidebar-link.active span {
+        font-weight: 600;
+      }
+
+      /* Collapsed Sidebar Styles */
+      .sidebar.collapsed {
+        width: 70px;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container {
+        padding: 0.5rem;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container .sidebar-toggle-btn {
+        justify-content: center;
+        padding: 0.75rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-btn .menu-text {
+        opacity: 0;
+        width: 0;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link {
+        padding: 1.2rem 1rem;
+        justify-content: center;
+        border-radius: 0.5rem;
+        margin: 0.3rem 0.5rem;
+        border-left: none;
+        position: relative;
+      }
+
+      .sidebar.collapsed .sidebar-link span {
+        opacity: 0;
+        transform: translateX(-20px);
+        pointer-events: none;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link::after {
+        display: none;
+      }
+
+      /* Tooltip for collapsed sidebar */
+      .sidebar.collapsed .sidebar-link:hover::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 1000;
+        margin-left: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar.collapsed .sidebar-link:hover::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-8px);
+        border: 4px solid transparent;
+        border-right-color: var(--primary);
+        z-index: 1000;
+      }
+
+      /* Sidebar Mobile Styles */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 300px;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Nav bar start -->
+    <nav class="navbar">
+      <a href="index.html" class="navbar-logo">
+        <img
+          src="./img/logo-sikabayan.png?v=1.2.0"
+          alt="Logo Sikabayan"
+          loading="eager"
+          style="height: 40px; margin-right: 10px"
+        />
+      </a>
+
+      <div class="navbar-nav" style="display: none">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+
+        <!-- User Menu -->
+        <div class="user-menu" id="userMenu" style="display: none">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="#"
+          class="login-btn"
+          id="loginBtn"
+          onclick="openLoginModal(); return false;"
+          >Masuk</a
+        >
+        <a href="#" id="hamburger-menu" style="display: none"
+          ><i data-feather="menu"></i
+        ></a>
+      </div>
+    </nav>
+    <!-- Nav bar end -->
+
+    <!-- Sidebar Start -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Hamburger Toggle Button -->
+      <div class="sidebar-toggle-container">
+        <button
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Toggle sidebar"
+        >
+          <i data-feather="menu"></i>
+          <span class="menu-text">Menu</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a
+          href="index.html"
+          class="sidebar-link"
+          data-lang="nav.home"
+          data-tooltip="Beranda"
+        >
+          <i data-feather="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="e-module.html" class="sidebar-link" data-tooltip="E Module">
+          <i data-feather="book-open"></i>
+          <span>E Module</span>
+        </a>
+        <a href="games.html" class="sidebar-link" data-tooltip="Games">
+          <i data-feather="target"></i>
+          <span>Games</span>
+        </a>
+        <a
+          href="buku-digital.html"
+          class="sidebar-link"
+          data-tooltip="Story Book"
+        >
+          <i data-feather="book"></i>
+          <span>Story Book</span>
+        </a>
+        <a
+          href="portopolio.html"
+          class="sidebar-link active"
+          data-tooltip="Portopolio"
+        >
+          <i data-feather="briefcase"></i>
+          <span>Portopolio</span>
+        </a>
+        <a
+          href="translator.html"
+          class="sidebar-link"
+          data-tooltip="Translator"
+        >
+          <i data-feather="type"></i>
+          <span>Translator</span>
+        </a>
+        <!-- Progress Report - Commented for now -->
+        <!-- <a
+          href="progress.html"
+          class="sidebar-link"
+          data-tooltip="Progress Report"
+        >
+          <i data-feather="trending-up"></i>
+          <span>Progress Report</span>
+        </a> -->
+      </nav>
+    </aside>
+    <!-- Sidebar End -->
+
+    <!-- Main Content Start -->
+    <section class="portfolio-section main-content-with-sidebar">
+      <div class="portfolio-header">
+        <h1>📁 Portopolio Saya</h1>
+        <p>Kumpulan karya dan pencapaian Anda dalam mempelajari Aksara Sunda</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="portfolio-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-feather="award"></i>
+          </div>
+          <div class="stat-number" id="totalAchievements">0</div>
+          <div class="stat-label">Pencapaian</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-feather="file-text"></i>
+          </div>
+          <div class="stat-number" id="totalWorks">0</div>
+          <div class="stat-label">Karya Tulis</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-feather="trending-up"></i>
+          </div>
+          <div class="stat-number" id="completionRate">0%</div>
+          <div class="stat-label">Tingkat Penyelesaian</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i data-feather="star"></i>
+          </div>
+          <div class="stat-number" id="totalPoints">0</div>
+          <div class="stat-label">Total Poin</div>
+        </div>
+      </div>
+
+      <!-- Portfolio Content -->
+      <div class="portfolio-content">
+        <!-- Tabs -->
+        <div class="portfolio-tabs">
+          <button class="tab-btn active" onclick="switchTab('achievements')">
+            <i data-feather="award"></i> Pencapaian
+          </button>
+          <button class="tab-btn" onclick="switchTab('works')">
+            <i data-feather="file-text"></i> Karya Tulis
+          </button>
+          <button class="tab-btn" onclick="switchTab('certificates')">
+            <i data-feather="award"></i> Sertifikat
+          </button>
+        </div>
+
+        <!-- Achievements Tab -->
+        <div id="achievements-tab" class="tab-content active">
+          <div class="achievement-grid" id="achievementGrid">
+            <!-- Achievements will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Works Tab -->
+        <div id="works-tab" class="tab-content">
+          <div class="work-list" id="worksList">
+            <!-- Works will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Certificates Tab -->
+        <div id="certificates-tab" class="tab-content">
+          <div class="empty-state">
+            <div class="empty-icon">🎓</div>
+            <p class="empty-text">Belum ada sertifikat yang diperoleh</p>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem">
+              Selesaikan semua level pembelajaran untuk mendapatkan sertifikat
+            </p>
+            <a href="e-module.html" class="btn-start">
+              <i data-feather="book-open"></i>
+              Mulai Belajar
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Main Content End -->
+
+    <!-- Footer Start -->
+    <footer style="margin-top: 4rem">
+      <div class="links">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#contact">Kontak</a>
+      </div>
+      <div class="credit">
+        <p>Created by <a href="">Sikabayan</a> | &copy; 2025.</p>
+      </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Theme Manager -->
+    <script src="./js/theme.js?v=1.2.0"></script>
+
+    <!-- Main Script -->
+    <script src="./js/script.js?v=1.2.0"></script>
+
+    <!-- Portfolio Logic -->
+    <script>
+      // Portfolio data will be loaded from database
+      let achievementsData = [];
+      let worksData = [];
+      let portfolioStats = {
+        total_achievements: 0,
+        total_works: 0,
+        completion_rate: 0,
+        total_points: 0,
+      };
+
+      /**
+       * Load Portfolio Data from Database
+       */
+      async function loadPortfolioData() {
+        try {
+          console.log("📊 Loading portfolio data from database...");
+
+          const response = await fetch("./api/get-portfolio-data.php", {
+            method: "GET",
+            credentials: "include",
+            headers: {
+              "Content-Type": "application/json",
+              "Cache-Control": "no-cache",
+            },
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            const data = result.data;
+            console.log("✅ Portfolio data loaded:", data);
+
+            // Update global data
+            achievementsData = data.achievements || [];
+            worksData = data.works || [];
+            portfolioStats = data.stats || portfolioStats;
+
+            // Render everything
+            renderAchievements();
+            renderWorks();
+            updateStats();
+
+            // Re-initialize feather icons
+            feather.replace();
+          } else {
+            console.error("❌ Failed to load portfolio data:", result.message);
+            showEmptyState();
+          }
+        } catch (error) {
+          console.error("❌ Error loading portfolio data:", error);
+          showEmptyState();
+        }
+      }
+
+      /**
+       * Show empty state when no data
+       */
+      function showEmptyState() {
+        achievementsData = [];
+        worksData = [];
+        renderAchievements();
+        renderWorks();
+        updateStats();
+      }
+
+      // Render achievements
+      function renderAchievements() {
+        const grid = document.getElementById("achievementGrid");
+
+        if (!achievementsData || achievementsData.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+              <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+              <p style="color: var(--text-secondary); font-size: 1.1rem;">
+                Belum ada pencapaian. Mulai belajar untuk membuka achievement!
+              </p>
+              <a href="e-module.html" class="btn-start" style="display: inline-block; margin-top: 1.5rem;">
+                Mulai Belajar
+              </a>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = "";
+
+        achievementsData.forEach((achievement) => {
+          const card = document.createElement("div");
+          card.className = `achievement-card ${
+            achievement.unlocked ? "" : "locked"
+          }`;
+
+          card.innerHTML = `
+            <div class="achievement-badge">${achievement.icon}</div>
+            <h3 class="achievement-title">${achievement.title}</h3>
+            <p class="achievement-desc">${achievement.desc}</p>
+            <div class="achievement-progress">
+              <div class="progress-bar" style="width: ${achievement.progress}%"></div>
+            </div>
+            <p class="progress-text">${achievement.progress}% selesai</p>
+          `;
+
+          grid.appendChild(card);
+        });
+      }
+
+      // Render works
+      function renderWorks() {
+        const list = document.getElementById("worksList");
+
+        if (worksData.length === 0) {
+          list.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📝</div>
+              <p class="empty-text">Belum ada karya yang dibuat</p>
+              <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Mulai buat karya tulis Anda menggunakan aksara Sunda
+              </p>
+              <a href="latihan.html" class="btn-start">
+                Mulai Menulis
+              </a>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = "";
+        worksData.forEach((work) => {
+          const item = document.createElement("div");
+          item.className = "work-item";
+
+          item.innerHTML = `
+            <div class="work-icon">
+              <i data-feather="file-text"></i>
+            </div>
+            <div class="work-details">
+              <h3 class="work-title">${work.title}</h3>
+              <div class="work-meta">
+                <span><i data-feather="calendar"></i> ${work.date}</span>
+                <span><i data-feather="tag"></i> ${work.type}</span>
+              </div>
+              <p class="work-desc">${work.desc}</p>
+            </div>
+            <div class="work-actions">
+              <a href="${work.link}" class="btn-action btn-view">
+                <i data-feather="eye"></i> Lihat
+              </a>
+              <a href="#" class="btn-action btn-download" onclick="alert('Fitur download akan segera tersedia'); return false;">
+                <i data-feather="download"></i> Unduh
+              </a>
+            </div>
+          `;
+
+          list.appendChild(item);
+        });
+
+        feather.replace();
+      }
+
+      // Update stats
+      function updateStats() {
+        // Use data from API
+        document.getElementById("totalAchievements").textContent =
+          portfolioStats.total_achievements || 0;
+        document.getElementById("totalWorks").textContent =
+          portfolioStats.total_works || 0;
+        document.getElementById("completionRate").textContent =
+          (portfolioStats.completion_rate || 0) + "%";
+        document.getElementById("totalPoints").textContent =
+          portfolioStats.total_points || 0;
+      }
+
+      // Switch tabs
+      function switchTab(tabName) {
+        // Update buttons
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.closest(".tab-btn").classList.add("active");
+
+        // Update content
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((content) => content.classList.remove("active"));
+        document.getElementById(tabName + "-tab").classList.add("active");
+
+        feather.replace();
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", async function () {
+        await requireLogin();
+        await loadPortfolioData(); // Load data from database
+        feather.replace();
+      });
+    </script>
+
+    <!-- Auth Check -->
+    <script>
+      async function requireLogin() {
+        try {
+          console.log("🔍 Checking session...");
+
+          // Wait for SessionManager to be ready
+          if (window.SessionManager) {
+            // Check if already initialized, if not wait for it
+            if (!window.SessionManager.isInitialized) {
+              console.log("⏳ Waiting for SessionManager to initialize...");
+              await window.SessionManager.init();
+            }
+
+            // Now check if logged in (after session check completes)
+            const isLoggedIn = window.SessionManager.isLoggedIn();
+            console.log("✅ Session check result:", isLoggedIn);
+
+            if (!isLoggedIn) {
+              console.log("⚠️ User not logged in, redirecting...");
+              alert(
+                "⚠️ Anda belum login!\n\nSilakan login terlebih dahulu untuk mengakses portfolio."
+              );
+              window.location.href = "index.html";
+              return false;
+            }
+
+            console.log(
+              "✅ User authenticated:",
+              window.SessionManager.getCurrentUser()
+            );
+            return true;
+          } else {
+            console.error("❌ SessionManager not found");
+            return false;
+          }
+        } catch (error) {
+          console.error("❌ Error in requireLogin:", error);
+          return true;
+        }
+      }
+
+      // User menu functions
+      function toggleDropdown(event) {
+        event.stopPropagation();
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (dropdownMenu) {
+          dropdownMenu.classList.toggle("show");
+        }
+      }
+
+      async function logout() {
+        if (confirm("Apakah Anda yakin ingin keluar?")) {
+          // Use SessionManager logout if available
+          if (
+            window.SessionManager &&
+            typeof window.SessionManager.handleLogout === "function"
+          ) {
+            await window.SessionManager.handleLogout();
+          } else {
+            // Fallback manual logout
+            try {
+              await fetch("../api/logout.php", {
+                method: "POST",
+                credentials: "include",
+              });
+            } catch (e) {
+              console.error("Logout error:", e);
+            }
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "index.html";
+          }
+        }
+      }
+
+      // Close dropdown on outside click
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (userMenu && !userMenu.contains(event.target)) {
+          if (dropdownMenu) dropdownMenu.classList.remove("show");
+        }
+      });
+
+      // Sidebar functionality
+      const sidebar = document.getElementById("sidebar");
+      const sidebarToggle = document.getElementById("sidebarToggle");
+      const mainContent = document.querySelector(".main-content-with-sidebar");
+      const toggleIcon = sidebarToggle.querySelector("i");
+
+      // Load sidebar state from localStorage
+      const savedState = localStorage.getItem("sidebarState");
+      if (savedState === "collapsed") {
+        sidebar.classList.add("collapsed");
+        mainContent.classList.add("expanded");
+        toggleIcon.setAttribute("data-feather", "chevrons-right");
+        feather.replace();
+      }
+
+      sidebarToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("collapsed");
+        mainContent.classList.toggle("expanded");
+
+        // Update icon
+        if (sidebar.classList.contains("collapsed")) {
+          toggleIcon.setAttribute("data-feather", "chevrons-right");
+          localStorage.setItem("sidebarState", "collapsed");
+        } else {
+          toggleIcon.setAttribute("data-feather", "chevrons-left");
+          localStorage.setItem("sidebarState", "expanded");
+        }
+        feather.replace();
+      });
+
+      // Mobile sidebar toggle
+      const hamburgerMenu = document.getElementById("hamburger-menu");
+      if (hamburgerMenu) {
+        hamburgerMenu.addEventListener("click", (e) => {
+          e.preventDefault();
+          sidebar.classList.toggle("active");
+        });
+      }
+
+      // Close sidebar when clicking outside on mobile
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+          if (
+            !sidebar.contains(e.target) &&
+            e.target !== hamburgerMenu &&
+            !hamburgerMenu.contains(e.target)
+          ) {
+            sidebar.classList.remove("active");
+          }
+        }
+      });
+
+      // Handle window resize
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test All Huruf Levels - SIKABAYAN</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 2.5em;
+        text-align: center;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+        text-align: center;
+      }
+
+      .login-section {
+        background: #fff3cd;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border: 2px solid #ffc107;
+      }
+
+      .quick-login {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .levels-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .level-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+      }
+
+      .level-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      .level-card.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .level-card h3 {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+
+      .level-card .aksara {
+        font-size: 4em;
+        margin: 20px 0;
+        font-weight: bold;
+      }
+
+      .level-card .description {
+        font-size: 0.9em;
+        opacity: 0.9;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .btn-success {
+        background: #4caf50;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #45a049;
+      }
+
+      .status {
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-weight: 600;
+      }
+
+      .status.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .status.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .status.info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
+
+      .user-info {
+        background: #e7f3ff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+
+      #gameFrame {
+        width: 100%;
+        height: 800px;
+        border: 2px solid #667eea;
+        border-radius: 10px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      .back-btn {
+        background: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+        display: none;
+      }
+
+      .back-btn:hover {
+        background: #5a6268;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎮 Test Huruf Levels 1-5</h1>
+      <p class="subtitle">Belajar Aksara Sunda Vokal - SIKABAYAN V2</p>
+
+      <div class="login-section">
+        <h3>🔐 Login Required</h3>
+        <p style="color: #856404; margin-top: 10px">
+          You must be logged in to play the games
+        </p>
+
+        <div class="quick-login">
+          <button class="btn btn-success" onclick="quickLogin('admin')">
+            👨‍💼 Login as Admin
+          </button>
+          <button class="btn btn-success" onclick="quickLogin('student')">
+            👨‍🎓 Login as Student
+          </button>
+        </div>
+
+        <div id="loginStatus"></div>
+      </div>
+
+      <div id="levelsSection">
+        <h2 style="margin-bottom: 20px; color: #333">Pilih Level:</h2>
+        <div class="levels-grid">
+          <div class="level-card" id="level1" onclick="loadGame(1)">
+            <h3>Level 1</h3>
+            <div class="aksara">ᮃ</div>
+            <p class="description">Huruf A</p>
+            <p class="description">3 Soal</p>
+          </div>
+
+          <div class="level-card" id="level2" onclick="loadGame(2)">
+            <h3>Level 2</h3>
+            <div class="aksara">ᮆ</div>
+            <p class="description">Huruf E</p>
+            <p class="description">3 Soal</p>
+          </div>
+
+          <div class="level-card" id="level3" onclick="loadGame(3)">
+            <h3>Level 3</h3>
+            <div class="aksara">ᮄ</div>
+            <p class="description">Huruf I</p>
+            <p class="description">3 Soal</p>
+          </div>
+
+          <div class="level-card" id="level4" onclick="loadGame(4)">
+            <h3>Level 4</h3>
+            <div class="aksara">ᮇ</div>
+            <p class="description">Huruf O</p>
+            <p class="description">3 Soal</p>
+          </div>
+
+          <div class="level-card" id="level5" onclick="loadGame(5)">
+            <h3>Level 5</h3>
+            <div class="aksara">ᮥ</div>
+            <p class="description">Huruf U</p>
+            <p class="description">3 Soal</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="back-btn" id="backBtn" onclick="backToLevels()">
+        ← Kembali ke Pilihan Level
+      </button>
+
+      <iframe id="gameFrame"></iframe>
+    </div>
+
+    <script>
+      const API_URL = "http://127.0.0.1:8000/api";
+      let currentToken = localStorage.getItem("auth_token");
+
+      // Check if already logged in
+      if (currentToken) {
+        checkAuth();
+      } else {
+        disableAllLevels();
+      }
+
+      async function quickLogin(type) {
+        const credentials = {
+          admin: {
+            email: "admin@sikabayan.com",
+            password: "password123",
+          },
+          student: {
+            email: "student@sikabayan.com",
+            password: "password123",
+          },
+        };
+
+        const statusDiv = document.getElementById("loginStatus");
+        statusDiv.innerHTML = '<div class="status info">🔄 Logging in...</div>';
+
+        try {
+          const response = await fetch(`${API_URL}/auth/login`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(credentials[type]),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            localStorage.setItem("auth_token", data.token);
+            currentToken = data.token;
+
+            statusDiv.innerHTML = `
+              <div class="status success">
+                ✅ Login successful!
+                <div class="user-info">
+                  <strong>User:</strong> ${data.user.name}<br>
+                  <strong>Email:</strong> ${data.user.email}<br>
+                  <strong>Level:</strong> ${data.user.level}<br>
+                  <strong>Score:</strong> ${data.user.total_score}
+                </div>
+              </div>
+            `;
+
+            enableAllLevels();
+          } else {
+            statusDiv.innerHTML = `<div class="status error">❌ ${data.message}</div>`;
+          }
+        } catch (error) {
+          statusDiv.innerHTML = `<div class="status error">❌ Network error: ${error.message}</div>`;
+        }
+      }
+
+      async function checkAuth() {
+        try {
+          const response = await fetch(`${API_URL}/auth/user`, {
+            headers: {
+              Authorization: `Bearer ${currentToken}`,
+              Accept: "application/json",
+            },
+          });
+
+          if (response.ok) {
+            const user = await response.json();
+            document.getElementById("loginStatus").innerHTML = `
+              <div class="status success">
+                ✅ Already logged in
+                <div class="user-info">
+                  <strong>User:</strong> ${user.name}<br>
+                  <strong>Level:</strong> ${user.level}<br>
+                  <strong>Score:</strong> ${user.total_score}
+                </div>
+              </div>
+            `;
+            enableAllLevels();
+          } else {
+            localStorage.removeItem("auth_token");
+            currentToken = null;
+            disableAllLevels();
+          }
+        } catch (error) {
+          console.error("Auth check failed:", error);
+          disableAllLevels();
+        }
+      }
+
+      function enableAllLevels() {
+        for (let i = 1; i <= 5; i++) {
+          const levelCard = document.getElementById(`level${i}`);
+          levelCard.classList.remove("disabled");
+        }
+      }
+
+      function disableAllLevels() {
+        for (let i = 1; i <= 5; i++) {
+          const levelCard = document.getElementById(`level${i}`);
+          levelCard.classList.add("disabled");
+        }
+      }
+
+      function loadGame(level) {
+        if (!currentToken) {
+          alert("Please login first!");
+          return;
+        }
+
+        // Set token in localStorage for React app to use
+        localStorage.setItem("sikabayan_auth_token", currentToken);
+
+        // Load game in iframe
+        const iframe = document.getElementById("gameFrame");
+        iframe.src = `http://localhost:3001/play/level-${level}-huruf`;
+        iframe.style.display = "block";
+
+        // Hide level selection and show back button
+        document.getElementById("levelsSection").style.display = "none";
+        document.getElementById("backBtn").style.display = "block";
+
+        // Scroll to iframe
+        iframe.scrollIntoView({ behavior: "smooth" });
+      }
+
+      function backToLevels() {
+        document.getElementById("gameFrame").style.display = "none";
+        document.getElementById("gameFrame").src = "";
+        document.getElementById("levelsSection").style.display = "block";
+        document.getElementById("backBtn").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Listen for game completion
+      window.addEventListener("message", (event) => {
+        if (event.data.type === "GAME_COMPLETED") {
+          console.log("Game completed:", event.data);
+          // Could show a notification here
+        }
+      });
+    </script>
+  </body>
+</html>

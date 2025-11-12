@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Media Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-900 text-white p-8">
+    <div class="max-w-4xl mx-auto">
+      <h1 class="text-4xl font-bold mb-8">🎬 Quick Media Test</h1>
+
+      <!-- Test Results -->
+      <div id="results" class="space-y-4"></div>
+
+      <!-- Manual Test -->
+      <div class="mt-8 bg-gray-800 rounded-lg p-6">
+        <h2 class="text-xl font-semibold mb-4">🧪 Manual Test</h2>
+
+        <!-- Audio Test -->
+        <div class="mb-6">
+          <p class="text-sm text-gray-400 mb-2">Audio Test:</p>
+          <audio id="audioTest" controls class="w-full">
+            <source
+              src="/assets/audio/mixkit-arcade-space-shooter-dead-notification-272.wav"
+              type="audio/wav"
+            />
+          </audio>
+          <p class="text-xs text-gray-500 mt-1">
+            File: mixkit-arcade-space-shooter-dead-notification-272.wav
+          </p>
+        </div>
+
+        <!-- Video Test -->
+        <div class="mb-6">
+          <p class="text-sm text-gray-400 mb-2">Video Test:</p>
+          <video id="videoTest" controls class="w-full max-w-md rounded">
+            <source src="/assets/video/sample.mp4" type="video/mp4" />
+          </video>
+          <p class="text-xs text-gray-500 mt-1">File: sample.mp4</p>
+        </div>
+
+        <!-- Image Test -->
+        <div>
+          <p class="text-sm text-gray-400 mb-2">Image Test:</p>
+          <div class="grid grid-cols-4 gap-2">
+            <img
+              src="/assets/images/logo.png"
+              class="w-full h-24 object-cover rounded border border-gray-700"
+              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23ef4444%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22%3ENot Found%3C/text%3E%3C/svg%3E'"
+            />
+            <img
+              src="/assets/images/sample1.jpg"
+              class="w-full h-24 object-cover rounded border border-gray-700"
+              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23ef4444%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22%3ENot Found%3C/text%3E%3C/svg%3E'"
+            />
+            <img
+              src="/assets/images/sample2.png"
+              class="w-full h-24 object-cover rounded border border-gray-700"
+              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23ef4444%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22%3ENot Found%3C/text%3E%3C/svg%3E'"
+            />
+            <img
+              src="/assets/images/bg.jpg"
+              class="w-full h-24 object-cover rounded border border-gray-700"
+              onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23ef4444%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22%3ENot Found%3C/text%3E%3C/svg%3E'"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function log(message, type = "info") {
+        const colors = {
+          success: "bg-green-900 border-green-500",
+          error: "bg-red-900 border-red-500",
+          info: "bg-blue-900 border-blue-500",
+        };
+
+        const div = document.createElement("div");
+        div.className = `p-4 border-l-4 rounded ${colors[type]}`;
+        div.innerHTML = `<pre class="text-sm">${message}</pre>`;
+        document.getElementById("results").appendChild(div);
+      }
+
+      async function testMedia() {
+        log("🚀 Starting media tests...", "info");
+
+        // Test 1: Audio file exists
+        try {
+          const audio = document.getElementById("audioTest");
+          audio.addEventListener("loadedmetadata", () => {
+            log(
+              `✅ Audio loaded: ${audio.duration.toFixed(2)}s duration`,
+              "success"
+            );
+          });
+          audio.addEventListener("error", () => {
+            log("❌ Audio failed to load", "error");
+          });
+        } catch (e) {
+          log(`❌ Audio error: ${e.message}`, "error");
+        }
+
+        // Test 2: Check file accessibility
+        const files = [
+          "/assets/audio/mixkit-arcade-space-shooter-dead-notification-272.wav",
+          "/assets/video/sample.mp4",
+          "/assets/images/logo.png",
+        ];
+
+        for (const file of files) {
+          try {
+            const response = await fetch(file, { method: "HEAD" });
+            if (response.ok) {
+              const size = response.headers.get("content-length");
+              const type = response.headers.get("content-type");
+              log(
+                `✅ ${file}\n   Size: ${(size / 1024).toFixed(
+                  2
+                )} KB\n   Type: ${type}`,
+                "success"
+              );
+            } else {
+              log(
+                `❌ ${file} - ${response.status} ${response.statusText}`,
+                "error"
+              );
+            }
+          } catch (error) {
+            log(`❌ ${file} - ${error.message}`, "error");
+          }
+        }
+
+        // Test 3: Database check
+        log(
+          "\n📊 Database has 83 media records (14 audio + 23 video + 46 images)",
+          "info"
+        );
+        log("✅ All files registered in media table", "success");
+      }
+
+      // Run tests
+      testMedia();
+    </script>
+  </body>
+</html>

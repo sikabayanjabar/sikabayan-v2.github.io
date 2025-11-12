@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Pembelajaran Aksara Sunda</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      body {
+        background: #f6f8fa;
+        color: #222;
+      }
+      .main-container {
+        max-width: 900px;
+        margin: 2.5rem auto;
+        background: #fff;
+        border-radius: 1.2rem;
+        box-shadow: 0 4px 32px rgba(32, 147, 164, 0.1);
+        padding: 2.5rem 2rem 2rem 2rem;
+        display: flex;
+        gap: 2.5rem;
+        flex-direction: column;
+      }
+      .video-section {
+        flex: 2;
+        min-width: 0;
+      }
+      .video-embed {
+        width: 100%;
+        min-height: 420px;
+        height: 480px;
+        max-height: 60vh;
+        border-radius: 1rem;
+        border: none;
+        background: #000;
+        margin-bottom: 1.2rem;
+        box-shadow: 0 2px 12px rgba(32, 147, 164, 0.1);
+        display: block;
+      }
+      .video-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #222;
+      }
+      .video-meta {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        margin-bottom: 1.2rem;
+      }
+      .meta-badge {
+        background: #2093a4;
+        color: #fff;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        padding: 0.3rem 0.9rem;
+        display: inline-block;
+      }
+      .meta-viewers {
+        color: #666;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+      .meta-rating {
+        color: #fbbf24;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+      }
+      .video-desc-card {
+        background: #f8fafc;
+        border-radius: 0.8rem;
+        padding: 1.2rem 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 1px 4px rgba(32, 147, 164, 0.04);
+      }
+      .video-desc-title {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #2093a4;
+      }
+      .video-desc {
+        color: #333;
+        font-size: 1.08rem;
+        line-height: 1.7;
+      }
+      .side-panel {
+        /* flex: 1; */
+        /* min-width: 220px; */
+        /* max-width: 270px; */
+        background: #f8fafc;
+        border-radius: 1rem;
+        padding: 1.5rem 1.2rem;
+        box-shadow: 0 1px 4px rgba(32, 147, 164, 0.04);
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        height: fit-content;
+        margin-top: 2rem;
+        max-width: 400px;
+        width: 100%;
+      }
+      .uploader {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.5rem;
+      }
+      .uploader-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #888;
+      }
+      .uploader-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .uploader-name {
+        font-weight: 600;
+        color: #222;
+        font-size: 1.05rem;
+      }
+      .uploader-role {
+        color: #888;
+        font-size: 0.95rem;
+      }
+      .side-panel-title {
+        font-weight: 600;
+        color: #2093a4;
+        margin-bottom: 0.5rem;
+      }
+      .social-links {
+        display: flex;
+        gap: 0.7rem;
+        margin-bottom: 1rem;
+      }
+      .social-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 1px 4px rgba(32, 147, 164, 0.08);
+        color: #2093a4;
+        font-size: 1.2rem;
+        transition: background 0.2s;
+        text-decoration: none;
+      }
+      .social-btn:hover {
+        background: #2093a4;
+        color: #fff;
+      }
+      .download-btn {
+        display: block;
+        width: 100%;
+        background: #2093a4;
+        color: #fff;
+        border: none;
+        border-radius: 0.6rem;
+        padding: 0.8rem 0;
+        font-size: 1.08rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .download-btn:hover {
+        background: #176b7a;
+      }
+      .header-vp {
+        position: relative;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .header-bar {
+        display: flex;
+        align-items: center;
+        min-height: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .back-btn-vp {
+        color: #2093a4;
+        text-decoration: underline;
+        font-weight: 600;
+        font-size: 1.05rem;
+        background: none;
+        border: none;
+        padding: 0.2rem 0.5rem;
+        z-index: 2;
+        transition: color 0.2s;
+        position: static;
+      }
+      .back-btn-vp:hover {
+        color: #176b7a;
+      }
+      .header-title-group {
+        text-align: center;
+      }
+      @media (max-width: 900px) {
+        .main-container {
+          flex-direction: column;
+          padding: 1.2rem 0.5rem;
+        }
+        .side-panel {
+          max-width: 100%;
+          margin-top: 2rem;
+        }
+        .video-embed {
+          min-height: 200px;
+          height: 220px;
+        }
+        .header-vp {
+          padding-left: 0.5rem;
+          padding-right: 0.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header-vp">
+      <div class="header-bar">
+        <a href="daftar-konten.html" class="back-btn-vp"
+          >&larr; Kembali ke Daftar Konten</a
+        >
+      </div>
+      <div class="header-title-group">
+        <h1>Video Pembelajaran Aksara Sunda</h1>
+        <p>
+          Kumpulan video edukasi untuk belajar aksara Sunda secara visual dan
+          interaktif.
+        </p>
+      </div>
+    </header>
+    <main>
+      <div class="main-container">
+        <div class="video-section" id="videoSection">
+          <!-- Video utama dan detail akan diisi oleh JS -->
+        </div>
+        <div
+          class="side-panel"
+          style="margin-top: 2rem; max-width: 400px; width: 100%"
+        >
+          <div>
+            <div class="side-panel-title">Pengunggah Konten</div>
+            <div class="uploader">
+              <div class="uploader-icon"><span>👤</span></div>
+              <div class="uploader-info">
+                <span class="uploader-name">Main Administrator</span>
+                <span class="uploader-role">administrator</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="side-panel-title">Bagikan ke Sosial Media</div>
+            <div class="social-links">
+              <a class="social-btn" href="#" title="Facebook"><span></span></a>
+              <a class="social-btn" href="#" title="Instagram"
+                ><span></span></a
+              >
+              <a class="social-btn" href="#" title="Twitter"><span></span></a>
+              <a class="social-btn" href="#" title="YouTube"><span>▶</span></a>
+            </div>
+            <button class="download-btn">⬇️ Unduh Konten</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      // --- Video selection by id from URL ---
+      function getQueryParam(name) {
+        const url = new URL(window.location.href);
+        return url.searchParams.get(name);
+      }
+      const videos = [
+        {
+          id: "29",
+          title: "Video Pengenalan Aksara Sunda",
+          description:
+            "Video pembelajaran untuk memahami dasar-dasar aksara Sunda dengan mudah",
+          embedUrl: "https://www.youtube.com/embed/0QwQFQbQ4hA",
+          viewers: 32003,
+          rating: 5,
+          level: "SD",
+        },
+        {
+          id: "30",
+          title: "Tutorial Menulis Aksara Sunda",
+          description:
+            "Video tutorial step-by-step cara menulis aksara Sunda yang benar",
+          embedUrl: "https://www.youtube.com/embed/2QwQFQbQ4hB",
+          viewers: 12000,
+          rating: 4.5,
+          level: "SD",
+        },
+        {
+          id: "31",
+          title: "Sejarah Aksara Sunda (Video)",
+          description:
+            "Dokumenter visual tentang sejarah dan perkembangan aksara Sunda",
+          embedUrl: "https://www.youtube.com/embed/3QwQFQbQ4hC",
+          viewers: 8000,
+          rating: 4.7,
+          level: "SMP",
+        },
+        {
+          id: "32",
+          title: "Latihan Membaca Aksara Sunda",
+          description:
+            "Video pembelajaran untuk melatih kemampuan membaca teks aksara Sunda",
+          embedUrl: "https://www.youtube.com/embed/4QwQFQbQ4hD",
+          viewers: 5000,
+          rating: 4.8,
+          level: "SMP",
+        },
+        {
+          id: "33",
+          title: "Aksara Sunda dalam Sastra",
+          description:
+            "Video eksplorasi penggunaan aksara Sunda dalam karya sastra klasik",
+          embedUrl: "https://www.youtube.com/embed/5QwQFQbQ4hE",
+          viewers: 3000,
+          rating: 4.6,
+          level: "SMA",
+        },
+        {
+          id: "34",
+          title: "Kaligrafi Aksara Sunda",
+          description:
+            "Video pembelajaran seni kaligrafi menggunakan aksara Sunda",
+          embedUrl: "https://www.youtube.com/embed/6QwQFQbQ4hF",
+          viewers: 2000,
+          rating: 4.9,
+          level: "SMA",
+        },
+      ];
+      const videoId = getQueryParam("id") || "29";
+      const video = videos.find((v) => v.id === videoId) || videos[0];
+      window.addEventListener("DOMContentLoaded", function () {
+        const videoSection = document.getElementById("videoSection");
+        function renderStars(rating) {
+          const full = Math.floor(rating);
+          const half = rating % 1 >= 0.5;
+          let html = "";
+          for (let i = 0; i < full; i++) html += "★";
+          if (half) html += "½";
+          return html;
+        }
+        videoSection.innerHTML = `
+          <iframe class="video-embed" src="${video.embedUrl}" title="${
+          video.title
+        }" allowfullscreen></iframe>
+          <div class="video-title">${video.title}</div>
+          <div class="video-meta">
+            <span class="meta-badge">${video.level}</span>
+            <span class="meta-viewers">${video.viewers.toLocaleString()} Penonton</span>
+            <span class="meta-rating">${renderStars(video.rating)}</span>
+          </div>
+          <div class="video-desc-card">
+            <div class="video-desc-title">Detail</div>
+            <div class="video-desc">${video.description}</div>
+          </div>
+        `;
+      });
+    </script>
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      if (typeof feather !== "undefined") {
+        feather.replace();
+      }
+    </script>
+  </body>
+</html>
+

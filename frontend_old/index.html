@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <!-- Cache Control Meta Tags -->
+    <meta http-equiv="Cache-Control" content="public, max-age=31536000" />
+    <meta http-equiv="Expires" content="31536000" />
+    <meta http-equiv="Pragma" content="cache" />
+    
+    <!-- PWA Support -->
+    <meta name="theme-color" content="#2093a4" />
+    <meta name="msapplication-navbutton-color" content="#2093a4" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <title>Sikabayan - Literasi Kebudayaan Aksara Sunda</title>
+
+    <!-- Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="./css/style.css?v=1.2.0" as="style" />
+    <link rel="preload" href="./js/theme.js?v=1.2.0" as="script" />
+    <link rel="preload" href="./img/logo-sikabayan.png?v=1.2.0" as="image" />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="./css/style.css?v=1.2.0" />
+    
+    <!-- Login Modal Style -->
+    <link rel="stylesheet" href="./css/login-modal.css?v=1.3.0" />
+    
+    <!-- Inline Theme CSS Fallback -->
+    <style>
+      /* Ensure theme works even if external CSS fails */
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --text-color: #fff;
+        --text-secondary: #ccc;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.9);
+        --border-color: #21646e;
+      }
+
+            [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: #ffffff;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+      }
+
+      body {
+        background-color: var(--bg) !important;
+        color: var(--text-color) !important;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        opacity: 0;
+        animation: fadeInPage 0.6s ease-out forwards;
+      }
+
+      /* Page Fade In Animation */
+      @keyframes fadeInPage {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* Smooth scroll behavior */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Hero section entrance animation */
+      .hero {
+        animation: slideInFromTop 0.8s ease-out 0.2s both;
+      }
+
+      @keyframes slideInFromTop {
+        0% {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Navbar Logo Dark Mode Styling */
+      [data-theme="dark"] .navbar-logo img {
+        filter: brightness(1.2) contrast(1.1) saturate(1.1);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 4px;
+        transition: all 0.3s ease;
+      }
+
+      [data-theme="dark"] .navbar-logo:hover img {
+        filter: brightness(1.4) contrast(1.2) saturate(1.2);
+        background: rgba(255, 255, 255, 0.1);
+        transform: scale(1.05);
+      }
+
+      [data-theme="light"] .navbar-logo img {
+        filter: none;
+        background: transparent;
+        transition: all 0.3s ease;
+      }
+
+      [data-theme="light"] .navbar-logo:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Logo Text Styling */
+      .navbar-logo .logo-text {
+        font-weight: 700;
+        font-size: 1.8rem;
+        transition: all 0.3s ease;
+      }
+
+      [data-theme="dark"] .navbar-logo .logo-text {
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(32, 147, 164, 0.5);
+      }
+
+      [data-theme="light"] .navbar-logo .logo-text {
+        color: #2093a4;
+        text-shadow: none;
+      }
+
+      .navbar-logo:hover .logo-text {
+        transform: scale(1.05);
+      }
+
+      /* Navbar height optimization */
+      .navbar {
+        min-height: 60px; /* Set consistent minimum height */
+      }
+
+      /* Adjust sections top padding for smaller navbar */
+      section {
+        padding-top: 70px; /* Reduced from default to match smaller navbar */
+      }
+
+      .hero {
+        padding-top: 0; /* Hero remains full height */
+      }
+      
+      /* Theme Switch Styling */
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.3s;
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      /* Language Toggle Styling */
+      .language-toggle-container {
+        display: flex;
+        align-items: center;
+        margin: 0 0.5rem;
+      }
+
+      .language-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        position: relative;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        line-height: 1;
+      }
+
+      .language-toggle:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px var(--shadow-color);
+      }
+
+      .language-toggle:active {
+        transform: translateY(0);
+      }
+
+      #languageToggleText {
+        font-weight: 700;
+        letter-spacing: 1px;
+        min-width: 22px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .language-toggle i,
+      .language-toggle svg {
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px;
+        min-height: 18px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-color);
+        stroke: currentColor;
+        stroke-width: 2;
+        fill: none;
+        position: relative;
+        z-index: 1;
+        flex-shrink: 0;
+        vertical-align: middle;
+      }
+
+      .language-toggle:hover i,
+      .language-toggle:hover svg,
+      .language-toggle:hover #languageToggleText {
+        color: #fff !important;
+        stroke: #fff !important;
+      }
+      
+      /* Ensure SVG visibility in light theme */
+      [data-theme="light"] .language-toggle svg {
+        color: var(--text-color);
+        stroke: var(--text-color);
+      }
+
+      /* Light theme adjustments for language toggle */
+      [data-theme="light"] .language-toggle {
+        background: #f5f5f5;
+        border-color: #d0d0d0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      [data-theme="light"] .language-toggle:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+
+      /* Theme Toggle Adjustments */
+      .theme-toggle-container {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0 0.75rem;
+      }
+
+      .theme-toggle-label {
+        font-size: 1rem;
+      }
+
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 22px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.3);
+        transition: 0.3s;
+        border-radius: 22px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(22px);
+      }
+
+      /* Search Button Adjustments */
+      .navbar .navbar-extra a#search-button {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .navbar .navbar-extra a#search-button:hover {
+        background: rgba(32, 147, 164, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .navbar .navbar-extra a#search-button i {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* Hamburger Menu Adjustments - Only show on mobile */
+      .navbar .navbar-extra a#hamburger-menu {
+        display: none; /* Hidden by default on desktop */
+      }
+
+      /* Show hamburger menu only on mobile */
+      @media (max-width: 768px) {
+        .navbar .navbar-extra a#hamburger-menu {
+          width: 36px;
+          height: 36px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 8px;
+          background: rgba(255, 255, 255, 0.1);
+          transition: all 0.3s ease;
+        }
+
+        .navbar .navbar-extra a#hamburger-menu:hover {
+          background: rgba(32, 147, 164, 0.2);
+          transform: translateY(-2px);
+        }
+
+        .navbar .navbar-extra a#hamburger-menu i {
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      /* Dark mode contrast for navbar logo */
+      [data-theme="dark"] .navbar-logo span {
+        color: #ffffff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      [data-theme="dark"] .navbar-logo img {
+        filter: brightness(1.1) contrast(1.2) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+      }
+
+      /* Light mode navbar logo (default) */
+      [data-theme="light"] .navbar-logo span {
+        color: var(--primary);
+      }
+
+      [data-theme="light"] .navbar-logo img {
+        filter: none;
+      }
+
+      /* Mobile responsiveness for language toggle */
+      @media (max-width: 768px) {
+        .language-toggle-container {
+          margin: 0 0.5rem;
+        }
+        
+        .language-toggle {
+          padding: 0.3rem 0.6rem;
+          font-size: 0.8rem;
+          height: 32px;
+        }
+        
+        #languageToggleText {
+          min-width: 16px;
+          font-size: 0.8rem;
+        }
+        
+        .language-toggle i {
+          width: 12px;
+          height: 12px;
+        }
+
+        .theme-toggle-container {
+          margin: 0 0.5rem;
+          gap: 0.3rem;
+        }
+
+        .theme-switch {
+          width: 40px;
+          height: 20px;
+        }
+
+        .slider:before {
+          height: 14px;
+          width: 14px;
+          left: 3px;
+          bottom: 3px;
+        }
+
+        input:checked + .slider:before {
+          transform: translateX(20px);
+        }
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Language Toggle Styles */
+      .language-toggle {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Hero Section Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(32, 147, 164, 0.7);
+          transform: scale(1);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(32, 147, 164, 0);
+          transform: scale(1.02);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(32, 147, 164, 0);
+          transform: scale(1);
+        }
+      }
+
+      /* Hero Animation Classes */
+      .hero-animate {
+        opacity: 0;
+      }
+
+      .hero-animate.animate {
+        animation-duration: 0.8s;
+        animation-fill-mode: both;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .hero-title.animate {
+        animation: fadeInScale 1s ease-out 0.2s both;
+      }
+
+      .hero-subtitle.animate {
+        animation: slideInLeft 0.8s ease-out 0.6s both;
+      }
+
+      .cta.animate {
+        animation: bounceIn 0.8s ease-out 1s both;
+      }
+
+      .cta:hover {
+        animation: pulse 1.5s infinite;
+        opacity: 1 !important;
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+      }
+
+      /* Loading animation for hero */
+      .hero.loading .content > * {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      /* Testimoni Section Styles */
+      .testimoni {
+        padding: 5rem 0;
+        background: linear-gradient(135deg, var(--bg) 0%, rgba(32, 147, 164, 0.05) 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .testimoni::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.05"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.05"/><circle cx="50" cy="10" r="1" fill="%23ffffff" opacity="0.03"/><circle cx="20" cy="80" r="1" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        pointer-events: none;
+      }
+
+      .testimoni h2 {
+        text-align: center;
+        margin-bottom: 1rem;
+        color: var(--text-color);
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+
+      .testimoni h2 span:first-child {
+        color: var(--primary);
+      }
+
+      .testimoni p {
+        text-align: center;
+        color: var(--text-secondary);
+        margin-bottom: 4rem;
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .testimonial-slider {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto 4rem;
+        padding: 0 2rem;
+      }
+
+      .testimonial-container {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+      }
+
+      .testimonial-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(100px);
+        transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+      }
+
+      .testimonial-card.active {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+
+      .testimonial-content {
+        background: var(--card-bg);
+        border-radius: 2rem;
+        padding: 4rem;
+        text-align: center;
+        position: relative;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      }
+
+      .quote-icon {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+      }
+
+      .testimonial-text {
+        font-size: 1.35rem;
+        line-height: 1.8;
+        color: var(--text-color);
+        margin: 2.5rem 0;
+        font-style: italic;
+      }
+
+      .testimonial-rating {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 2.5rem 0;
+      }
+
+      .star {
+        width: 24px;
+        height: 24px;
+        color: #e0e0e0;
+        transition: color 0.3s ease;
+      }
+
+      .star.filled {
+        color: #ffb400;
+        filter: drop-shadow(0 0 2px rgba(255, 180, 0, 0.3));
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: -2rem;
+      }
+
+      .author-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--primary);
+      }
+
+      .author-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .author-info h4 {
+        color: var(--text-color);
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .author-info p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      .testimonial-dots {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--text-secondary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        opacity: 0.5;
+      }
+
+      .dot.active {
+        background: var(--primary);
+        opacity: 1;
+        transform: scale(1.2);
+      }
+
+      .testimonial-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .nav-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        pointer-events: auto;
+        backdrop-filter: blur(10px);
+      }
+
+      .nav-btn:hover {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .testimonial-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 2rem;
+        background: var(--card-bg);
+        border-radius: 1.5rem;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease;
+      }
+
+      .stat-item:hover {
+        transform: translateY(-10px);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        font-weight: 500;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .testimoni h2 {
+          font-size: 2rem;
+        }
+
+        .testimonial-content {
+          padding: 2rem 1.5rem;
+        }
+
+        .testimonial-text {
+          font-size: 1rem;
+        }
+
+        .testimonial-author {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .author-avatar {
+          width: 50px;
+          height: 50px;
+        }
+
+        .testimonial-nav {
+          position: static;
+          transform: none;
+          justify-content: center;
+          gap: 1rem;
+          margin-top: 2rem;
+        }
+
+        .nav-btn {
+          width: 40px;
+          height: 40px;
+        }
+
+        .testimonial-stats {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1rem;
+        }
+
+        .stat-item {
+          padding: 1.5rem 1rem;
+        }
+
+        .stat-number {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .testimonial-slider {
+          padding: 0 1rem;
+        }
+
+        .testimonial-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .testimonial-container {
+          height: auto;
+          min-height: 450px;
+        }
+
+        .testimonial-content {
+          padding: 2rem 1.5rem;
+        }
+
+        .quote-icon {
+          width: 60px;
+          height: 60px;
+          top: -18px;
+        }
+      }
+
+      /* Hero Slideshow Styles - Compact with side previews */
+      .hero-slideshow {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .hero-slideshow .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: 100% 100% !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      .hero-slideshow .slide.active {
+        opacity: 1;
+        background-size: 100% 100% !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: 2;
+        transition: background 0.3s ease;
+      }
+
+      /* Adjust overlay for different themes */
+      [data-theme="light"] .hero-overlay {
+        background: rgba(0, 0, 0, 0.15);
+      }
+
+      [data-theme="dark"] .hero-overlay {
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      .slideshow-nav {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        z-index: 4;
+      }
+
+      .nav-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.8);
+      }
+
+      .nav-dot.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        transform: scale(1.2);
+      }
+
+      .nav-dot:hover {
+        background: rgba(255, 255, 255, 0.8);
+        transform: scale(1.1);
+      }
+
+      /* Ensure content is above slideshow */
+      .hero .content {
+        position: relative;
+        z-index: 3;
+      }
+
+      /* Remove old background from hero class */
+      .hero {
+        background-image: none !important;
+      }
+
+      @media (max-width: 768px) {
+        .slideshow-nav {
+          bottom: 20px;
+          gap: 8px;
+        }
+
+        .nav-dot {
+          width: 10px;
+          height: 10px;
+        }
+      }
+    </style>
+
+    <!-- AlpineJS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Auth System (Database) -->
+    <script src="./js/auth-system.js?v=1.3.0"></script>
+    
+    <!-- Session Manager (Universal) -->
+    <script src="./js/session-manager.js?v=1.0.0"></script>
+
+    <!-- Language Manager -->
+    <script src="./js/language-manager.js?v=1.2.0"></script>
+
+    <!-- APP -->
+    <script src="./src/app.js?v=1.2.0" async></script>
+  </head>
+  <body>
+    <!-- Nav bar start -->
+    <nav class="navbar" x-data>
+      <a href="#" class="navbar-logo">
+        <img src="./img/logo-sikabayan.png?v=1.2.0" alt="Logo Sikabayan" loading="eager" style="height: 40px; margin-right: 10px;" onerror="this.style.display='none'">
+        <!--<span class="logo-text">SIKABAYAN</span>-->
+      </a>
+
+      <div class="navbar-nav">
+        <a href="#home" data-lang="nav.home">Beranda</a>
+        <!--<a href="#about" data-lang="nav.about">Tentang</a>-->
+        <!--<a href="daftar-konten.html" data-lang="nav.content">Daftar Konten</a>-->
+        <a href="#testimoni" data-lang="nav.testimonials">Testimoni</a>
+        <a href="#contact" data-lang="nav.contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#" id="search-button"><i data-feather="search"></i></a>
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+        
+        <!-- Language Toggle -->
+        <div class="language-toggle-container">
+          <button id="languageToggle" class="language-toggle" aria-label="Switch language">
+            <span id="languageToggleText">ID</span>
+            <i data-feather="globe" class="globe-icon">🌐</i>
+          </button>
+        </div>
+        
+        <!-- User Menu for authenticated users -->
+        <!-- User Menu (shown when logged in) -->
+        <div class="user-menu" id="userMenu" style="display: none;">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Login button (shown when logged out) -->
+        <a href="login.html" class="login-btn" id="loginBtn" data-lang="user.login" style="display: none;">Masuk</a>
+        
+        <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+      </div>
+
+      <!-- Search form start -->
+       <div class="search-form">
+        <input type="search" id="search-box" placeholder="Search here..." data-lang-placeholder="form.search">
+        <label for="search-box"><i data-feather="search"></i></label>
+       </div>
+      <!-- Search form end -->
+    </nav>
+    <!-- Nav bar end -->
+
+    <!-- Hero section start -->
+    <section class="hero loading" id="home">
+      <div class="hero-slider-container">
+        <!-- Left Preview -->
+        <div class="slide-preview left" id="leftPreview">
+          <img src="./img/background/bg-4.png" alt="Previous slide">
+        </div>
+        
+        <!-- Main Slideshow -->
+        <div class="hero-slideshow-wrapper">
+          <div class="hero-slideshow">
+            <div class="slide active" style="background-image: url('./img/background/bg-1.png')"></div>
+            <div class="slide" style="background-image: url('./img/background/bg-2.png')"></div>
+            <div class="slide" style="background-image: url('./img/background/bg-3.png')"></div>
+            <div class="slide" style="background-image: url('./img/background/bg-4.png')"></div>
+          </div>
+          
+          <!-- Navigation arrows for slideshow -->
+          <button class="hero-nav-btn prev" onclick="changeHeroSlide(-1)" aria-label="Previous slide">
+            <i data-feather="chevron-left"></i>
+          </button>
+          <button class="hero-nav-btn next" onclick="changeHeroSlide(1)" aria-label="Next slide">
+            <i data-feather="chevron-right"></i>
+          </button>
+          
+          <!-- Navigation dots -->
+          <div class="slideshow-nav">
+            <span class="nav-dot active" data-slide="0"></span>
+            <span class="nav-dot" data-slide="1"></span>
+            <span class="nav-dot" data-slide="2"></span>
+            <span class="nav-dot" data-slide="3"></span>
+          </div>
+          
+          <main class="content">
+            <h1 class="hero-title hero-animate">
+              <img src="./img/sikabayan.png?v=1.2.0" alt="Logo Sikabayan" loading="eager" onerror="this.style.display='none'">
+            </h1>
+            <p class="hero-subtitle hero-animate">Literasi Kebudayaan Aksara Sunda</p>
+            <a href="latihan.html" class="cta hero-animate" data-lang="hero.cta">Mulai Belajar</a>
+          </main>
+        </div>
+        
+        <!-- Right Preview -->
+        <div class="slide-preview right" id="rightPreview">
+          <img src="./img/background/bg-2.png" alt="Next slide">
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero section end -->
+
+    <!-- Jelajahi Dunia Sikabayan Section Start -->
+    <section class="explore-section">
+      <h2 class="explore-title">JELAJAHI DUNIA SIKABAYAN</h2>
+      <div class="explore-container">
+        <div class="explore-item" onclick="navigateToExplore('e-module.html')">
+          <div class="explore-icon">
+            <i data-feather="book-open"></i>
+          </div>
+          <h3>E-MODULE</h3>
+        </div>
+        <div class="explore-item" onclick="navigateToExplore('games.html')">
+          <div class="explore-icon">
+            <i data-feather="zap"></i>
+          </div>
+          <h3>GAMES</h3>
+        </div>
+        <div class="explore-item" onclick="navigateToExplore('buku-digital.html')">
+          <div class="explore-icon">
+            <i data-feather="book"></i>
+          </div>
+          <h3>STORY BOOK</h3>
+        </div>
+        <div class="explore-item" onclick="navigateToExplore('portopolio.html')">
+          <div class="explore-icon">
+            <i data-feather="briefcase"></i>
+          </div>
+          <h3>PORTOPOLIO</h3>
+        </div>
+        <div class="explore-item" onclick="navigateToExplore('translator.html')">
+          <div class="explore-icon">
+            <i data-feather="type"></i>
+          </div>
+          <h3>TRANSLATOR</h3>
+        </div>
+      </div>
+    </section>
+    <!-- Jelajahi Dunia Sikabayan Section End -->
+
+    <!-- About Section start -->
+     <!--
+    <section id="about" class="about">
+      <h2><span data-lang="about.title">Tentang</span> <span data-lang="about.subtitle">Aksara Sunda</span></h2>
+
+      <div class="content">
+        <div class="about-slider-wrapper">
+          <button class="about-nav-btn prev" onclick="changeAboutSlide(-1)" aria-label="Previous">
+            <i data-feather="chevron-left"></i>
+          </button>
+          <button class="about-nav-btn next" onclick="changeAboutSlide(1)" aria-label="Next">
+            <i data-feather="chevron-right"></i>
+          </button>
+
+          <div class="sejarah-content">
+            <div class="sejarah-item active">
+              <h3>Kebijakan Aksara Sunda</h3>
+              <p>
+                Peraturan Daerah Provinsi Jawa Barat Nomor 14 Tahun 2014 tentang penggunaan, pemeliharaan, dan pengembangan bahasa, sastra, dan aksara Sunda
+              </p>
+            </div>
+
+            <div class="sejarah-item">
+              <h3 data-lang="about.origin.title">Asal Usul Aksara Sunda</h3>
+              <p data-lang="about.origin.content">
+                Sejarah Indonesia cukup panjang, begitu juga dengan akar budaya Sunda. Para peneliti sejarah mengatakan bahwa aksara Sunda awalnya berasal dari huruf Pallawa sebagai kreativitas dan kearifan lokal Sunda. Huruf Pallawa adalah jenis huruf tertua di Indonesia dan ditemukan di prasasti Kutai, Kalimantan.
+              </p>
+            </div>
+
+            <div class="sejarah-item">
+              <h3 data-lang="about.tarumanegara.title">Pengaruh Kerajaan Tarumanegara</h3>
+              <p data-lang="about.tarumanegara.content">
+                Adopsi huruf pun terus berkembang seiring dengan banyaknya kerajaan yang mampir ke nusantara. Dengan adanya kerajaan Tarumanegara yang menguasai Jawa bagian Barat, maka aksara yang menggambarkan bahasa Sunda pun ikut terpengaruh dengan adanya huruf sansekerta.
+              </p>
+            </div>
+
+            <div class="sejarah-item">
+              <h3 data-lang="about.voc.title">Era VOC (1705)</h3>
+              <p data-lang="about.voc.content">
+                Saat itu, aksara ini juga sempat diatur penggunaannya oleh VOC. Tahun 1705, VOC sempat menduduki daerah Priangan. Sebagai pihak yang sempat memerintah, mereka mengeluarkan aturan bahwa aksara yang resmi salah satunya adalah Sunda, Pegon, Latin dan Arab.
+              </p>
+            </div>
+
+            <div class="sejarah-item">
+              <h3 data-lang="about.colonial.title">Pengaruh Kolonial Eropa</h3>
+              <p data-lang="about.colonial.content">
+                Kedudukan Eropa yang cukup lama di tanah Sunda membawa pengaruh yang sangat besar. Mereka jarang menggunakan aksara ini lagi dan lebih banyak menggunakan huruf latin. Orang Sunda pun menjadi jarang menggunakannya kembali kecuali menghadiri sekolah tertentu.
+              </p>
+            </div>
+          </div>
+          <div class="about-slider-dots">
+            <span class="about-dot active" data-slide="0"></span>
+            <span class="about-dot" data-slide="1"></span>
+            <span class="about-dot" data-slide="2"></span>
+            <span class="about-dot" data-slide="3"></span>
+            <span class="about-dot" data-slide="4"></span>
+          </div>
+        </div>
+
+        <div class="read-more">
+          <a href="https://cultureofcomic.wordpress.com/2015/12/23/aksara-sunda-ngalagena-sejarah-dan-penggunaan/" target="_blank" class="btn">
+            <span data-lang="about.read.more">Baca Selengkapnya</span>
+          </a>
+        </div>
+      </div>
+    </section-->
+
+    <!-- Testimoni Section Start -->
+    <section id="testimoni" class="testimoni">
+      <h2><span data-lang="testimonials.title">Testimoni</span> <span data-lang="testimonials.subtitle">Pengguna</span></h2>
+      <p data-lang="testimonials.description">Apa kata mereka yang telah belajar aksara Sunda dengan Sikabayan</p>
+      
+      <div class="testimonial-slider">
+        <div class="testimonial-container" id="testimonialContainer">
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img src="./img/testimoni/lusi.jpg" alt="Lusi Ayu Gustari" loading="lazy">
+                </div>
+                <div class="author-info">
+                  <h4>Lusi Ayu Gustari, S.Pd.</h4>
+                  <p>Pengawas Sekolah Dasar<br>Dinas Pendidikan Kota Tasikmalaya</p>
+                </div>
+              </div>
+              <div class="testimonial-rating">
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+              </div>
+              <p class="testimonial-text" data-lang="testimonials.text1">
+                "Platform pembelajaran digital ini secara modern dan lengkap menyajikan warisan luhur Aksara Sunda. Menjawab tantangan zaman, tim berhasil menciptakan desain yang relevan serta menarik untuk generasi sekarang. Fitur utamanya meliputi e-modul interaktif, gamifikasi latihan soal, dan sebuah storybook digital inovatif dalam tiga versi."
+              </p>
+            </div>
+          </div>
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card active">
+            <div class="testimonial-content">
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img src="./img/testimoni/cucu.jpg" alt="Cucu Juariah" loading="lazy">
+                </div>
+                <div class="author-info">
+                  <h4>Cucu Juariah, S.Pd. SD</h4>
+                  <p>Kepala SDN Sukamulya</p>
+                </div>
+              </div>
+              <div class="testimonial-rating">
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star filled"></i>
+                <i data-feather="star" class="star"></i>
+              </div>
+              <p class="testimonial-text" data-lang="testimonials.text2">
+                "Web SiKabayan adalah inovasi platform yang mentransformasi pembelajaran Aksara Sunda menjadi interaktif dan menyenangkan. Dengan memadukan pedagogi, teknologi, dan desain, produk ini terbukti efektif meningkatkan antusiasme siswa. Inovasi berkualitas ini secara nyata mendukung implementasi Kurikulum Merdeka melalui pengalaman belajar yang berpusat pada siswa dan terdiferensiasi."
+              </p>
+  
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="testimonial-dots">
+          <span class="dot active" onclick="currentTestimonial(1)"></span>
+          <span class="dot" onclick="currentTestimonial(2)"></span>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <div class="testimonial-nav">
+          <button class="nav-btn prev" onclick="changeTestimonial(-1)">
+            <i data-feather="chevron-left"></i>
+          </button>
+          <button class="nav-btn next" onclick="changeTestimonial(1)">
+            <i data-feather="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistics Section -->
+      <div class="testimonial-stats">
+        <div class="stat-item">
+          <div class="stat-number" data-count="2">0</div>
+          <div class="stat-label" data-lang="testimonials.stats.users">Pengguna Aktif</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-count="95">0</div>
+          <div class="stat-label" data-lang="testimonials.stats.satisfaction">% Kepuasan</div>
+        </div>
+    </section>
+    <!-- Testimoni Section End -->
+
+    <!-- Contack Section Start -->
+    <section id="contact" class="contact">
+      <h2><span data-lang="contact.title">Kontak</span> <span data-lang="contact.subtitle">Kami</span></h2>
+      <p data-lang="contact.description">TIM PENGEMBANG Sikabayan</p>
+      
+      <!-- Tim Section Start -->
+      <div class="team-section">
+        <!--<h3 data-lang="contact.team.title">Tim Pengembang</h3>-->
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/angga.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Angga Maulana" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Angga Maulana, M.Pd</h4>
+              <p>Project Manager</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/emaa.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Ema Astri Muliasari" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Ema Astri Muliasari, M.Pd</h4>
+              <p>Education Specialist</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/chita.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Chita Yunita" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Chita Yunita, S.Pd</h4>
+              <p>Education Specialist</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/iman.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Iman Ahmad Bunyamin" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Iman Ahmad Bunyamin, S.T</h4>
+              <p>Web Developer</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/miftah.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Miftah Nurjamil" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Miftah Nurjamil, A.Md</h4>
+              <p>Web Developer</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/nurul.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Nurul Iman" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Nurul Iman, S.Pd</h4>
+              <p>Graphic Designer</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/adel.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Ade Irma Tripani" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Ade Irma Tripani, S.Pd</h4>
+              <p>Language Expert</p>
+            </div>
+          </div>
+          
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/cucu.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Ade Irma Tripani" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Cucu Suminar, S.Pd</h4>
+              <p>Language Expert</p>
+            </div>
+          </div>
+
+          <div class="team-card">
+            <div class="team-photo">
+              <img src="img/tim/hidayat.jpg?v=1.2.0&w=300&h=300&fit=crop&crop=face" alt="Hidayatul Anwar" loading="lazy">
+            </div>
+            <div class="team-info">
+              <h4>Hidayatul Anwar, S.Pd</h4>
+              <p>Bureaucracy & Law</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Tim Section End -->
+
+      <!-- Contact Section Compact Start -->
+      <div class="contact-compact-wrapper">
+        <div class="contact-compact-grid">
+          <!-- Contact Form -->
+          <div class="contact-form-compact">
+            <h3 data-lang="contact.form.title">Hubungi Kami</h3>
+            <p data-lang="contact.form.description">Ada pertanyaan atau saran? Jangan ragu untuk menghubungi kami!</p>
+            <form action="">
+              <div class="input-row">
+                <div class="input-grup">
+                  <i data-feather="user"></i>
+                  <input type="text" placeholder="Nama Lengkap" data-lang-placeholder="form.name" required>
+                </div>
+                <div class="input-grup">
+                  <i data-feather="phone"></i>
+                  <input type="tel" placeholder="No HP" data-lang-placeholder="form.phone" pattern="[0-9]{10,13}" title="Masukkan nomor HP yang valid" maxlength="13">
+                </div>
+              </div>
+              <div class="input-grup">
+                <i data-feather="mail"></i>
+                <input type="email" placeholder="Email" data-lang-placeholder="form.email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Masukkan format email yang valid">
+              </div>
+              <div class="input-grup">
+                <i data-feather="message-square"></i>
+                <textarea placeholder="Pesan Anda" data-lang-placeholder="form.message" rows="4" required></textarea>
+              </div>
+              <button type="submit" class="btn" data-lang="contact.form.send">Kirim Pesan</button>
+            </form>
+          </div>
+
+          <!-- Contact Info & Social -->
+          <div class="contact-info-compact">
+            <h3 data-lang="contact.info.title">Informasi Kontak</h3>
+            <p data-lang="contact.info.description">Temukan kami di berbagai platform media sosial!</p>
+            
+            <div class="contact-details-compact">
+              <div class="contact-item-compact">
+                <i data-feather="mail"></i>
+                <div>
+                  <h4>Email</h4>
+                  <p>info@sikabayan.com</p>
+                </div>
+              </div>
+              
+              <div class="contact-item-compact">
+                <i data-feather="instagram"></i>
+                <div>
+                  <h4>Instagram</h4>
+                  <p>@sikabayan.id</p>
+                </div>
+              </div>
+              
+              <div class="contact-item-compact">
+                <i data-feather="facebook"></i>
+                <div>
+                  <h4>Facebook</h4>
+                  <p>Sikabayan</p>
+                </div>
+              </div>
+              
+              <div class="contact-item-compact">
+                <i data-feather="youtube"></i>
+                <div>
+                  <h4>YouTube</h4>
+                  <p>@SIKABAYAN_Official</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-media-compact">
+              <h4 data-lang="contact.follow">Ikuti Kami</h4>
+              <div class="social-buttons-compact">
+                <a href="mailto:info@sikabayan.com" class="social-btn-compact email" title="Email">
+                  <i data-feather="mail"></i>
+                </a>
+                <a href="https://instagram.com/@sikabayan.id" target="_blank" class="social-btn-compact instagram" title="Instagram">
+                  <i data-feather="instagram"></i>
+                </a>
+                <a href="https://facebook.com/sikabayan" target="_blank" class="social-btn-compact facebook" title="Facebook">
+                  <i data-feather="facebook"></i>
+                </a>
+                <a href="https://tiktok.com/@sikabayan_sunda" target="_blank" class="social-btn-compact tiktok" title="TikTok">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-.88-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.43z"/>
+                  </svg>
+                </a>
+                <a href="https://youtube.com/@SIKABAYAN_Official" target="_blank" class="social-btn-compact youtube" title="YouTube">
+                  <i data-feather="youtube"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Contact Section Compact End -->
+    </section>
+    <!-- Contack Section End-->
+
+    <!-- Footer Start -->
+     <footer>
+      <!--
+      <div class="socials">
+        <a href="#"><i data-feather="instagram"></i></a>
+        <a href="#"><i data-feather="twitter"></i></a>
+        <a href="#"><i data-feather="facebook"></i></a>
+      </div>-->
+      <div class="links">
+        <a href="#home" data-lang="nav.home">Beranda</a>
+        <a href="#about" data-lang="nav.about">Tentang</a>
+        <!--<a href="daftar-konten.html" data-lang="nav.content">Daftar Konten</a>-->
+        <a href="#testimoni" data-lang="nav.testimonials">Testimoni</a>
+        <a href="#contact" data-lang="nav.contact">Kontak</a>
+      </div>
+      <div class="credit">
+        <p><span data-lang="footer.created">Created by</span> <a href="">Sikabayan</a> | &copy; 2025.</p>
+      </div>
+     </footer>
+    <!-- Footer End -->
+    
+    <!-- Login Modal Start -->
+    <div class="login-modal-overlay" id="loginModal">
+      <div class="login-modal">
+        <button class="login-close-btn" onclick="closeLoginModal()">&times;</button>
+        
+        <!-- Alert Messages (Top) -->
+        <div id="modalAlert" class="modal-alert" style="display: none;"></div>
+        
+        <div class="login-modal-container">
+          <!-- Left Side: Login Options/Forms -->
+          <div class="login-modal-left">
+            <div class="modal-header">
+              <h2 id="modalTitle">Daftar dan Masuk ke Akun mu</h2>
+            </div>
+
+            <!-- Content Area (Dynamic) -->
+            <div id="modalContent" class="modal-content-area">
+              
+              <!-- Default: Login Options -->
+              <div id="loginOptions" class="login-step active">
+                <button class="login-option-btn email-btn" onclick="showEmailForm()">
+                  <i data-feather="mail" class="btn-icon"></i>
+                  <span>Email</span>
+                </button>
+
+                <button class="login-option-btn google-btn" onclick="loginWithGoogle()">
+                  <img src="https://www.google.com/favicon.ico" alt="Google" class="btn-icon">
+                  <span>Google</span>
+                </button>
+                
+                <button class="login-option-btn facebook-btn" onclick="loginWithFacebook()">
+                  <i data-feather="facebook" class="btn-icon"></i>
+                  <span>Facebook</span>
+                </button>
+                
+                <button class="login-option-btn phone-btn" onclick="showPhoneForm()">
+                  <i data-feather="smartphone" class="btn-icon"></i>
+                  <span>Nomor Handphone</span>
+                </button>
+              </div>
+
+              <!-- Email Form -->
+              <div id="emailForm" class="login-step">
+                <button class="back-btn" onclick="showLoginOptions()">
+                  <i data-feather="arrow-left"></i> Kembali
+                </button>
+                
+                <div class="form-mode-toggle">
+                  <button type="button" class="mode-btn active" data-mode="login" onclick="toggleFormMode('login')">
+                    Login
+                  </button>
+                  <button type="button" class="mode-btn" data-mode="register" onclick="toggleFormMode('register')">
+                    Daftar
+                  </button>
+                </div>
+
+                <form id="emailLoginForm" class="login-form">
+                  <!-- Login Fields -->
+                  <div id="loginFields">
+                    <div class="form-group">
+                      <label for="loginEmail">Email atau Username</label>
+                      <div class="input-wrapper">
+                        <i data-feather="mail"></i>
+                        <input type="text" id="loginEmail" placeholder="Masukkan email atau username" required>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="loginPassword">Password</label>
+                      <div class="input-wrapper">
+                        <i data-feather="lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+                        <span class="password-toggle" onclick="togglePasswordVisibility('loginPassword')">
+                          <i data-feather="eye"></i>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="form-options">
+                      <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Ingat saya</span>
+                      </label>
+                      <a href="#" class="forgot-link" onclick="event.preventDefault(); showForgotPassword();">Lupa password?</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                      <i data-feather="log-in"></i>
+                      Masuk
+                    </button>
+                  </div>
+
+                  <!-- Register Fields (Hidden by default) -->
+                  <div id="registerFields" style="display: none;">
+                    <div class="form-group">
+                      <label for="regFullName">Nama Lengkap <span class="required">*</span></label>
+                      <div class="input-wrapper">
+                        <i data-feather="user"></i>
+                        <input type="text" id="regFullName" placeholder="Nama lengkap" required>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="regUsername">Username <span class="required">*</span></label>
+                      <div class="input-wrapper">
+                        <i data-feather="at-sign"></i>
+                        <input type="text" id="regUsername" placeholder="Pilih username unik" required>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="regEmail">Email <span class="required">*</span></label>
+                      <div class="input-wrapper">
+                        <i data-feather="mail"></i>
+                        <input type="email" id="regEmail" placeholder="alamat@email.com" required>
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label for="regPassword">Password <span class="required">*</span></label>
+                      <div class="input-wrapper">
+                        <i data-feather="lock"></i>
+                        <input type="password" id="regPassword" placeholder="Buat password yang kuat" required>
+                        <span class="password-toggle" onclick="togglePasswordVisibility('regPassword')">
+                          <i data-feather="eye"></i>
+                        </span>
+                      </div>
+                      <small class="password-hint">Min 8 karakter, 1 huruf besar, 1 angka, 1 simbol</small>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                      <i data-feather="user-plus"></i>
+                      Daftar Sekarang
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Phone Form -->
+              <div id="phoneForm" class="login-step">
+                <button class="back-btn" onclick="showLoginOptions()">
+                  <i data-feather="arrow-left"></i> Kembali
+                </button>
+                
+                <form id="phoneLoginForm" class="login-form">
+                  <p class="info-text">
+                    <i data-feather="info"></i>
+                    Masukkan nomor HP Anda. Kami akan mengirimkan kode OTP untuk verifikasi.
+                  </p>
+
+                  <div id="phoneNumberStep">
+                    <div class="form-group">
+                      <label for="phoneNumber">Nomor Handphone</label>
+                      <div class="input-wrapper">
+                        <i data-feather="smartphone"></i>
+                        <input type="tel" id="phoneNumber" placeholder="08123456789" maxlength="13" required>
+                      </div>
+                    </div>
+
+                    <button type="button" class="submit-btn" onclick="sendOTP()">
+                      <i data-feather="send"></i>
+                      Kirim Kode OTP
+                    </button>
+                  </div>
+
+                  <div id="otpVerifyStep" style="display: none;">
+                    <div class="form-group">
+                      <label for="otpCode">Kode OTP</label>
+                      <div class="otp-inputs">
+                        <input type="text" class="otp-input" maxlength="1" />
+                        <input type="text" class="otp-input" maxlength="1" />
+                        <input type="text" class="otp-input" maxlength="1" />
+                        <input type="text" class="otp-input" maxlength="1" />
+                        <input type="text" class="otp-input" maxlength="1" />
+                        <input type="text" class="otp-input" maxlength="1" />
+                      </div>
+                      <p class="otp-info">
+                        Kode dikirim ke <strong id="sentPhoneNumber"></strong>
+                        <a href="#" onclick="changePhone()">Ubah</a>
+                      </p>
+                    </div>
+
+                    <button type="button" class="submit-btn" onclick="verifyOTP()">
+                      <i data-feather="check-circle"></i>
+                      Verifikasi OTP
+                    </button>
+
+                    <p class="resend-text">
+                      Tidak menerima kode? <a href="#" onclick="resendOTP()">Kirim ulang</a>
+                    </p>
+                  </div>
+                </form>
+              </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+              <p>Dengan melanjutkan, anda menyetujui 
+                <a href="#" onclick="event.preventDefault()">Persyaratan Penggunaan SIKABAYAN</a>. 
+                Jangan lupa baca <a href="#" onclick="event.preventDefault()">kebijakan dan privasi</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Side: Illustration with Blackboard -->
+          <div class="login-modal-right">
+            <div class="blackboard-container">
+              <div class="blackboard">
+                <div class="chalk-text">
+                  <h3>Hai Teman Semua</h3>
+                  <p>Yuk Jelajahi SIKABAYAN</p>
+                  <p class="highlight">lebih jauh lagi dengan masuk ke akun mu terlebih dahulu yaa ... !!!</p>
+                </div>
+              </div>
+              <div class="blackboard-stand"></div>
+            </div>
+            <div class="character-illustration">
+              <img src="./img/main/character-sunda.png" alt="Sikabayan Character" onerror="this.style.display='none'">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Login Modal End -->
+    
+    <!-- Back to Top Button -->
+    <div id="back-to-top" class="back-to-top">
+      <i data-feather="chevron-up"></i>
+    </div>
+    
+    <!-- Feather Icons -->
+    <script>
+      // Render feather icons immediately and on load
+      if (typeof feather !== 'undefined') {
+        console.log('Feather icons loaded, replacing...');
+        feather.replace();
+        
+        // Re-render after short delays to catch any dynamically loaded elements
+        setTimeout(() => {
+          console.log('Feather icons re-render (100ms)');
+          feather.replace();
+        }, 100);
+        
+        setTimeout(() => {
+          console.log('Feather icons re-render (300ms)');
+          feather.replace();
+        }, 300);
+        
+        // Re-render when DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+          console.log('DOM loaded, rendering feather icons');
+          feather.replace();
+        });
+        
+        // Re-render after window load
+        window.addEventListener('load', function() {
+          console.log('Window loaded, rendering feather icons');
+          feather.replace();
+        });
+      } else {
+        console.error('Feather icons not loaded!');
+      }
+    </script>
+
+    <!-- Universal Theme Manager -->
+    <script src="./js/theme.js?v=1.2.0"></script>
+
+    <!-- Cache Manager -->
+    <script src="./js/cache-manager.js?v=1.2.0"></script>
+
+    <!-- Performance Optimization -->
+    <script src="./js/performance.js?v=1.2.0"></script>
+
+    <!-- Login Modal Manager (Enhanced) -->
+    <script src="./js/login-modal-manager.js?v=1.3.0"></script>
+
+    <!-- User Management Script -->
+    <script>
+      // Navigation function for Explore items with login check
+      async function navigateToExplore(page) {
+        console.log('🎯 Navigate to:', page);
+        
+        // Check if user is logged in via SessionManager
+        let isLoggedIn = false;
+        
+        // Wait for SessionManager to be ready
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        if (window.SessionManager) {
+          isLoggedIn = window.SessionManager.isLoggedIn();
+          console.log('✅ Session check result:', isLoggedIn);
+        } else {
+          console.warn('⚠️ SessionManager not available');
+        }
+        
+        if (!isLoggedIn) {
+          // Show alert if not logged in
+          alert('⚠️ Anda harus masuk dulu ke akun Anda!!\n\nSilakan login terlebih dahulu untuk mengakses fitur ini.');
+          
+          // Open login modal
+          if (typeof openLoginModal === 'function') {
+            openLoginModal();
+          }
+          
+          console.log('❌ Access denied - not logged in');
+          return;
+        }
+        
+        // User is logged in, redirect to page
+        console.log('✅ Access granted - redirecting to', page);
+        window.location.href = page;
+      }
+    
+      // Navigation function for protected pages from sections
+      function navigateToSection(section, targetPage) {
+        // Check if user is logged in - REMOVED AuthManager, user can access pages
+        // Redirect to target page with section anchor
+        window.location.href = targetPage + '#' + section;
+      }
+
+      // Navigation function for protected pages
+      function navigateToProtectedPage(page) {
+        // Allow navigation - REMOVED AuthManager check
+        window.location.href = page;
+      }
+
+      // Simple debug for user management
+      document.addEventListener('DOMContentLoaded', async function() {
+        console.log('📄 Index.html loaded - Starting initialization...');
+        
+        // IMPORTANT: Reset UI to default state FIRST (hide both)
+        const userMenu = document.getElementById('userMenu');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        if (userMenu) {
+          userMenu.style.display = 'none';
+          userMenu.classList.add('hidden');
+        }
+        if (loginBtn) {
+          loginBtn.style.display = 'none';
+          loginBtn.classList.add('hidden');
+        }
+        
+        console.log('🔄 UI reset to default state');
+        
+        // Wait for SessionManager to be fully ready
+        await new Promise(resolve => setTimeout(resolve, 200));
+        
+        // Force session check and UI update - this will show the correct button
+        if (window.SessionManager && typeof window.SessionManager.checkAndUpdateSession === 'function') {
+          console.log('🔍 Forcing session check from database...');
+          await window.SessionManager.checkAndUpdateSession();
+          console.log('✅ Session check completed and UI updated');
+        } else {
+          console.warn('⚠️ SessionManager not ready yet');
+          // Fallback: show login button
+          if (loginBtn) {
+            loginBtn.style.display = 'flex';
+            loginBtn.classList.remove('hidden');
+          }
+        }
+        
+        console.log('✅ Page initialization complete');
+      });
+      
+      // Listen for login events
+      window.addEventListener('userLoggedIn', function(e) {
+        console.log('✅ User logged in event:', e.detail);
+        // Force session check to update UI
+        if (window.SessionManager) {
+          window.SessionManager.checkAndUpdateSession();
+        }
+      });
+
+      window.addEventListener('userLoggedOut', function() {
+        console.log('🚪 User logged out event');
+        updateUIAfterLogout();
+      });
+      
+      // Update UI after logout (called by event listener)
+      function updateUIAfterLogout() {
+        console.log('🔄 Updating UI after logout...');
+        
+        const userMenu = document.getElementById('userMenu');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        // Hide user menu
+        if (userMenu) {
+          userMenu.style.display = 'none';
+          userMenu.classList.add('hidden');
+        }
+        
+        // Show login button
+        if (loginBtn) {
+          loginBtn.style.display = 'flex';
+          loginBtn.classList.remove('hidden');
+        }
+        
+        console.log('✅ UI updated - Login button visible, User menu hidden');
+      }
+      
+      function toggleDropdown(event) {
+        if (event) event.stopPropagation();
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        if (dropdownMenu) {
+          dropdownMenu.classList.toggle('show');
+        }
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(event) {
+        const userMenu = document.querySelector('.user-menu');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        
+        if (dropdownMenu && userMenu) {
+          // Check if click is outside the user menu container
+          if (!userMenu.contains(event.target)) {
+            dropdownMenu.classList.remove('show');
+          }
+        }
+      });
+      
+      // Close dropdown with Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          const dropdownMenu = document.getElementById('dropdownMenu');
+          if (dropdownMenu && dropdownMenu.classList.contains('show')) {
+            dropdownMenu.classList.remove('show');
+          }
+        }
+      });
+      
+      // Update UI after logout (called by event listener)
+      function updateUIAfterLogout() {
+        console.log('🔄 Updating UI after logout...');
+        
+        const userMenu = document.getElementById('userMenu');
+        const loginBtn = document.getElementById('loginBtn');
+        
+        // Hide user menu
+        if (userMenu) {
+          userMenu.style.display = 'none';
+          userMenu.classList.add('hidden');
+        }
+        
+        // Show login button
+        if (loginBtn) {
+          loginBtn.style.display = 'flex';
+          loginBtn.classList.remove('hidden');
+        }
+        
+        console.log('✅ UI updated - Login button visible, User menu hidden');
+      }
+      
+      // Logout function - Delegates to SessionManager
+      async function logout() {
+        // SessionManager will handle everything including confirmation
+        if (window.SessionManager && typeof window.SessionManager.handleLogout === 'function') {
+          // Add confirmation here since SessionManager doesn't have it
+          if (confirm('Apakah Anda yakin ingin keluar?')) {
+            await window.SessionManager.handleLogout();
+          }
+        } else {
+          console.error('❌ SessionManager not available');
+          // Fallback logout
+          if (confirm('Apakah Anda yakin ingin keluar?')) {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.reload();
+          }
+        }
+      }
+      
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function(event) {
+        const userMenu = document.querySelector('.user-menu');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+        
+        if (userMenu && !userMenu.contains(event.target)) {
+          if (dropdownMenu) {
+            dropdownMenu.classList.remove('show');
+          }
+        }
+      });
+      
+      // Initialize on page load with clear instructions
+      console.log('🔐 User Authentication System Ready!');
+      console.log('📝 How it works:');
+      console.log('   • LOGIN state: Only USER MENU visible (avatar + dropdown)');
+      console.log('   • LOGOUT state: Only LOGIN BUTTON visible');
+      console.log('');
+      console.log('🎯 Real Authentication Flow:');
+      console.log('   1. Click "Login" → Redirects to login.html');
+      console.log('   2. After successful login → Returns to index.html?login=success');
+      console.log('   3. User menu appears, Login button disappears');
+      console.log('   4. Click "Keluar" → User menu disappears, Login button reappears');
+      console.log('');
+      console.log('🧪 For Testing: Add "?login=success" to URL to simulate successful login');
+    </script>
+
+    <!-- Login Modal Script -->
+    <script>
+      /* 
+       * Login Modal functions now handled by login-modal-manager.js
+       * This script has been moved to external file for better maintainability
+       */
+      
+      console.log('✅ Enhanced Login Modal System Loaded');
+      console.log('� Available login methods:');
+      console.log('   • Google OAuth (Coming soon)');
+      console.log('   • Facebook OAuth (Coming soon)');
+      console.log('   • Email & Password (Active - Database integrated)');
+      console.log('   • Phone OTP (Coming soon)');
+      console.log('');
+      console.log('🎯 Usage:');
+      console.log('   1. Click "Masuk" button to open login modal');
+      console.log('   2. Choose login method (Email recommended)');
+      console.log('   3. Login or Register directly from modal');
+      console.log('   4. No need to visit login.html page');
+    </script>
+    </script>
+
+    <!-- Hero Slideshow Script -->
+    <script>
+      // Hero Slideshow System
+      console.log('🖼️ Hero Slideshow System Loading...');
+
+      class HeroSlideshow {
+        constructor() {
+          this.slides = document.querySelectorAll('.hero-slideshow .slide');
+          this.dots = document.querySelectorAll('.nav-dot');
+          this.currentSlide = 0;
+          this.slideInterval = null;
+          this.autoPlayDuration = 5000; // 5 seconds
+
+          this.init();
+        }
+
+        init() {
+          if (this.slides.length === 0) {
+            console.warn('⚠️ No slides found for slideshow');
+            return;
+          }
+
+          // Add click event listeners to dots
+          this.dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+              this.goToSlide(index);
+            });
+          });
+
+          // Start autoplay
+          this.startAutoPlay();
+          
+          // Pause on hover
+          const heroSection = document.querySelector('.hero');
+          if (heroSection) {
+            heroSection.addEventListener('mouseenter', () => this.pauseAutoPlay());
+            heroSection.addEventListener('mouseleave', () => this.startAutoPlay());
+          }
+
+          console.log('🎉 Hero slideshow initialized with', this.slides.length, 'slides');
+        }
+
+        goToSlide(index) {
+          // Remove active class from current slide and dot
+          this.slides[this.currentSlide].classList.remove('active');
+          this.dots[this.currentSlide].classList.remove('active');
+
+          // Update current slide index
+          this.currentSlide = index;
+
+          // Add active class to new slide and dot
+          this.slides[this.currentSlide].classList.add('active');
+          this.dots[this.currentSlide].classList.add('active');
+
+          // Update preview slides
+          this.updatePreviews();
+
+          console.log('🔄 Switched to slide', index + 1);
+        }
+
+        updatePreviews() {
+          const leftPreview = document.getElementById('leftPreview');
+          const rightPreview = document.getElementById('rightPreview');
+          
+          if (leftPreview && rightPreview) {
+            const prevIndex = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+            const nextIndex = (this.currentSlide + 1) % this.slides.length;
+            
+            const images = [
+              './img/background/bg-1.png',
+              './img/background/bg-2.png',
+              './img/background/bg-3.png',
+              './img/background/bg-4.png'
+            ];
+            
+            leftPreview.querySelector('img').src = images[prevIndex];
+            rightPreview.querySelector('img').src = images[nextIndex];
+          }
+        }
+
+        nextSlide() {
+          const nextIndex = (this.currentSlide + 1) % this.slides.length;
+          this.goToSlide(nextIndex);
+        }
+
+        prevSlide() {
+          const prevIndex = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+          this.goToSlide(prevIndex);
+        }
+
+        startAutoPlay() {
+          this.pauseAutoPlay(); // Clear any existing interval
+          this.slideInterval = setInterval(() => {
+            this.nextSlide();
+          }, this.autoPlayDuration);
+          console.log('▶️ Slideshow autoplay started');
+        }
+
+        pauseAutoPlay() {
+          if (this.slideInterval) {
+            clearInterval(this.slideInterval);
+            this.slideInterval = null;
+            console.log('⏸️ Slideshow autoplay paused');
+          }
+        }
+      }
+
+      // Global variable to hold slideshow instance
+      let heroSlideshowInstance = null;
+
+      // Function to update slideshow images based on screen size
+      function updateSlideshowImages() {
+        const slides = document.querySelectorAll('.hero-slideshow .slide');
+        const isMobile = window.innerWidth <= 768;
+        
+        const desktopImages = [
+          './img/background/bg-1.png',
+          './img/background/bg-2.png',
+          './img/background/bg-3.png',
+          './img/background/bg-4.png'
+        ];
+        
+        const mobileImages = [
+          './img/background/mobile/mobile-bg-1.png',
+          './img/background/mobile/mobile-bg-2.png',
+          './img/background/mobile/mobile-bg-3.png',
+          './img/background/mobile/mobile-bg-4.png'
+        ];
+        
+        const images = isMobile ? mobileImages : desktopImages;
+        
+        slides.forEach((slide, index) => {
+          if (images[index]) {
+            slide.style.backgroundImage = `url('${images[index]}')`;
+            console.log(`🖼️ Updated slide ${index + 1} to ${isMobile ? 'mobile' : 'desktop'} image`);
+          }
+        });
+      }
+
+      // Initialize slideshow when DOM is loaded
+      document.addEventListener('DOMContentLoaded', () => {
+        heroSlideshowInstance = new HeroSlideshow();
+        updateSlideshowImages();
+        console.log('✅ Slideshow images updated for current screen size');
+      });
+
+      // Update images when window is resized
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          updateSlideshowImages();
+          console.log('🔄 Slideshow images updated after resize');
+        }, 250);
+      });
+
+      // Global function for navigation buttons
+      function changeHeroSlide(direction) {
+        if (!heroSlideshowInstance) {
+          console.warn('⚠️ Slideshow not initialized yet');
+          return;
+        }
+
+        if (direction === 1) {
+          heroSlideshowInstance.nextSlide();
+        } else if (direction === -1) {
+          heroSlideshowInstance.prevSlide();
+        }
+
+        // Restart autoplay after manual navigation
+        heroSlideshowInstance.startAutoPlay();
+      }
+
+      // About Section Slider
+      let currentAboutSlide = 0;
+      const aboutSlides = document.querySelectorAll('.sejarah-item');
+      const aboutDots = document.querySelectorAll('.about-dot');
+
+      function changeAboutSlide(direction) {
+        // Safety check - ensure elements exist
+        if (!aboutSlides.length || !aboutDots.length) {
+          console.warn('⚠️ About slider elements not found');
+          return;
+        }
+
+        // Remove active class from current slide
+        aboutSlides[currentAboutSlide].classList.remove('active');
+        aboutDots[currentAboutSlide].classList.remove('active');
+
+        // Calculate new slide index
+        currentAboutSlide += direction;
+
+        // Wrap around
+        if (currentAboutSlide < 0) {
+          currentAboutSlide = aboutSlides.length - 1;
+        } else if (currentAboutSlide >= aboutSlides.length) {
+          currentAboutSlide = 0;
+        }
+
+        // Add active class to new slide
+        aboutSlides[currentAboutSlide].classList.add('active');
+        aboutDots[currentAboutSlide].classList.add('active');
+      }
+
+      // Dot navigation for about slider
+      if (aboutDots.length > 0) {
+        aboutDots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            const direction = index - currentAboutSlide;
+            changeAboutSlide(direction);
+          });
+        });
+      }
+
+      // Auto-play for about slider (only if slides exist)
+      if (aboutSlides.length > 0 && aboutDots.length > 0) {
+        setInterval(() => {
+          changeAboutSlide(1);
+        }, 5000);
+      }
+    </script>
+
+    <!-- Hero Animation Script -->
+    <script>
+      // Hero Animation System
+      console.log('🎬 Hero Animation System Loading...');
+
+      function initHeroAnimations() {
+        console.log('🚀 Initializing hero animations...');
+
+        const heroSection = document.querySelector('.hero');
+        const animatedElements = document.querySelectorAll('.hero-animate');
+
+        if (!heroSection || animatedElements.length === 0) {
+          console.warn('⚠️ Hero elements not found for animation');
+          return;
+        }
+
+        // Remove loading class after a short delay to ensure page is ready
+        setTimeout(() => {
+          heroSection.classList.remove('loading');
+          
+          // Trigger animations for each element with staggered timing
+          animatedElements.forEach((element, index) => {
+            setTimeout(() => {
+              element.classList.add('animate');
+              console.log(`✨ Animating element ${index + 1}:`, element.className);
+            }, index * 200); // 200ms stagger between elements
+          });
+
+          console.log('🎉 Hero animations triggered successfully!');
+        }, 300); // Initial delay to ensure page readiness
+      }
+
+      // Initialize animations when DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initHeroAnimations);
+      } else {
+        initHeroAnimations();
+      }
+
+      // Re-trigger animations on page visibility change (when user returns to tab)
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) {
+          const heroSection = document.querySelector('.hero');
+          const animatedElements = document.querySelectorAll('.hero-animate');
+          
+          // Reset and re-trigger animations
+          animatedElements.forEach(element => {
+            element.classList.remove('animate');
+          });
+          
+          setTimeout(() => {
+            animatedElements.forEach((element, index) => {
+              setTimeout(() => {
+                element.classList.add('animate');
+              }, index * 150);
+            });
+          }, 100);
+        }
+      });
+
+      console.log('🎭 Hero Animation System Ready!');
+      console.log('🌟 Features:');
+      console.log('   ✅ Fade-in with scale animation for logo');
+      console.log('   ✅ Slide-in from left for subtitle');
+      console.log('   ✅ Bounce-in animation for CTA button');
+      console.log('   ✅ Staggered timing for smooth sequence');
+      console.log('   ✅ Pulse effect on button hover');
+      console.log('   ✅ Re-trigger on page visibility change');
+    </script>
+
+    <!-- Testimonial Slider Script -->
+    <script>
+      // Testimonial Slider System
+      let currentTestimonialIndex = 1;
+      const totalTestimonials = 2; // Back to 2 testimonials only
+      let testimonialInterval;
+
+      function showTestimonial(index) {
+        const cards = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.dot');
+        
+        // Hide all cards
+        cards.forEach(card => card.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        // Show selected card
+        if (cards[index - 1]) {
+          cards[index - 1].classList.add('active');
+        }
+        if (dots[index - 1]) {
+          dots[index - 1].classList.add('active');
+        }
+        
+        currentTestimonialIndex = index;
+      }
+
+      function currentTestimonial(index) {
+        showTestimonial(index);
+        resetInterval();
+      }
+
+      function changeTestimonial(direction) {
+        let newIndex = currentTestimonialIndex + direction;
+        
+        if (newIndex > totalTestimonials) {
+          newIndex = 1;
+        } else if (newIndex < 1) {
+          newIndex = totalTestimonials;
+        }
+        
+        showTestimonial(newIndex);
+        resetInterval();
+      }
+
+      function resetInterval() {
+        clearInterval(testimonialInterval);
+        startTestimonialSlider();
+      }
+
+      function startTestimonialSlider() {
+        testimonialInterval = setInterval(() => {
+          changeTestimonial(1);
+        }, 5000); // Back to 5 seconds for individual cards
+      }
+
+      // Counter Animation
+      function animateCounters() {
+        const counters = document.querySelectorAll('[data-count]');
+        
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-count'));
+          const increment = target / 100;
+          let current = 0;
+          
+          const updateCounter = () => {
+            if (current < target) {
+              current += increment;
+              counter.textContent = Math.ceil(current);
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target;
+            }
+          };
+          
+          updateCounter();
+        });
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener('DOMContentLoaded', function() {
+        // Start testimonial slider
+        startTestimonialSlider();
+        
+        // Animate counters when section is in view
+        const testimonialSection = document.querySelector('.testimoni');
+        if (testimonialSection) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.5 });
+          
+          observer.observe(testimonialSection);
+        }
+      });
+
+      // Pause slider on hover
+      document.addEventListener('DOMContentLoaded', function() {
+        const sliderContainer = document.querySelector('.testimonial-slider');
+        if (sliderContainer) {
+          sliderContainer.addEventListener('mouseenter', () => {
+            clearInterval(testimonialInterval);
+          });
+          
+          sliderContainer.addEventListener('mouseleave', () => {
+            startTestimonialSlider();
+          });
+        }
+
+        // Add stagger animation to sections
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+              }, index * 100);
+            }
+          });
+        }, observerOptions);
+
+        sections.forEach(section => {
+          section.style.opacity = '0';
+          section.style.transform = 'translateY(30px)';
+          section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+          observer.observe(section);
+        });
+      });
+    </script>
+    
+    <!-- My Javascript -->
+    <script src="./js/script.js?v=1.2.0"></script>
+  </body>
+</html>
+

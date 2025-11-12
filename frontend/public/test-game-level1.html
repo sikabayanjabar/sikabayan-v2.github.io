@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test Game Level 1 - SIKABAYAN</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-size: 2.5em;
+      }
+
+      .subtitle {
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+      }
+
+      .info-box {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border-left: 4px solid #667eea;
+      }
+
+      .info-box h3 {
+        color: #333;
+        margin-bottom: 15px;
+      }
+
+      .info-box ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .info-box li {
+        padding: 8px 0;
+        color: #555;
+        display: flex;
+        align-items: center;
+      }
+
+      .info-box li:before {
+        content: "✓";
+        color: #4caf50;
+        font-weight: bold;
+        margin-right: 10px;
+        font-size: 1.2em;
+      }
+
+      .login-section {
+        background: #fff3cd;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        border: 2px solid #ffc107;
+      }
+
+      .login-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .login-form input {
+        flex: 1;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1em;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-success {
+        background: #4caf50;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #45a049;
+      }
+
+      .btn-block {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .status {
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-weight: 600;
+      }
+
+      .status.success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .status.error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .status.info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
+
+      .user-info {
+        background: #e7f3ff;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+
+      .user-info strong {
+        color: #333;
+      }
+
+      .quick-login {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      #gameFrame {
+        width: 100%;
+        height: 800px;
+        border: 2px solid #667eea;
+        border-radius: 10px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎮 Test Game Level 1</h1>
+      <p class="subtitle">Belajar Huruf A - SIKABAYAN V2</p>
+
+      <div class="info-box">
+        <h3>📋 Game Features:</h3>
+        <ul>
+          <li>Interactive Aksara Sunda learning</li>
+          <li>Audio pronunciation</li>
+          <li>Multiple choice questions</li>
+          <li>Real-time score tracking</li>
+          <li>Timer and progress bar</li>
+          <li>Completion modal with statistics</li>
+          <li>Auto-save to database</li>
+        </ul>
+      </div>
+
+      <div class="login-section">
+        <h3>🔐 Login Required</h3>
+        <p style="color: #856404; margin-top: 10px">
+          You must be logged in to play the game
+        </p>
+
+        <div class="quick-login">
+          <button class="btn btn-success" onclick="quickLogin('admin')">
+            👨‍💼 Login as Admin
+          </button>
+          <button class="btn btn-success" onclick="quickLogin('student')">
+            👨‍🎓 Login as Student
+          </button>
+        </div>
+
+        <div class="login-form">
+          <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            value="student@sikabayan.com"
+          />
+          <input
+            type="password"
+            id="password"
+            placeholder="Password"
+            value="password123"
+          />
+          <button class="btn btn-primary" onclick="login()">Login</button>
+        </div>
+
+        <div id="loginStatus"></div>
+      </div>
+
+      <button
+        class="btn btn-primary btn-block"
+        onclick="loadGame()"
+        id="playBtn"
+        disabled
+      >
+        ▶️ Mulai Game Level 1
+      </button>
+
+      <iframe id="gameFrame" style="display: none"></iframe>
+    </div>
+
+    <script>
+      const API_URL = "http://127.0.0.1:8000/api";
+      let currentToken = localStorage.getItem("auth_token");
+
+      // Check if already logged in
+      if (currentToken) {
+        checkAuth();
+      }
+
+      async function quickLogin(type) {
+        const credentials = {
+          admin: {
+            email: "admin@sikabayan.com",
+            password: "password123",
+          },
+          student: {
+            email: "student@sikabayan.com",
+            password: "password123",
+          },
+        };
+
+        document.getElementById("email").value = credentials[type].email;
+        document.getElementById("password").value = credentials[type].password;
+        await login();
+      }
+
+      async function login() {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const statusDiv = document.getElementById("loginStatus");
+
+        statusDiv.innerHTML = '<div class="status info">🔄 Logging in...</div>';
+
+        try {
+          const response = await fetch(`${API_URL}/auth/login`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            localStorage.setItem("auth_token", data.token);
+            currentToken = data.token;
+
+            statusDiv.innerHTML = `
+              <div class="status success">
+                ✅ Login successful!
+                <div class="user-info">
+                  <strong>User:</strong> ${data.user.name}<br>
+                  <strong>Email:</strong> ${data.user.email}<br>
+                  <strong>Role:</strong> ${data.user.role}<br>
+                  <strong>Level:</strong> ${data.user.level}<br>
+                  <strong>Score:</strong> ${data.user.total_score}
+                </div>
+              </div>
+            `;
+
+            document.getElementById("playBtn").disabled = false;
+          } else {
+            statusDiv.innerHTML = `<div class="status error">❌ ${data.message}</div>`;
+          }
+        } catch (error) {
+          statusDiv.innerHTML = `<div class="status error">❌ Network error: ${error.message}</div>`;
+        }
+      }
+
+      async function checkAuth() {
+        try {
+          const response = await fetch(`${API_URL}/auth/user`, {
+            headers: {
+              Authorization: `Bearer ${currentToken}`,
+              Accept: "application/json",
+            },
+          });
+
+          if (response.ok) {
+            const user = await response.json();
+            document.getElementById("loginStatus").innerHTML = `
+              <div class="status success">
+                ✅ Already logged in
+                <div class="user-info">
+                  <strong>User:</strong> ${user.name}<br>
+                  <strong>Level:</strong> ${user.level}<br>
+                  <strong>Score:</strong> ${user.total_score}
+                </div>
+              </div>
+            `;
+            document.getElementById("playBtn").disabled = false;
+          } else {
+            localStorage.removeItem("auth_token");
+            currentToken = null;
+          }
+        } catch (error) {
+          console.error("Auth check failed:", error);
+        }
+      }
+
+      function loadGame() {
+        // Set token in localStorage for React app to use
+        if (currentToken) {
+          localStorage.setItem("sikabayan_auth_token", currentToken);
+
+          // Load game in iframe
+          const iframe = document.getElementById("gameFrame");
+          iframe.src = "http://localhost:3001/play/level-1-huruf";
+          iframe.style.display = "block";
+
+          // Scroll to iframe
+          iframe.scrollIntoView({ behavior: "smooth" });
+        } else {
+          alert("Please login first!");
+        }
+      }
+
+      // Listen for game completion
+      window.addEventListener("message", (event) => {
+        if (event.data.type === "GAME_COMPLETED") {
+          console.log("Game completed:", event.data);
+          alert(
+            `🎉 Game Completed!\nScore: ${event.data.score}\nTime: ${event.data.timeSpent}s`
+          );
+        }
+      });
+    </script>
+  </body>
+</html>

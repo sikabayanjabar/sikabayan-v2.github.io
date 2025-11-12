@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link rel="icon" href="../img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Level 2: Menulis Dasar - Sikabayan</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
+
+    <style>
+      /* Exercise specific styles */
+      .exercise-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+        min-height: 100vh;
+        background: var(--bg);
+      }
+
+      .exercise-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .exercise-header h1 {
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .exercise-header h1 span {
+        color: var(--primary);
+      }
+
+      .level-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text-color);
+        opacity: 0.8;
+      }
+
+      .progress-container {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .progress-text {
+        color: var(--text-color);
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .question-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none;
+      }
+
+      .question-card.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .question-number {
+        color: var(--primary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .question-text {
+        color: var(--text-color);
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .target-aksara {
+        width: 100%;
+        max-width: 300px;
+        margin: 2rem auto;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .target-aksara video {
+        width: 100%;
+        height: auto;
+        border-radius: 0.3rem;
+      }
+
+      .writing-area {
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.5rem;
+        padding: 2rem;
+        margin: 2rem 0;
+        min-height: 200px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .writing-canvas {
+        width: 100%;
+        height: 200px;
+        border: none;
+        background: transparent;
+        cursor: crosshair;
+        position: relative;
+        z-index: 2;
+      }
+
+      .grid-canvas {
+        position: absolute;
+        top: 2rem;
+        left: 2rem;
+        width: calc(100% - 4rem);
+        height: calc(100% - 4rem);
+        pointer-events: none;
+        z-index: 1;
+        opacity: 0.3;
+        border-radius: 0.3rem;
+      }
+
+      .tool-btn[data-feather="grid"].active {
+        background: rgba(32, 147, 164, 0.3);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .stroke-guide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.3;
+      }
+
+      .writing-tools {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .tool-btn {
+        padding: 0.5rem 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.3rem;
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+      }
+
+      .tool-btn:hover,
+      .tool-btn.active {
+        border-color: var(--primary);
+        background: rgba(32, 147, 164, 0.2);
+        color: var(--primary);
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+      }
+
+      .btn {
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-color);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .feedback {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        display: none;
+      }
+
+      .feedback.good {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid #10b981;
+        color: #10b981;
+      }
+
+      .feedback.needs-practice {
+        background: rgba(251, 191, 36, 0.1);
+        border: 1px solid #fbbf24;
+        color: #fbbf24;
+      }
+
+      .result-screen {
+        display: none;
+        text-align: center;
+      }
+
+      .result-screen.show {
+        display: block;
+      }
+
+      .score-display {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+      }
+
+      .result-message {
+        font-size: 1.2rem;
+        color: var(--text-color);
+        margin-bottom: 2rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin: 2rem 0;
+      }
+
+      .stat-item {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        color: var(--text-color);
+        opacity: 0.8;
+        font-size: 0.9rem;
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+        .exercise-container {
+          padding: 1rem;
+        }
+
+        .level-info {
+          gap: 1rem;
+        }
+
+        .target-aksara {
+          padding: 0.5rem;
+          margin: 1rem auto;
+        }
+
+        .target-aksara video {
+          max-width: 100%;
+        }
+
+        .writing-canvas {
+          height: 150px;
+        }
+
+        .controls {
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="exercise-container">
+      <!-- Exercise Header -->
+      <div class="exercise-header">
+        <h1><span>Level 2:</span> Menulis Dasar Aksara Sunda</h1>
+        <p>
+          Pelajari cara menulis huruf aksara Sunda dengan stroke order yang
+          benar. Gunakan tombol <strong>Grid</strong> untuk menampilkan garis
+          koordinat yang membantu menulis dengan rapi dan proporsional.
+        </p>
+        <div class="level-info">
+          <div class="info-item">
+            <i data-feather="target"></i>
+            <span>Target: 80% untuk lulus</span>
+          </div>
+          <div class="info-item">
+            <i data-feather="clock"></i>
+            <span>Waktu: ~45 menit</span>
+          </div>
+          <div class="info-item">
+            <i data-feather="edit-3"></i>
+            <span>23 Huruf</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Legend -->
+      <div
+        class="grid-legend"
+        style="
+          background: rgba(255, 255, 255, 0.03);
+          padding: 1.5rem;
+          border-radius: 0.8rem;
+          margin-bottom: 1.5rem;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+        "
+      >
+        <h4
+          style="
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          "
+        >
+          <i data-feather="grid"></i> Panduan Grid Koordinat
+        </h4>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            font-size: 0.9rem;
+          "
+        >
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <div
+              style="
+                width: 20px;
+                height: 2px;
+                background: rgba(32, 147, 164, 0.4);
+                border-radius: 1px;
+              "
+            ></div>
+            <span style="color: var(--text-color); opacity: 0.8"
+              >Garis Tengah (Panduan Utama)</span
+            >
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <div
+              style="
+                width: 20px;
+                height: 1px;
+                background: rgba(255, 193, 7, 0.5);
+                border-radius: 1px;
+                border-top: 1px dashed rgba(255, 193, 7, 0.5);
+              "
+            ></div>
+            <span style="color: var(--text-color); opacity: 0.8"
+              >Garis Dasar Aksara</span
+            >
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <div
+              style="
+                width: 20px;
+                height: 1px;
+                background: rgba(32, 147, 164, 0.25);
+                border-radius: 1px;
+              "
+            ></div>
+            <span style="color: var(--text-color); opacity: 0.8"
+              >Grid Utama (30px)</span
+            >
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <div
+              style="
+                width: 20px;
+                height: 1px;
+                background: rgba(32, 147, 164, 0.15);
+                border-radius: 1px;
+              "
+            ></div>
+            <span style="color: var(--text-color); opacity: 0.8"
+              >Grid Halus (15px)</span
+            >
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.5rem">
+            <div
+              style="
+                width: 20px;
+                height: 2px;
+                background: rgba(139, 92, 246, 0.6);
+                border-radius: 1px;
+              "
+            ></div>
+            <span style="color: var(--text-color); opacity: 0.8"
+              >Area Penulisan</span
+            >
+          </div>
+        </div>
+        <p
+          style="
+            margin-top: 1rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            font-size: 0.85rem;
+          "
+        >
+          💡 <strong>Tips:</strong> Gunakan garis dasar kuning sebagai panduan
+          utama untuk menulis aksara. Grid yang lebih besar (30px) memudahkan
+          penulisan aksara yang rapi dan proporsional. Gunakan grid halus (15px)
+          untuk detail yang lebih presisi. Bagian atas aksara berada di atas
+          garis dasar, dan bagian bawah di bawah garis dasar.
+        </p>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Huruf 1 dari 8</div>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="quizContainer">
+        <!-- Questions will be generated by JavaScript -->
+      </div>
+
+      <!-- Result Screen -->
+      <div class="result-screen" id="resultScreen">
+        <div class="question-card">
+          <h2>🎉 Level 2 Selesai!</h2>
+          <div class="score-display" id="finalScore">88/100</div>
+          <div class="result-message" id="resultMessage">
+            Bagus! Anda sudah menguasai dasar-dasar menulis aksara Sunda.
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number" id="goodWriting">6</div>
+              <div class="stat-label">Tulisan Baik</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="needsPractice">2</div>
+              <div class="stat-label">Perlu Latihan</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="timeTaken">18:45</div>
+              <div class="stat-label">Waktu</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" id="accuracy">88%</div>
+              <div class="stat-label">Akurasi</div>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button
+              class="btn btn-secondary"
+              onclick="window.location.href='../latihan.html'"
+            >
+              <i data-feather="arrow-left"></i> Kembali ke Menu
+            </button>
+            <button class="btn btn-primary" onclick="nextLevel()">
+              Level Selanjutnya <i data-feather="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Writing exercises data
+      const writingExercises = [
+        {
+          char: "ᮊ",
+          name: "ka",
+          videoUrl: "../video/Ngalagena/KA.mp4",
+          instruction:
+            "Tulis huruf 'ka' (ᮊ) dengan mengikuti urutan goresan yang benar.",
+          strokes: ["ᮊ", "ᮊ", "ᮊ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮌ",
+          name: "ga",
+          videoUrl: "../video/Ngalagena/GA.mp4",
+          instruction:
+            "Tulis huruf 'ga' (ᮌ) dengan mengikuti urutan goresan yang benar.",
+          strokes: ["ᮌ", "ᮌ", "ᮌ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮍ",
+          name: "nga",
+          videoUrl: "../video/Ngalagena/NGA.mp4",
+          instruction:
+            "Tulis huruf 'nga' (ᮍ) dengan hati-hati mengikuti panduan.",
+          strokes: ["ᮍ", "ᮍ", "ᮍ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮘ",
+          name: "ba",
+          videoUrl: "../video/Ngalagena/BA.mp4",
+          instruction:
+            "Tulis huruf 'ba' (ᮘ) dengan hati-hati mengikuti panduan.",
+          strokes: ["ᮘ", "ᮘ", "ᮘ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮕ",
+          name: "pa",
+          videoUrl: "../video/Ngalagena/PA.mp4",
+          instruction: "Tulis huruf 'pa' (ᮕ) dengan bentuk yang rapi.",
+          strokes: ["ᮕ", "ᮕ", "ᮕ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮙ",
+          name: "ma",
+          videoUrl: "../video/Ngalagena/MA.mp4",
+          instruction: "Tulis huruf 'ma' (ᮙ) dengan proporsi yang seimbang.",
+          strokes: ["ᮙ", "ᮙ", "ᮙ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮚ",
+          name: "nya",
+          videoUrl: "../video/Ngalagena/NYA.mp4",
+          instruction: "Tulis huruf 'nya' (ᮚ) dengan stroke order yang tepat.",
+          strokes: ["ᮚ", "ᮚ", "ᮚ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮏ",
+          name: "ja",
+          videoUrl: "../video/Ngalagena/JA.mp4",
+          instruction: "Tulis huruf 'ja' (ᮏ) dengan garis yang tegas.",
+          strokes: ["ᮏ", "ᮏ", "ᮏ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮎ",
+          name: "ca",
+          videoUrl: "../video/Ngalagena/CA.mp4",
+          instruction: "Tulis huruf 'ca' (ᮎ) dengan bentuk yang proporsional.",
+          strokes: ["ᮎ", "ᮎ", "ᮎ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮓ",
+          name: "da",
+          videoUrl: "../video/Ngalagena/DA.mp4",
+          instruction: "Tulis huruf 'da' (ᮓ) dengan garis yang tegas.",
+          strokes: ["ᮓ", "ᮓ", "ᮓ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮒ",
+          name: "ta",
+          videoUrl: "../video/Ngalagena/TA.mp4",
+          instruction: "Tulis huruf 'ta' (ᮒ) dengan bentuk yang rapi.",
+          strokes: ["ᮒ", "ᮒ", "ᮒ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮞ",
+          name: "sa",
+          videoUrl: "../video/Ngalagena/SA.mp4",
+          instruction: "Tulis huruf 'sa' (ᮞ) dengan bentuk yang proporsional.",
+          strokes: ["ᮞ", "ᮞ", "ᮞ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮝ",
+          name: "wa",
+          videoUrl: "../video/Ngalagena/WA.mp4",
+          instruction: "Tulis huruf 'wa' (ᮝ) dengan lengkungan yang halus.",
+          strokes: ["ᮝ", "ᮝ", "ᮝ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮜ",
+          name: "la",
+          videoUrl: "../video/Ngalagena/LA.mp4",
+          instruction: "Tulis huruf 'la' (ᮜ) dengan proporsi yang seimbang.",
+          strokes: ["ᮜ", "ᮜ", "ᮜ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮛ",
+          name: "ra",
+          videoUrl: "../video/Ngalagena/RA.mp4",
+          instruction: "Tulis huruf 'ra' (ᮛ) dengan lengkungan yang halus.",
+          strokes: ["ᮛ", "ᮛ", "ᮛ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮔ",
+          name: "na",
+          videoUrl: "../video/Ngalagena/NA.mp4",
+          instruction: "Tulis huruf 'na' (ᮔ) dengan stroke order yang tepat.",
+          strokes: ["ᮔ", "ᮔ", "ᮔ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮠ",
+          name: "ha",
+          videoUrl: "../video/Ngalagena/HA.mp4",
+          instruction: "Tulis huruf 'ha' (ᮠ) dengan bentuk yang rapi.",
+          strokes: ["ᮠ", "ᮠ", "ᮠ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮚ",
+          name: "ya",
+          videoUrl: "../video/Ngalagena/YA.mp4",
+          instruction: "Tulis huruf 'ya' (ᮚ) dengan proporsi yang seimbang.",
+          strokes: ["ᮚ", "ᮚ", "ᮚ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮖ",
+          name: "fa",
+          videoUrl: "../video/Ngalagena/FA.mp4",
+          instruction: "Tulis huruf 'fa' (ᮖ) dengan garis yang tegas.",
+          strokes: ["ᮖ", "ᮖ", "ᮖ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮗ",
+          name: "va",
+          videoUrl: "../video/Ngalagena/VA.mp4",
+          instruction: "Tulis huruf 'va' (ᮗ) dengan bentuk yang proporsional.",
+          strokes: ["ᮗ", "ᮗ", "ᮗ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮋ",
+          name: "qa",
+          videoUrl: "../video/Ngalagena/QA.mp4",
+          instruction: "Tulis huruf 'qa' (ᮋ) dengan bentuk yang rapi.",
+          strokes: ["ᮋ", "ᮋ", "ᮋ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮐ",
+          name: "xa",
+          videoUrl: "../video/Ngalagena/XA.mp4",
+          instruction: "Tulis huruf 'xa' (ᮐ) dengan stroke order yang tepat.",
+          strokes: ["ᮐ", "ᮐ", "ᮐ"],
+          strokeOrder: [1, 2, 3],
+        },
+        {
+          char: "ᮟ",
+          name: "za",
+          videoUrl: "../video/Ngalagena/ZA.mp4",
+          instruction: "Tulis huruf 'za' (ᮟ) dengan garis yang tegas.",
+          strokes: ["ᮟ", "ᮟ", "ᮟ"],
+          strokeOrder: [1, 2, 3],
+        },
+      ];
+
+      let currentExercise = 0;
+      let score = 0;
+      let userScores = [];
+      let startTime = Date.now();
+      let isDrawing = false;
+      let currentCanvas = null;
+      let currentContext = null;
+
+      function initializeExercise() {
+        generateExerciseHTML();
+        showExercise(0);
+        updateProgress();
+      }
+
+      function generateExerciseHTML() {
+        const container = document.getElementById("quizContainer");
+        container.innerHTML = "";
+
+        writingExercises.forEach((exercise, index) => {
+          const exerciseHTML = `
+                    <div class="question-card" id="exercise-${index}">
+                        <div class="question-number">Latihan ${
+                          index + 1
+                        } dari ${writingExercises.length}</div>
+                        <div class="question-text">${exercise.instruction}</div>
+                        
+                        <div class="target-aksara">
+                            <video autoplay loop muted playsinline>
+                                <source src="${
+                                  exercise.videoUrl
+                                }" type="video/mp4">
+                                <p style="color: var(--text-color);">Browser Anda tidak mendukung video.</p>
+                            </video>
+                        </div>
+                        
+                        <div class="writing-tools">
+                            <button class="tool-btn active" onclick="setPenSize(2)" data-size="2">Tipis</button>
+                            <button class="tool-btn" onclick="setPenSize(4)" data-size="4">Sedang</button>
+                            <button class="tool-btn" onclick="setPenSize(6)" data-size="6">Tebal</button>
+                            <button class="tool-btn" onclick="toggleGrid(${index})" id="grid-btn-${index}">
+                                <i data-feather="grid"></i> Grid
+                            </button>
+                            <button class="tool-btn" onclick="clearCanvas(${index})">
+                                <i data-feather="trash-2"></i> Hapus
+                            </button>
+                        </div>
+                        
+                        <div class="writing-area">
+                            <canvas class="grid-canvas" id="grid-${index}"></canvas>
+                            <canvas class="writing-canvas" id="canvas-${index}"></canvas>
+                        </div>
+                        
+                        <div class="feedback" id="feedback-${index}"></div>
+                        
+                        <div class="controls">
+                            <button class="btn btn-secondary" onclick="previousExercise()" ${
+                              index === 0 ? 'style="visibility: hidden"' : ""
+                            }>
+                                <i data-feather="arrow-left"></i> Sebelumnya
+                            </button>
+                            <div>
+                                <button class="btn btn-secondary" onclick="evaluateWriting(${index})">
+                                    <i data-feather="check"></i> Evaluasi
+                                </button>
+                                <button class="btn btn-primary" id="nextBtn-${index}" onclick="nextExercise()" disabled>
+                                    ${
+                                      index === writingExercises.length - 1
+                                        ? "Selesai"
+                                        : "Selanjutnya"
+                                    } 
+                                    <i data-feather="arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          container.innerHTML += exerciseHTML;
+        });
+
+        // Initialize canvases
+        writingExercises.forEach((_, index) => {
+          setupCanvas(index);
+        });
+      }
+
+      function setupCanvas(index) {
+        console.log(`Setting up canvas ${index}`);
+
+        const canvas = document.getElementById(`canvas-${index}`);
+        const gridCanvas = document.getElementById(`grid-${index}`);
+
+        if (!canvas || !gridCanvas) {
+          console.error(`Canvas elements not found for index ${index}`);
+          return;
+        }
+
+        const context = canvas.getContext("2d");
+
+        // Set canvas size - use timeout to ensure DOM is fully rendered
+        setTimeout(() => {
+          const rect = canvas.getBoundingClientRect();
+          console.log(`Canvas ${index} rect:`, rect);
+
+          if (rect.width === 0 || rect.height === 0) {
+            console.warn(`Canvas ${index} has zero dimensions, retrying...`);
+            setupCanvas(index); // Retry
+            return;
+          }
+
+          canvas.width = rect.width;
+          canvas.height = rect.height;
+
+          // Set grid canvas size
+          gridCanvas.width = rect.width;
+          gridCanvas.height = rect.height;
+
+          // Set drawing style
+          context.strokeStyle = "#20a5b8";
+          context.lineWidth = 2;
+          context.lineCap = "round";
+          context.lineJoin = "round";
+
+          console.log(
+            `Canvas ${index} setup complete. Size: ${canvas.width}x${canvas.height}`
+          );
+
+          // Draw initial grid
+          drawGrid(index);
+
+          // Set grid button initial state as active
+          const gridBtn = document.getElementById(`grid-btn-${index}`);
+          if (gridBtn) {
+            gridBtn.classList.add("active");
+          }
+        }, 300);
+
+        // Add event listeners
+        canvas.addEventListener("mousedown", startDrawing);
+        canvas.addEventListener("mousemove", draw);
+        canvas.addEventListener("mouseup", stopDrawing);
+        canvas.addEventListener("mouseout", stopDrawing);
+
+        // Touch events for mobile
+        canvas.addEventListener("touchstart", handleTouch);
+        canvas.addEventListener("touchmove", handleTouch);
+        canvas.addEventListener("touchend", stopDrawing);
+      }
+
+      function startDrawing(e) {
+        e.preventDefault();
+        isDrawing = true;
+        currentCanvas = e.target;
+        currentContext = currentCanvas.getContext("2d");
+
+        // Debug logging
+        console.log("Start drawing on canvas:", currentCanvas.id);
+
+        const rect = currentCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Ensure drawing style is set
+        currentContext.strokeStyle = "#20a5b8";
+        currentContext.lineWidth = 2;
+        currentContext.lineCap = "round";
+        currentContext.lineJoin = "round";
+
+        currentContext.beginPath();
+        currentContext.moveTo(x, y);
+      }
+
+      function draw(e) {
+        if (!isDrawing || !currentContext) return;
+
+        e.preventDefault();
+
+        const rect = currentCanvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        currentContext.lineTo(x, y);
+        currentContext.stroke();
+
+        // Keep the path going
+        currentContext.beginPath();
+        currentContext.moveTo(x, y);
+      }
+
+      function stopDrawing(e) {
+        if (!isDrawing) return;
+
+        isDrawing = false;
+        if (currentContext) {
+          currentContext.beginPath(); // End the current path
+        }
+        currentCanvas = null;
+        currentContext = null;
+      }
+
+      function handleTouch(e) {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const mouseEvent = new MouseEvent(
+          e.type === "touchstart"
+            ? "mousedown"
+            : e.type === "touchmove"
+            ? "mousemove"
+            : "mouseup",
+          {
+            clientX: touch.clientX,
+            clientY: touch.clientY,
+          }
+        );
+        e.target.dispatchEvent(mouseEvent);
+      }
+
+      function clearCanvas(index) {
+        const canvas = document.getElementById(`canvas-${index}`);
+        const context = canvas.getContext("2d");
+        context.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Hide feedback
+        document.getElementById(`feedback-${index}`).style.display = "none";
+        document.getElementById(`nextBtn-${index}`).disabled = true;
+      }
+
+      function setPenSize(size) {
+        // Update all contexts
+        writingExercises.forEach((_, index) => {
+          const canvas = document.getElementById(`canvas-${index}`);
+          const context = canvas.getContext("2d");
+          context.lineWidth = size;
+        });
+
+        // Update button states
+        document.querySelectorAll(".tool-btn[data-size]").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+        document.querySelector(`[data-size="${size}"]`).classList.add("active");
+      }
+
+      function evaluateWriting(index) {
+        // Simple evaluation - in real app, this would use image recognition
+        const canvas = document.getElementById(`canvas-${index}`);
+        const context = canvas.getContext("2d");
+        const imageData = context.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+
+        // Check if canvas has content
+        let hasContent = false;
+        for (let i = 0; i < imageData.data.length; i += 4) {
+          if (imageData.data[i + 3] > 0) {
+            // Alpha channel
+            hasContent = true;
+            break;
+          }
+        }
+
+        if (!hasContent) {
+          showFeedback(
+            index,
+            "needs-practice",
+            "Silakan tulis huruf di area yang disediakan."
+          );
+          return;
+        }
+
+        // Simulate evaluation (in real app, this would be AI-powered)
+        const accuracy = Math.random() * 30 + 70; // 70-100%
+        const exerciseScore = Math.round(accuracy);
+        userScores[index] = exerciseScore;
+
+        if (accuracy >= 85) {
+          score += 12.5; // 100/8 points per exercise
+          showFeedback(
+            index,
+            "good",
+            `Bagus sekali! Tulisan Anda sangat rapi dan mengikuti stroke order dengan benar. (${exerciseScore}%)`
+          );
+        } else {
+          score += (accuracy / 100) * 12.5;
+          showFeedback(
+            index,
+            "needs-practice",
+            `Cukup baik, tetapi masih perlu latihan. Perhatikan urutan goresan dan proporsi huruf. (${exerciseScore}%)`
+          );
+        }
+
+        document.getElementById(`nextBtn-${index}`).disabled = false;
+      }
+
+      function showFeedback(index, type, message) {
+        const feedback = document.getElementById(`feedback-${index}`);
+        feedback.className = `feedback ${type}`;
+        feedback.innerHTML = message;
+        feedback.style.display = "block";
+      }
+
+      function showExercise(index) {
+        // Hide all exercises
+        document.querySelectorAll(".question-card").forEach((card) => {
+          card.classList.remove("active");
+        });
+
+        // Show current exercise
+        document.getElementById(`exercise-${index}`).classList.add("active");
+
+        // Update progress
+        updateProgress();
+
+        // Re-initialize feather icons
+        feather.replace();
+      }
+
+      function nextExercise() {
+        if (currentExercise < writingExercises.length - 1) {
+          currentExercise++;
+          showExercise(currentExercise);
+        } else {
+          showResults();
+        }
+      }
+
+      function previousExercise() {
+        if (currentExercise > 0) {
+          currentExercise--;
+          showExercise(currentExercise);
+        }
+      }
+
+      function updateProgress() {
+        const progress = (currentExercise / writingExercises.length) * 100;
+        document.getElementById("progressFill").style.width = progress + "%";
+        document.getElementById("progressText").textContent = `Huruf ${
+          currentExercise + 1
+        } dari ${writingExercises.length}`;
+      }
+
+      function showResults() {
+        const endTime = Date.now();
+        const timeTaken = Math.floor((endTime - startTime) / 1000);
+        const minutes = Math.floor(timeTaken / 60);
+        const seconds = timeTaken % 60;
+
+        const goodCount = userScores.filter((score) => score >= 85).length;
+        const needsPracticeCount = writingExercises.length - goodCount;
+        const accuracy = Math.round(score);
+
+        // Hide exercise container
+        document.getElementById("quizContainer").style.display = "none";
+        document.querySelector(".progress-container").style.display = "none";
+
+        // Show results
+        document.getElementById("resultScreen").classList.add("show");
+        document.getElementById("finalScore").textContent = accuracy + "/100";
+        document.getElementById("goodWriting").textContent = goodCount;
+        document.getElementById("needsPractice").textContent =
+          needsPracticeCount;
+        document.getElementById("timeTaken").textContent = `${minutes}:${seconds
+          .toString()
+          .padStart(2, "0")}`;
+        document.getElementById("accuracy").textContent = accuracy + "%";
+
+        // Update result message
+        let message = "";
+        if (accuracy >= 90) {
+          message =
+            "🌟 Luar biasa! Anda sangat menguasai teknik menulis aksara Sunda!";
+        } else if (accuracy >= 80) {
+          message =
+            "👏 Bagus! Anda sudah menguasai dasar-dasar menulis aksara Sunda.";
+        } else if (accuracy >= 70) {
+          message =
+            "👍 Cukup baik! Terus berlatih untuk memperbaiki teknik menulis Anda.";
+        } else {
+          message =
+            "💪 Jangan menyerah! Latihan rutin akan membantu Anda menguasai penulisan aksara Sunda.";
+        }
+
+        document.getElementById("resultMessage").textContent = message;
+
+        // Re-initialize feather icons
+        feather.replace();
+      }
+
+      // Grid functions
+      function drawGrid(index) {
+        const gridCanvas = document.getElementById(`grid-${index}`);
+        if (!gridCanvas) {
+          console.error(`Grid canvas not found for index ${index}`);
+          return;
+        }
+
+        const gridContext = gridCanvas.getContext("2d");
+
+        // Clear previous grid
+        gridContext.clearRect(0, 0, gridCanvas.width, gridCanvas.height); // Set fine grid style (small squares)
+        gridContext.strokeStyle = "rgba(32, 147, 164, 0.15)";
+        gridContext.lineWidth = 0.5;
+
+        const fineGridSize = 15; // 15px fine grid (diperbesar dari 10px)
+
+        // Draw fine grid lines
+        for (let x = 0; x <= gridCanvas.width; x += fineGridSize) {
+          gridContext.beginPath();
+          gridContext.moveTo(x, 0);
+          gridContext.lineTo(x, gridCanvas.height);
+          gridContext.stroke();
+        }
+
+        for (let y = 0; y <= gridCanvas.height; y += fineGridSize) {
+          gridContext.beginPath();
+          gridContext.moveTo(0, y);
+          gridContext.lineTo(gridCanvas.width, y);
+          gridContext.stroke();
+        }
+
+        // Set major grid style (larger squares)
+        gridContext.strokeStyle = "rgba(32, 147, 164, 0.25)";
+        gridContext.lineWidth = 1;
+
+        const majorGridSize = 30; // 30px major grid (diperbesar dari 20px)
+
+        // Draw major grid lines
+        for (let x = 0; x <= gridCanvas.width; x += majorGridSize) {
+          gridContext.beginPath();
+          gridContext.moveTo(x, 0);
+          gridContext.lineTo(x, gridCanvas.height);
+          gridContext.stroke();
+        }
+
+        for (let y = 0; y <= gridCanvas.height; y += majorGridSize) {
+          gridContext.beginPath();
+          gridContext.moveTo(0, y);
+          gridContext.lineTo(gridCanvas.width, y);
+          gridContext.stroke();
+        }
+
+        // Draw center guides (stronger lines)
+        gridContext.strokeStyle = "rgba(32, 147, 164, 0.4)";
+        gridContext.lineWidth = 1.5;
+
+        // Vertical center line
+        const centerX = gridCanvas.width / 2;
+        gridContext.beginPath();
+        gridContext.moveTo(centerX, 0);
+        gridContext.lineTo(centerX, gridCanvas.height);
+        gridContext.stroke();
+
+        // Horizontal center line
+        const centerY = gridCanvas.height / 2;
+        gridContext.beginPath();
+        gridContext.moveTo(0, centerY);
+        gridContext.lineTo(gridCanvas.width, centerY);
+        gridContext.stroke();
+
+        // Draw baseline guides untuk aksara Sunda
+        gridContext.strokeStyle = "rgba(255, 193, 7, 0.5)";
+        gridContext.lineWidth = 1;
+        gridContext.setLineDash([5, 3]); // Dashed line
+
+        // Upper baseline (untuk bagian atas aksara)
+        const upperBaseline = gridCanvas.height * 0.2;
+        gridContext.beginPath();
+        gridContext.moveTo(0, upperBaseline);
+        gridContext.lineTo(gridCanvas.width, upperBaseline);
+        gridContext.stroke();
+
+        // Main baseline (garis dasar utama)
+        const mainBaseline = gridCanvas.height * 0.7;
+        gridContext.beginPath();
+        gridContext.moveTo(0, mainBaseline);
+        gridContext.lineTo(gridCanvas.width, mainBaseline);
+        gridContext.stroke();
+
+        // Lower baseline (untuk bagian bawah aksara)
+        const lowerBaseline = gridCanvas.height * 0.85;
+        gridContext.beginPath();
+        gridContext.moveTo(0, lowerBaseline);
+        gridContext.lineTo(gridCanvas.width, lowerBaseline);
+        gridContext.stroke();
+
+        // Reset line dash
+        gridContext.setLineDash([]);
+
+        // Add writing area indicators (corner marks)
+        gridContext.strokeStyle = "rgba(139, 92, 246, 0.6)";
+        gridContext.lineWidth = 2;
+        const cornerSize = 20; // Diperbesar dari 15px
+        const margin = 30; // Diperbesar dari 20px
+
+        // Top-left corner
+        gridContext.beginPath();
+        gridContext.moveTo(margin, margin);
+        gridContext.lineTo(margin + cornerSize, margin);
+        gridContext.moveTo(margin, margin);
+        gridContext.lineTo(margin, margin + cornerSize);
+        gridContext.stroke();
+
+        // Top-right corner
+        gridContext.beginPath();
+        gridContext.moveTo(gridCanvas.width - margin, margin);
+        gridContext.lineTo(gridCanvas.width - margin - cornerSize, margin);
+        gridContext.moveTo(gridCanvas.width - margin, margin);
+        gridContext.lineTo(gridCanvas.width - margin, margin + cornerSize);
+        gridContext.stroke();
+
+        // Bottom-left corner
+        gridContext.beginPath();
+        gridContext.moveTo(margin, gridCanvas.height - margin);
+        gridContext.lineTo(margin + cornerSize, gridCanvas.height - margin);
+        gridContext.moveTo(margin, gridCanvas.height - margin);
+        gridContext.lineTo(margin, gridCanvas.height - margin - cornerSize);
+        gridContext.stroke();
+
+        // Bottom-right corner
+        gridContext.beginPath();
+        gridContext.moveTo(
+          gridCanvas.width - margin,
+          gridCanvas.height - margin
+        );
+        gridContext.lineTo(
+          gridCanvas.width - margin - cornerSize,
+          gridCanvas.height - margin
+        );
+        gridContext.moveTo(
+          gridCanvas.width - margin,
+          gridCanvas.height - margin
+        );
+        gridContext.lineTo(
+          gridCanvas.width - margin,
+          gridCanvas.height - margin - cornerSize
+        );
+        gridContext.stroke();
+      }
+
+      function toggleGrid(index) {
+        const gridCanvas = document.getElementById(`grid-${index}`);
+        const gridBtn = document.getElementById(`grid-btn-${index}`);
+
+        if (gridCanvas.style.opacity === "0") {
+          gridCanvas.style.opacity = "0.3";
+          gridBtn.classList.add("active");
+          drawGrid(index);
+        } else {
+          gridCanvas.style.opacity = "0";
+          gridBtn.classList.remove("active");
+        }
+      }
+
+      function nextLevel() {
+        window.location.href = "level-3-vokal.html";
+      }
+
+      // Initialize exercise when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add delay to ensure all DOM elements are fully rendered
+        setTimeout(() => {
+          initializeExercise();
+          feather.replace();
+        }, 200);
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIKABAYAN V2 - API Integration Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .response-box {
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .success {
+        color: #10b981;
+      }
+      .error {
+        color: #ef4444;
+      }
+      .info {
+        color: #3b82f6;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">
+          🧪 SIKABAYAN V2 - API Test
+        </h1>
+        <p class="text-gray-600">
+          Test full-stack integration (React Frontend ↔ Laravel Backend)
+        </p>
+        <div class="mt-4 p-4 bg-blue-50 border-l-4 border-blue-500 rounded">
+          <p class="text-sm text-blue-800">
+            <strong>Backend:</strong>
+            <span class="font-mono">http://127.0.0.1:8000</span><br />
+            <strong>Frontend:</strong>
+            <span class="font-mono">http://localhost:3000</span><br />
+            <strong>Test User:</strong> admin@sikabayan.com / password123
+          </p>
+        </div>
+      </div>
+
+      <!-- Token Display -->
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <h2 class="text-xl font-semibold mb-4">🔑 Authentication Token</h2>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="tokenDisplay"
+            readonly
+            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg bg-gray-50 font-mono text-sm"
+            placeholder="No token yet - login first"
+          />
+          <button
+            onclick="clearToken()"
+            class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Test Actions -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <!-- Auth Tests -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h2 class="text-xl font-semibold mb-4">🔐 Authentication API</h2>
+
+          <!-- Login -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">1. Login</h3>
+            <div class="space-y-2">
+              <input
+                type="email"
+                id="loginEmail"
+                value="admin@sikabayan.com"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+                placeholder="Email"
+              />
+              <input
+                type="password"
+                id="loginPassword"
+                value="password123"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+                placeholder="Password"
+              />
+              <button
+                onclick="testLogin()"
+                class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+              >
+                POST /api/auth/login
+              </button>
+            </div>
+          </div>
+
+          <!-- Get User -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">2. Get User Info</h3>
+            <button
+              onclick="testGetUser()"
+              class="w-full px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+            >
+              GET /api/auth/user
+            </button>
+          </div>
+
+          <!-- Logout -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">3. Logout</h3>
+            <button
+              onclick="testLogout()"
+              class="w-full px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
+            >
+              POST /api/auth/logout
+            </button>
+          </div>
+
+          <!-- Register -->
+          <div>
+            <h3 class="font-semibold text-gray-700 mb-2">
+              4. Register New User
+            </h3>
+            <div class="space-y-2">
+              <input
+                type="text"
+                id="regName"
+                placeholder="Full Name"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              />
+              <input
+                type="email"
+                id="regEmail"
+                placeholder="Email"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              />
+              <input
+                type="password"
+                id="regPassword"
+                placeholder="Password"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              />
+              <input
+                type="password"
+                id="regPasswordConfirm"
+                placeholder="Confirm Password"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              />
+              <button
+                onclick="testRegister()"
+                class="w-full px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
+              >
+                POST /api/auth/register
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game API Tests -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <h2 class="text-xl font-semibold mb-4">🎮 Game API</h2>
+
+          <!-- Get Games -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">
+              1. Get All Games (20 levels)
+            </h3>
+            <button
+              onclick="testGetGames()"
+              class="w-full px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+            >
+              GET /api/games
+            </button>
+          </div>
+
+          <!-- Get Specific Game -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">
+              2. Get Game Progress
+            </h3>
+            <div class="flex gap-2">
+              <select
+                id="gameLevel"
+                class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm"
+              >
+                <option value="1">Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+              </select>
+              <select
+                id="gameType"
+                class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm"
+              >
+                <option value="huruf">Huruf</option>
+                <option value="kata">Kata</option>
+                <option value="kalimat">Kalimat</option>
+              </select>
+            </div>
+            <button
+              onclick="testGetGameProgress()"
+              class="w-full mt-2 px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+            >
+              GET /api/games/{level}/{type}
+            </button>
+          </div>
+
+          <!-- Save Progress -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">
+              3. Save Game Progress
+            </h3>
+            <div class="space-y-2">
+              <input
+                type="number"
+                id="saveScore"
+                placeholder="Score (0-100)"
+                value="95"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              />
+              <input
+                type="number"
+                id="saveTime"
+                placeholder="Time (seconds)"
+                value="120"
+                class="w-full px-3 py-2 border border-gray-300 rounded text-sm"
+              />
+              <label class="flex items-center">
+                <input
+                  type="checkbox"
+                  id="saveCompleted"
+                  checked
+                  class="mr-2"
+                />
+                <span class="text-sm">Completed</span>
+              </label>
+              <button
+                onclick="testSaveProgress()"
+                class="w-full px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
+              >
+                POST /api/games/progress
+              </button>
+            </div>
+          </div>
+
+          <!-- Leaderboard -->
+          <div class="mb-4">
+            <h3 class="font-semibold text-gray-700 mb-2">4. Get Leaderboard</h3>
+            <button
+              onclick="testLeaderboard()"
+              class="w-full px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600"
+            >
+              GET /api/games/leaderboard
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress API Tests -->
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+        <h2 class="text-xl font-semibold mb-4">📊 Progress API</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button
+            onclick="testGetProgress()"
+            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+          >
+            GET /api/progress
+          </button>
+          <button
+            onclick="testGetDashboard()"
+            class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600"
+          >
+            GET /api/progress/dashboard
+          </button>
+          <button
+            onclick="testGetProgressByType()"
+            class="px-4 py-2 bg-purple-500 text-white rounded hover:bg-purple-600"
+          >
+            GET /api/progress/type/huruf
+          </button>
+        </div>
+      </div>
+
+      <!-- Response Display -->
+      <div class="bg-white rounded-lg shadow-lg p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-semibold">📝 Response</h2>
+          <button
+            onclick="clearResponse()"
+            class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 text-sm"
+          >
+            Clear
+          </button>
+        </div>
+        <div
+          id="responseBox"
+          class="response-box bg-gray-50 p-4 rounded border border-gray-300 font-mono text-sm"
+        >
+          <span class="text-gray-400">Responses will appear here...</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = "http://127.0.0.1:8000/api";
+      let authToken = null;
+
+      // Update token display
+      function updateTokenDisplay() {
+        const display = document.getElementById("tokenDisplay");
+        if (authToken) {
+          display.value = authToken;
+          display.classList.remove("bg-gray-50");
+          display.classList.add("bg-green-50", "text-green-700");
+        } else {
+          display.value = "";
+          display.placeholder = "No token yet - login first";
+          display.classList.remove("bg-green-50", "text-green-700");
+          display.classList.add("bg-gray-50");
+        }
+      }
+
+      // Clear token
+      function clearToken() {
+        authToken = null;
+        updateTokenDisplay();
+        log("Token cleared", "info");
+      }
+
+      // Log response
+      function log(message, type = "info") {
+        const box = document.getElementById("responseBox");
+        const timestamp = new Date().toLocaleTimeString();
+        const color =
+          type === "error" ? "error" : type === "success" ? "success" : "info";
+
+        const entry = `<div class="${color} mb-2">[${timestamp}] ${message}</div>`;
+
+        if (box.innerHTML.includes("Responses will appear here")) {
+          box.innerHTML = entry;
+        } else {
+          box.innerHTML = entry + box.innerHTML;
+        }
+      }
+
+      // Clear response
+      function clearResponse() {
+        document.getElementById("responseBox").innerHTML =
+          '<span class="text-gray-400">Responses will appear here...</span>';
+      }
+
+      // Fetch wrapper
+      async function apiCall(endpoint, options = {}) {
+        const headers = {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          ...options.headers,
+        };
+
+        if (authToken && !options.skipAuth) {
+          headers["Authorization"] = `Bearer ${authToken}`;
+        }
+
+        try {
+          log(`🚀 ${options.method || "GET"} ${endpoint}`, "info");
+
+          const response = await fetch(`${API_BASE}${endpoint}`, {
+            ...options,
+            headers,
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            log(`✅ ${response.status} ${response.statusText}`, "success");
+            log(`Response: ${JSON.stringify(data, null, 2)}`, "success");
+            return { success: true, data };
+          } else {
+            log(`❌ ${response.status} ${response.statusText}`, "error");
+            log(`Error: ${JSON.stringify(data, null, 2)}`, "error");
+            return { success: false, error: data };
+          }
+        } catch (error) {
+          log(`❌ Network Error: ${error.message}`, "error");
+          return { success: false, error: error.message };
+        }
+      }
+
+      // AUTH TESTS
+      async function testLogin() {
+        const email = document.getElementById("loginEmail").value;
+        const password = document.getElementById("loginPassword").value;
+
+        const result = await apiCall("/auth/login", {
+          method: "POST",
+          skipAuth: true,
+          body: JSON.stringify({ email, password }),
+        });
+
+        if (result.success && result.data.token) {
+          authToken = result.data.token;
+          updateTokenDisplay();
+          log("🎉 Login successful! Token saved.", "success");
+        }
+      }
+
+      async function testGetUser() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        await apiCall("/auth/user");
+      }
+
+      async function testLogout() {
+        if (!authToken) {
+          log("⚠️ No token to logout!", "error");
+          return;
+        }
+        const result = await apiCall("/auth/logout", { method: "POST" });
+        if (result.success) {
+          clearToken();
+        }
+      }
+
+      async function testRegister() {
+        const name = document.getElementById("regName").value;
+        const email = document.getElementById("regEmail").value;
+        const password = document.getElementById("regPassword").value;
+        const password_confirmation =
+          document.getElementById("regPasswordConfirm").value;
+
+        const result = await apiCall("/auth/register", {
+          method: "POST",
+          skipAuth: true,
+          body: JSON.stringify({
+            name,
+            email,
+            password,
+            password_confirmation,
+          }),
+        });
+
+        if (result.success && result.data.token) {
+          authToken = result.data.token;
+          updateTokenDisplay();
+          log("🎉 Registration successful! Token saved.", "success");
+        }
+      }
+
+      // GAME TESTS
+      async function testGetGames() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        await apiCall("/games");
+      }
+
+      async function testGetGameProgress() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        const level = document.getElementById("gameLevel").value;
+        const type = document.getElementById("gameType").value;
+        await apiCall(`/games/${level}/${type}`);
+      }
+
+      async function testSaveProgress() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        const level = document.getElementById("gameLevel").value;
+        const type = document.getElementById("gameType").value;
+        const score = parseInt(document.getElementById("saveScore").value);
+        const time_spent = parseInt(document.getElementById("saveTime").value);
+        const is_completed = document.getElementById("saveCompleted").checked;
+
+        await apiCall("/games/progress", {
+          method: "POST",
+          body: JSON.stringify({
+            level: parseInt(level),
+            game_type: type,
+            score,
+            time_spent,
+            is_completed,
+            detailed_stats: { correct: 10, wrong: 0 },
+          }),
+        });
+      }
+
+      async function testLeaderboard() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        await apiCall("/games/leaderboard");
+      }
+
+      // PROGRESS TESTS
+      async function testGetProgress() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        await apiCall("/progress");
+      }
+
+      async function testGetDashboard() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        await apiCall("/progress/dashboard");
+      }
+
+      async function testGetProgressByType() {
+        if (!authToken) {
+          log("⚠️ Please login first!", "error");
+          return;
+        }
+        await apiCall("/progress/type/huruf");
+      }
+
+      // Initialize
+      updateTokenDisplay();
+      log("✨ API Test page loaded. Backend: http://127.0.0.1:8000", "info");
+      log("📍 Test with: admin@sikabayan.com / password123", "info");
+    </script>
+  </body>
+</html>

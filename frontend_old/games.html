@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games Edukasi - Sikabayan</title>
+
+    <!-- Fonts -->
+    <link rel="preload" href="./img/logo-sikabayan.png?v=1.2.0" as="image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --secondary: #1a7a85;
+        --text-color: #fff;
+        --text-secondary: #ccc;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.95);
+        --border-color: #21646e;
+      }
+
+      [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: rgba(0, 0, 0, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+      }
+    </style>
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="./css/style.css?v=1.2.0" />
+
+    <!-- Auth System -->
+    <script src="./js/auth-system.js?v=1.3.0"></script>
+
+    <!-- Session Manager (Universal) -->
+    <script src="./js/session-manager.js?v=1.0.0"></script>
+
+    <style>
+      /* Game specific styles */
+      .games-header {
+        text-align: center;
+        margin: 8rem auto 2rem;
+        padding: 0 2rem;
+      }
+
+      .games-header h1 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .games-header p {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      /* Filter Section */
+      .filter-section {
+        max-width: 1200px;
+        margin: 0 auto 2rem;
+        padding: 0 2rem;
+      }
+
+      .filter-container {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 15px var(--shadow-color);
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .filter-label {
+        font-weight: 600;
+        color: var(--text-color);
+        font-size: 1rem;
+      }
+
+      .filter-select {
+        flex: 1;
+        min-width: 200px;
+        padding: 0.8rem 1rem;
+        border: 2px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text-color);
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .filter-select:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      /* Statistics Section */
+      .statistics-section {
+        max-width: 1200px;
+        margin: 0 auto 2rem;
+        padding: 0 2rem;
+      }
+
+      .stats-container {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(32, 147, 164, 0.3);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .stat-box {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .stat-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .stat-icon {
+        font-size: 2.5rem;
+        line-height: 1;
+      }
+
+      .stat-info {
+        flex: 1;
+      }
+
+      .stat-value {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--primary);
+        line-height: 1.2;
+      }
+
+      .stat-label {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 0.3rem;
+      }
+
+      @media (max-width: 768px) {
+        .stats-container {
+          grid-template-columns: repeat(2, 1fr);
+          padding: 1.5rem;
+        }
+
+        .stat-box {
+          padding: 1rem;
+        }
+
+        .stat-icon {
+          font-size: 2rem;
+        }
+
+        .stat-value {
+          font-size: 1.4rem;
+        }
+      }
+
+      .filter-select:hover {
+        border-color: var(--primary);
+      }
+
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .game-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 0;
+        box-shadow: 0 4px 15px var(--shadow-color);
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .game-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px var(--shadow-color);
+        border-color: var(--primary);
+      }
+
+      .game-card.locked {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .game-card.locked:hover {
+        transform: none;
+        border-color: transparent;
+      }
+
+      /* Lock Overlay */
+      .lock-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .lock-icon {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .lock-text {
+        color: white;
+        font-weight: 600;
+        text-align: center;
+        padding: 0 1rem;
+      }
+
+      /* Game Image */
+      .game-image {
+        width: 100%;
+        height: 180px;
+        background: linear-gradient(135deg, #16a085, #2ecc71);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .game-image.completed {
+        background: linear-gradient(135deg, #f39c12, #e67e22);
+      }
+
+      .game-image.in-progress {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+      }
+
+      .game-image-icon {
+        font-size: 4rem;
+        color: white;
+      }
+
+      /* Progress Badge */
+      .progress-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .progress-badge.completed {
+        background: #27ae60;
+      }
+
+      .progress-badge.in-progress {
+        background: #f39c12;
+      }
+
+      /* Game Content */
+      .game-content {
+        padding: 1.5rem;
+      }
+
+      .game-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .game-level-number {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      .game-level-badge {
+        margin-left: auto;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .level-beginner {
+        background: #10b981;
+        color: white;
+      }
+
+      .level-intermediate {
+        background: #f59e0b;
+        color: white;
+      }
+
+      .level-advanced {
+        background: #ef4444;
+        color: white;
+      }
+
+      .game-content h3 {
+        font-size: 1.3rem;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+      }
+
+      .game-content p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      /* Progress Bar */
+      .game-progress {
+        margin-bottom: 1rem;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .progress-bar-container {
+        width: 100%;
+        height: 8px;
+        background: var(--border-color);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .progress-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #2ecc71, #27ae60);
+        transition: width 0.5s ease;
+      }
+
+      .game-footer {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .game-stats {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .play-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--secondary)
+        ) !important;
+        color: white !important;
+        padding: 0.6rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .play-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      .play-btn:disabled {
+        background: #95a5a6 !important;
+        cursor: not-allowed;
+        transform: none;
+        opacity: 0.6;
+      }
+
+      .play-btn.continue-btn {
+        background: linear-gradient(135deg, #f39c12, #e67e22) !important;
+      }
+
+      .play-btn.replay-btn {
+        background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+      }
+
+      .history-btn {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-color);
+        padding: 0.6rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .history-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.05);
+      }
+
+      @media (max-width: 768px) {
+        .games-header h1 {
+          font-size: 2rem;
+        }
+
+        .games-grid {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Sidebar Toggle Button */
+      .sidebar-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--card-bg) 0%,
+          rgba(32, 147, 164, 0.1) 100%
+        );
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        gap: 0.75rem;
+      }
+
+      .sidebar-toggle-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .sidebar-toggle-btn:hover::before {
+        opacity: 1;
+      }
+
+      .sidebar-toggle-btn:hover {
+        color: white;
+        transform: translateX(4px);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+        border-color: var(--primary);
+      }
+
+      .sidebar-toggle-btn:active {
+        transform: scale(0.98);
+      }
+
+      .sidebar-toggle-btn i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-toggle-btn .menu-text {
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-toggle-btn:hover i {
+        transform: rotate(180deg);
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background: linear-gradient(
+          135deg,
+          var(--navbar-bg) 0%,
+          rgba(32, 147, 164, 0.05) 100%
+        );
+        border-right: 1px solid var(--border-color);
+        z-index: 999;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        backdrop-filter: blur(10px);
+        box-shadow: 2px 0 20px rgba(32, 147, 164, 0.1);
+      }
+
+      .sidebar-toggle-container {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1rem;
+        right: 1rem;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border-color),
+          transparent
+        );
+        margin-bottom: 1rem;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 1.5rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border-left: 4px solid transparent;
+        margin: 0.3rem 0.5rem;
+        border-radius: 0 1rem 1rem 0;
+        position: relative;
+        font-weight: 500;
+        overflow: hidden;
+      }
+
+      .sidebar-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: -1;
+      }
+
+      .sidebar-link::after {
+        content: "";
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 6px;
+        height: 6px;
+        border: 2px solid transparent;
+        border-right-color: var(--primary);
+        border-bottom-color: var(--primary);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-link:hover::before {
+        width: 100%;
+      }
+
+      .sidebar-link:hover::after {
+        opacity: 0;
+        transform: translateY(-50%) translateX(5px) rotate(45deg);
+      }
+
+      .sidebar-link:hover {
+        color: white;
+        transform: translateX(8px);
+        border-left-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+      }
+
+      .sidebar-link.active {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        border-left-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 30px rgba(32, 147, 164, 0.4);
+        transform: translateX(5px);
+      }
+
+      .sidebar-link.active::before {
+        width: 100%;
+      }
+
+      .sidebar-link.active::after {
+        opacity: 1;
+        border-right-color: white;
+        border-bottom-color: white;
+      }
+
+      .sidebar-link i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-link:hover i {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .sidebar-link.active i {
+        transform: scale(1.1);
+      }
+
+      .sidebar-link span {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .sidebar-link:hover span,
+      .sidebar-link.active span {
+        font-weight: 600;
+      }
+
+      /* Collapsed Sidebar Styles */
+      .sidebar.collapsed {
+        width: 70px;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container {
+        padding: 0.5rem;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container .sidebar-toggle-btn {
+        justify-content: center;
+        padding: 0.75rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-btn .menu-text {
+        opacity: 0;
+        width: 0;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link {
+        padding: 1.2rem 1rem;
+        justify-content: center;
+        border-radius: 0.5rem;
+        margin: 0.3rem 0.5rem;
+        border-left: none;
+        position: relative;
+      }
+
+      .sidebar.collapsed .sidebar-link span {
+        opacity: 0;
+        transform: translateX(-20px);
+        pointer-events: none;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link::after {
+        display: none;
+      }
+
+      /* Tooltip for collapsed sidebar */
+      .sidebar.collapsed .sidebar-link:hover::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 1000;
+        margin-left: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar.collapsed .sidebar-link:hover::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-8px);
+        border: 4px solid transparent;
+        border-right-color: var(--primary);
+        z-index: 1000;
+      }
+
+      /* Sidebar Mobile Styles */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 300px;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Nav bar start -->
+    <nav class="navbar">
+      <a href="index.html" class="navbar-logo">
+        <img
+          src="./img/logo-sikabayan.png?v=1.2.0"
+          alt="Logo Sikabayan"
+          loading="eager"
+          style="height: 40px; margin-right: 10px"
+        />
+      </a>
+
+      <div class="navbar-nav" style="display: none">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+
+        <!-- User Menu -->
+        <div class="user-menu" id="userMenu" style="display: none">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+
+        <a
+          href="#"
+          class="login-btn"
+          id="loginBtn"
+          onclick="openLoginModal(); return false;"
+          >Masuk</a
+        >
+        <a href="#" id="hamburger-menu" style="display: none"
+          ><i data-feather="menu"></i
+        ></a>
+      </div>
+    </nav>
+    <!-- Nav bar end -->
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-toggle-container">
+        <button
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Toggle sidebar"
+        >
+          <i data-feather="menu"></i>
+          <span class="menu-text">Menu</span>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <a
+          href="index.html"
+          class="sidebar-link"
+          data-lang="nav.home"
+          data-tooltip="Beranda"
+        >
+          <i data-feather="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="e-module.html" class="sidebar-link" data-tooltip="E Module">
+          <i data-feather="book-open"></i>
+          <span>E Module</span>
+        </a>
+        <a href="games.html" class="sidebar-link active" data-tooltip="Games">
+          <i data-feather="target"></i>
+          <span>Games</span>
+        </a>
+        <a
+          href="buku-digital.html"
+          class="sidebar-link"
+          data-tooltip="Story Book"
+        >
+          <i data-feather="book"></i>
+          <span>Story Book</span>
+        </a>
+        <a
+          href="portopolio.html"
+          class="sidebar-link"
+          data-tooltip="Portopolio"
+        >
+          <i data-feather="briefcase"></i>
+          <span>Portopolio</span>
+        </a>
+        <a
+          href="translator.html"
+          class="sidebar-link"
+          data-tooltip="Translator"
+        >
+          <i data-feather="type"></i>
+          <span>Translator</span>
+        </a>
+        <!-- Progress Report - Commented for now -->
+        <!-- <a
+          href="progress.html"
+          class="sidebar-link"
+          data-tooltip="Progress Report"
+        >
+          <i data-feather="trending-up"></i>
+          <span>Progress Report</span>
+        </a> -->
+      </nav>
+    </aside>
+
+    <!-- Main Content Start -->
+    <div class="games-header main-content-with-sidebar">
+      <h1>🎮 Games Edukasi Aksara Sunda</h1>
+      <p>
+        Belajar Aksara Sunda dengan cara yang menyenangkan melalui 20 level
+        permainan interaktif
+      </p>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <div class="filter-container">
+        <label class="filter-label">Filter Level:</label>
+        <select class="filter-select" id="levelFilter" onchange="filterGames()">
+          <option value="">Semua Level</option>
+          <option value="Beginner">Beginner (Level 1-7)</option>
+          <option value="Intermediate">Intermediate (Level 8-14)</option>
+          <option value="Advanced">Advanced (Level 15-20)</option>
+        </select>
+
+        <label class="filter-label">Status:</label>
+        <select
+          class="filter-select"
+          id="statusFilter"
+          onchange="filterGames()"
+        >
+          <option value="">Semua Status</option>
+          <option value="unlocked">Terbuka</option>
+          <option value="locked">Terkunci</option>
+          <option value="completed">Selesai</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Statistics Section -->
+    <div
+      class="statistics-section"
+      id="statisticsSection"
+      style="display: none"
+    >
+      <div class="stats-container">
+        <div class="stat-box">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <div class="stat-value" id="totalScore">0</div>
+            <div class="stat-label">Total Skor</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-info">
+            <div class="stat-value" id="totalTime">0:00</div>
+            <div class="stat-label">Total Waktu</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="completedLevels">0/20</div>
+            <div class="stat-label">Level Selesai</div>
+          </div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <div class="stat-value" id="completionRate">0%</div>
+            <div class="stat-label">Tingkat Penyelesaian</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="games-grid" id="gamesGrid">
+      <!-- Games will be generated by JavaScript -->
+    </div>
+    <!-- Main Content End -->
+
+    <!-- Footer Start -->
+    <footer style="margin-top: 4rem">
+      <div class="links">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#testimoni">Testimoni</a>
+        <a href="index.html#contact">Kontak</a>
+      </div>
+      <div class="credit">
+        <p>Created by <a href="">Sikabayan</a> | &copy; 2025.</p>
+      </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Feather Icons -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- Theme Manager -->
+    <script src="./js/theme.js?v=1.2.0"></script>
+
+    <!-- Main Script - Not needed for games page -->
+    <!-- <script src="./js/script.js?v=1.2.0"></script> -->
+
+    <!-- Games Data & Rendering -->
+    <script>
+      const gamesData = [
+        {
+          id: 1,
+          levelId: 1,
+          title: "Level 1: Pengenalan",
+          description:
+            "Kenali huruf-huruf dasar aksara Sunda dengan cara yang menyenangkan",
+          level: "Beginner",
+          link: "games/games-level-1-pengenalan.html",
+        },
+        {
+          id: 2,
+          levelId: 2,
+          title: "Level 2: Menulis",
+          description:
+            "Latih kemampuan menulis aksara Sunda dengan panduan interaktif",
+          level: "Beginner",
+          link: "games/games-level-2-menulis.html",
+        },
+        {
+          id: 3,
+          levelId: 3,
+          title: "Level 3: Vokal",
+          description: "Pelajari penggunaan vokal dalam penulisan aksara Sunda",
+          level: "Beginner",
+          link: "games/games-level-3-vokal.html",
+        },
+        {
+          id: 4,
+          levelId: 4,
+          title: "Level 4: Konsonan",
+          description: "Kuasai penggunaan konsonan dalam aksara Sunda",
+          level: "Beginner",
+          link: "games/games-level-4-konsonan.html",
+        },
+        {
+          id: 5,
+          levelId: 5,
+          title: "Level 5: Sandangan",
+          description:
+            "Pelajari penggunaan sandangan dalam penulisan aksara Sunda",
+          level: "Beginner",
+          link: "games/games-level-5-sandangan.html",
+        },
+        {
+          id: 6,
+          levelId: 6,
+          title: "Level 6: Angka",
+          description: "Belajar menulis angka menggunakan aksara Sunda",
+          level: "Beginner",
+          link: "games/games-level-6-angka.html",
+        },
+        {
+          id: 7,
+          levelId: 7,
+          title: "Level 7: Kata Sederhana",
+          description: "Susun kata-kata sederhana menggunakan aksara Sunda",
+          level: "Beginner",
+          link: "games/games-level-7-kata-sederhana.html",
+        },
+        {
+          id: 8,
+          levelId: 8,
+          title: "Level 8: Kalimat Pendek",
+          description: "Buat kalimat pendek dengan aksara Sunda",
+          level: "Intermediate",
+          link: "games/games-level-8-kalimat-pendek.html",
+        },
+        {
+          id: 9,
+          levelId: 9,
+          title: "Level 9: Teks Sederhana",
+          description: "Membaca dan menulis teks sederhana dalam aksara Sunda",
+          level: "Intermediate",
+          link: "games/games-level-9-teks-sederhana.html",
+        },
+        {
+          id: 10,
+          levelId: 10,
+          title: "Level 10: Percakapan",
+          description: "Simulasi percakapan sederhana menggunakan aksara Sunda",
+          level: "Intermediate",
+          link: "games/games-level-10-percakapan.html",
+        },
+        {
+          id: 11,
+          levelId: 11,
+          title: "Level 11: Percakapan Lanjutan",
+          description:
+            "Tingkatkan kemampuan percakapan dengan teks yang lebih kompleks",
+          level: "Intermediate",
+          link: "games/games-level-11-percakapan-lanjutan.html",
+        },
+        {
+          id: 12,
+          levelId: 12,
+          title: "Level 12: Cerita Pendek",
+          description: "Baca dan pahami cerita pendek dalam aksara Sunda",
+          level: "Intermediate",
+          link: "games/games-level-12-cerita-pendek.html",
+        },
+        {
+          id: 13,
+          levelId: 13,
+          title: "Level 13: Puisi",
+          description: "Eksplorasi puisi dan sastra Sunda dalam aksara asli",
+          level: "Intermediate",
+          link: "games/games-level-13-puisi.html",
+        },
+        {
+          id: 14,
+          levelId: 14,
+          title: "Level 14: Teks Klasik",
+          description: "Pelajari teks klasik Sunda dengan aksara tradisional",
+          level: "Intermediate",
+          link: "games/games-level-14-teks-klasik.html",
+        },
+        {
+          id: 15,
+          levelId: 15,
+          title: "Level 15: Dokumen Formal",
+          description: "Membaca dokumen formal yang menggunakan aksara Sunda",
+          level: "Advanced",
+          link: "games/games-level-15-dokumen-formal.html",
+        },
+        {
+          id: 16,
+          levelId: 16,
+          title: "Level 16: Kaligrafi",
+          description: "Seni kaligrafi aksara Sunda dengan teknik yang indah",
+          level: "Advanced",
+          link: "games/games-level-16-kaligrafi.html",
+        },
+        {
+          id: 17,
+          levelId: 17,
+          title: "Level 17: Analisis Teks",
+          description: "Analisis mendalam terhadap teks berbahasa Sunda",
+          level: "Advanced",
+          link: "games/games-level-17-analisis-teks.html",
+        },
+        {
+          id: 18,
+          levelId: 18,
+          title: "Level 18: Teks Kontemporer",
+          description: "Eksplorasi teks modern yang menggunakan aksara Sunda",
+          level: "Advanced",
+          link: "games/games-level-18-teks-kontemporer.html",
+        },
+        {
+          id: 19,
+          levelId: 19,
+          title: "Level 19: Karya Tulis",
+          description: "Buat karya tulis sendiri menggunakan aksara Sunda",
+          level: "Advanced",
+          link: "games/games-level-19-karya-tulis.html",
+        },
+        {
+          id: 20,
+          levelId: 20,
+          title: "Level 20: Ujian Akhir",
+          description:
+            "Tes komprehensif untuk menguji kemampuan aksara Sunda Anda",
+          level: "Advanced",
+          link: "games/games-level-20-ujian-akhir.html",
+        },
+      ];
+
+      // Global variables
+      let gameProgress = {};
+      let gameStatistics = null;
+      let allGames = [];
+
+      // Fetch game progress from database
+      async function fetchGameProgress() {
+        try {
+          const response = await fetch("../api/get-game-progress.php", {
+            method: "GET",
+            credentials: "include",
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            gameProgress = result.progress || {};
+            gameStatistics = result.statistics || null;
+            console.log("✅ Game progress loaded:", gameProgress);
+            console.log("📊 Statistics:", gameStatistics);
+
+            // Debug Level 1 data specifically
+            if (gameProgress[1]) {
+              console.log("🔍 Level 1 Data Detail:");
+              console.log("  - Status:", gameProgress[1].status);
+              console.log("  - Score:", gameProgress[1].score);
+              console.log("  - Attempts:", gameProgress[1].attempts);
+              console.log("  - Best Score:", gameProgress[1].best_score);
+            }
+
+            // Check if Level 2 entry exists
+            if (gameProgress[2]) {
+              console.log("🔍 Level 2 Data Detail:");
+              console.log("  - Status:", gameProgress[2].status);
+            } else {
+              console.log("⚠️ Level 2 has NO progress entry in database");
+            }
+
+            // Display statistics
+            displayStatistics();
+
+            return true;
+          } else {
+            console.error("❌ Failed to load progress:", result.message);
+            return false;
+          }
+        } catch (error) {
+          console.error("❌ Error fetching progress:", error);
+          return false;
+        }
+      }
+
+      // Display statistics in UI
+      function displayStatistics() {
+        if (!gameStatistics) return;
+
+        const statsSection = document.getElementById("statisticsSection");
+        if (statsSection) {
+          statsSection.style.display = "block";
+        }
+
+        // Update stat values
+        const totalScoreEl = document.getElementById("totalScore");
+        const totalTimeEl = document.getElementById("totalTime");
+        const completedLevelsEl = document.getElementById("completedLevels");
+        const completionRateEl = document.getElementById("completionRate");
+
+        if (totalScoreEl) {
+          totalScoreEl.textContent =
+            gameStatistics.total_score.toLocaleString();
+        }
+
+        if (totalTimeEl) {
+          totalTimeEl.textContent =
+            gameStatistics.total_time_formatted || "0:00";
+        }
+
+        if (completedLevelsEl) {
+          completedLevelsEl.textContent = `${gameStatistics.completed_levels}/20`;
+        }
+
+        if (completionRateEl) {
+          completionRateEl.textContent = `${gameStatistics.completion_rate}%`;
+        }
+
+        console.log("📊 Statistics displayed");
+      }
+
+      // Check if level is unlocked
+      function isLevelUnlocked(levelId) {
+        // Level 1 always unlocked
+        if (levelId === 1) return true;
+
+        // Check if this level has progress entry
+        const progress = gameProgress[levelId];
+
+        // Check if previous level is completed
+        const prevLevelId = levelId - 1;
+        const prevProgress = gameProgress[prevLevelId];
+
+        // Debug logging for level 2
+        if (levelId === 2) {
+          console.log("🔍 Level 2 Unlock Check:");
+          console.log("  - Level 1 progress:", prevProgress);
+          console.log("  - Level 1 status:", prevProgress?.status);
+          console.log("  - Level 1 score:", prevProgress?.score);
+          console.log("  - Level 2 progress:", progress);
+        }
+
+        // If previous level is completed with passing score (>= 60), current level should be unlocked
+        if (prevProgress) {
+          const prevPassed = prevProgress.score >= 60;
+          if (prevProgress.status === "completed" && prevPassed) {
+            console.log(
+              `✅ Level ${levelId} unlocked because Level ${prevLevelId} is completed with score ${prevProgress.score}`
+            );
+            return true;
+          }
+        }
+
+        // Otherwise check if this level has unlock status
+        if (!progress) return false;
+
+        return (
+          progress.status === "unlocked" ||
+          progress.status === "in_progress" ||
+          progress.status === "completed"
+        );
+      } // Get level status
+      function getLevelStatus(levelId) {
+        const progress = gameProgress[levelId];
+        // If no progress data, level is locked (except level 1)
+        if (!progress) {
+          return levelId === 1 ? "unlocked" : "locked";
+        }
+        return progress.status;
+      }
+
+      // Get level progress percentage
+      function getLevelProgress(levelId) {
+        const progress = gameProgress[levelId];
+        if (!progress) return 0;
+        return progress.progress_percentage || 0;
+      }
+
+      // Render games with lock/unlock system
+      function renderGames() {
+        const gamesGrid = document.getElementById("gamesGrid");
+        gamesGrid.innerHTML = "";
+
+        console.log("🎮 Rendering games...");
+        console.log("📊 Current gameProgress:", gameProgress);
+
+        // Combine games data with progress
+        allGames = gamesData.map((game, index) => {
+          const levelId = index + 1;
+          const unlocked = isLevelUnlocked(levelId);
+          const status = getLevelStatus(levelId);
+          const progress = getLevelProgress(levelId);
+          const progressData = gameProgress[levelId];
+
+          // Debug log for level 1
+          if (levelId === 1) {
+            console.log("🔍 Level 1 Debug:");
+            console.log("  - unlocked:", unlocked);
+            console.log("  - status:", status);
+            console.log("  - progress:", progress);
+            console.log("  - progressData:", progressData);
+          }
+
+          return {
+            ...game,
+            levelId: levelId,
+            unlocked: unlocked,
+            status: status,
+            progress: progress,
+            score: progressData?.score || 0,
+            bestScore: progressData?.best_score || 0,
+            lastScore: progressData?.score || 0,
+            attempts: progressData?.attempts || 0,
+          };
+        });
+
+        // Apply filters
+        const levelFilter = document.getElementById("levelFilter")?.value || "";
+        const statusFilter =
+          document.getElementById("statusFilter")?.value || "";
+
+        let filteredGames = allGames;
+
+        // Filter by level category (Beginner/Intermediate/Advanced)
+        if (levelFilter) {
+          filteredGames = filteredGames.filter((g) => g.level === levelFilter);
+        }
+
+        // Filter by status (unlocked/locked/completed)
+        // CATATAN: Jika tidak ada filter status, tampilkan SEMUA level
+        if (statusFilter) {
+          filteredGames = filteredGames.filter((g) => {
+            if (statusFilter === "unlocked")
+              return g.unlocked && g.status !== "completed";
+            if (statusFilter === "locked") return !g.unlocked;
+            if (statusFilter === "completed") return g.status === "completed";
+            return true;
+          });
+        }
+        // JIKA TIDAK ADA FILTER STATUS, TAMPILKAN SEMUA (tidak filter berdasarkan unlocked)
+
+        // Render filtered games
+        filteredGames.forEach((game) => {
+          const gameCard = document.createElement("div");
+          gameCard.className = `game-card ${!game.unlocked ? "locked" : ""}`;
+
+          const levelClass = `level-${game.level.toLowerCase()}`;
+
+          // Determine image class based on status
+          let imageClass = "";
+          let statusBadge = "";
+          let statusIcon = "";
+
+          if (game.status === "completed") {
+            imageClass = "completed";
+            statusBadge =
+              '<div class="progress-badge completed"><i data-feather="check-circle"></i> Selesai</div>';
+            statusIcon = "✓";
+          } else if (game.status === "in_progress") {
+            imageClass = "in-progress";
+            statusBadge = `<div class="progress-badge in-progress"><i data-feather="clock"></i> ${game.progress}%</div>`;
+            statusIcon = "▶";
+          } else {
+            statusIcon = game.unlocked ? "▶" : "🔒";
+          }
+
+          gameCard.innerHTML = `
+            ${
+              !game.unlocked
+                ? `
+              <div class="lock-overlay">
+                <div class="lock-icon">🔒</div>
+                <div class="lock-text">Selesaikan Level ${
+                  game.levelId - 1
+                } terlebih dahulu</div>
+              </div>
+            `
+                : ""
+            }
+            
+            <div class="game-image ${imageClass}">
+              ${statusBadge}
+              <div class="game-image-icon">${statusIcon}</div>
+            </div>
+            
+            <div class="game-content">
+              <div class="game-header">
+                <div class="game-level-number">${game.levelId}</div>
+                <h3 style="flex: 1; margin: 0;">${game.title}</h3>
+                <span class="game-level-badge ${levelClass}">${
+            game.level
+          }</span>
+              </div>
+              <p>${game.description}</p>
+              
+              ${
+                game.unlocked && game.progress > 0
+                  ? `
+                <div class="game-progress">
+                  <div class="progress-label">
+                    <span>Progress</span>
+                    <span>${game.progress}%</span>
+                  </div>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: ${game.progress}%"></div>
+                  </div>
+                </div>
+              `
+                  : ""
+              }
+              
+              <div class="game-footer">
+                <div class="game-stats">
+                  ${
+                    game.unlocked
+                      ? `
+                    <div class="stat-item" title="Skor Terakhir">
+                      <i data-feather="star"></i>
+                      <span>${game.lastScore || 0}</span>
+                    </div>
+                    ${
+                      game.bestScore > 0 && game.bestScore !== game.lastScore
+                        ? `
+                    <div class="stat-item" title="Skor Terbaik">
+                      <i data-feather="award"></i>
+                      <span>${game.bestScore}</span>
+                    </div>
+                    `
+                        : ""
+                    }
+                    <div class="stat-item" title="Jumlah Percobaan">
+                      <i data-feather="rotate-cw"></i>
+                      <span>${game.attempts || 0}x</span>
+                    </div>
+                  `
+                      : '<div class="stat-item"><i data-feather="lock"></i> Belum Terbuka</div>'
+                  }
+                </div>
+                
+                <div class="game-actions" style="display: flex; gap: 0.5rem; align-items: center;">
+                  ${
+                    game.unlocked && game.attempts > 0
+                      ? `
+                    <button 
+                      class="history-btn"
+                      onclick="showHistory(${game.levelId})"
+                      title="Lihat Riwayat Permainan"
+                    >
+                      <i data-feather="clock" style="width: 18px; height: 18px;"></i>
+                    </button>
+                  `
+                      : ""
+                  }
+                  
+                  <button 
+                    class="play-btn ${
+                      game.status === "completed"
+                        ? "replay-btn"
+                        : game.status === "in_progress"
+                        ? "continue-btn"
+                        : ""
+                    }" 
+                    style="background: ${
+                      game.status === "completed"
+                        ? "linear-gradient(135deg, #27ae60, #2ecc71)"
+                        : game.status === "in_progress"
+                        ? "linear-gradient(135deg, #f39c12, #e67e22)"
+                        : "linear-gradient(135deg, #2093a4, #16a085)"
+                    } !important; color: white !important; padding: 0.6rem 1.5rem; border-radius: 8px; font-weight: 600; border: none; cursor: ${
+            game.unlocked ? "pointer" : "not-allowed"
+          }; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; flex: 1;"
+                    onclick="playGame(${game.levelId}, '${game.link}', ${
+            game.unlocked
+          })"
+                    ${!game.unlocked ? "disabled" : ""}
+                  >
+                    <i data-feather="${
+                      game.status === "completed"
+                        ? "repeat"
+                        : game.status === "in_progress"
+                        ? "play-circle"
+                        : "play"
+                    }"></i>
+                    ${
+                      game.status === "completed"
+                        ? "Main Lagi"
+                        : game.status === "in_progress"
+                        ? "Lanjutkan"
+                        : "Main Sekarang"
+                    }
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          gamesGrid.appendChild(gameCard);
+        });
+
+        // Re-render feather icons
+        feather.replace();
+
+        // Debug: Check if buttons are rendered
+        const buttons = document.querySelectorAll(".play-btn");
+        console.log(`🔍 Total buttons rendered: ${buttons.length}`);
+        buttons.forEach((btn, index) => {
+          const computedStyle = window.getComputedStyle(btn);
+          console.log(`Button ${index + 1}:`, {
+            text: btn.textContent.trim(),
+            color: computedStyle.color,
+            background: computedStyle.background,
+            disabled: btn.disabled,
+          });
+        });
+      }
+
+      // Play game function
+      function playGame(levelId, link, unlocked) {
+        if (!unlocked) {
+          alert(
+            "🔒 Level ini masih terkunci!\n\nSelesaikan level sebelumnya untuk membuka level ini."
+          );
+          return;
+        }
+
+        console.log("🎮 Starting level", levelId);
+
+        // Store current level in session for game page to use
+        sessionStorage.setItem("current_game_level", levelId);
+
+        // Redirect to game
+        window.location.href = link;
+      }
+
+      // Filter games
+      function filterGames() {
+        renderGames();
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", async function () {
+        console.log("🎮 Games page loaded");
+
+        // Check if redirected from game completion
+        const redirectedFromGame = sessionStorage.getItem(
+          "game_completed_redirect"
+        );
+        if (redirectedFromGame) {
+          console.log("🔄 Redirected from game completion, forcing reload...");
+          sessionStorage.removeItem("game_completed_redirect");
+
+          // Force reload to get fresh data from server
+          if (!sessionStorage.getItem("reload_done")) {
+            sessionStorage.setItem("reload_done", "true");
+            location.reload(true);
+            return;
+          } else {
+            sessionStorage.removeItem("reload_done");
+          }
+        }
+
+        // Wait for SessionManager to initialize
+        await new Promise((resolve) => setTimeout(resolve, 500));
+
+        const loggedIn = await requireLogin();
+        console.log("📊 Login check result:", loggedIn);
+
+        if (loggedIn) {
+          console.log("✅ User authenticated, loading games...");
+          await fetchGameProgress();
+          renderGames();
+        } else {
+          console.log("❌ User not authenticated");
+        }
+      });
+    </script>
+
+    <!-- Auth Check -->
+    <script>
+      async function requireLogin() {
+        try {
+          console.log("🔍 Checking session...");
+
+          // SessionManager already initialized by session-manager.js
+          // Just check if user is logged in
+          const isLoggedIn =
+            window.SessionManager && window.SessionManager.isLoggedIn();
+
+          console.log("✅ Session check result:", isLoggedIn);
+
+          if (!isLoggedIn) {
+            console.log("⚠️ User not logged in, redirecting...");
+            alert(
+              "⚠️ Anda belum login!\n\nSilakan login terlebih dahulu untuk mengakses games."
+            );
+            window.location.href = "index.html";
+            return false;
+          }
+
+          console.log(
+            "✅ User authenticated:",
+            window.SessionManager.getCurrentUser()
+          );
+          return true;
+        } catch (error) {
+          console.error("❌ Error in requireLogin:", error);
+          // Don't block if there's an error, let SessionManager handle it
+          return true;
+        }
+      }
+
+      // User menu functions
+      function toggleDropdown(event) {
+        event.stopPropagation();
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (dropdownMenu) {
+          dropdownMenu.classList.toggle("show");
+        }
+      }
+
+      async function logout() {
+        if (confirm("Apakah Anda yakin ingin keluar?")) {
+          // Use SessionManager logout if available
+          if (
+            window.SessionManager &&
+            typeof window.SessionManager.handleLogout === "function"
+          ) {
+            await window.SessionManager.handleLogout();
+          } else {
+            // Fallback manual logout
+            try {
+              await fetch("../api/logout.php", {
+                method: "POST",
+                credentials: "include",
+              });
+            } catch (e) {
+              console.error("Logout error:", e);
+            }
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = "index.html";
+          }
+        }
+      }
+
+      // Close dropdown on outside click
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (userMenu && !userMenu.contains(event.target)) {
+          if (dropdownMenu) dropdownMenu.classList.remove("show");
+        }
+      });
+
+      // ============================================
+      // HISTORY MODAL FUNCTIONS
+      // ============================================
+
+      /**
+       * Show game history modal
+       */
+      async function showHistory(levelId) {
+        try {
+          console.log(`📊 Loading history for level ${levelId}...`);
+
+          // Fetch history data
+          const response = await fetch(
+            `../api/get-game-history.php?level_id=${levelId}`,
+            {
+              credentials: "include",
+            }
+          );
+
+          const data = await response.json();
+
+          if (!data.success) {
+            alert("Gagal memuat riwayat: " + data.message);
+            return;
+          }
+
+          // Get level name
+          const level = allGames.find((g) => g.levelId === levelId);
+          const levelName = level ? level.title : `Level ${levelId}`;
+
+          // Create modal
+          const modal = document.createElement("div");
+          modal.id = "historyModal";
+          modal.innerHTML = `
+            <div class="history-modal-overlay" onclick="closeHistoryModal()"></div>
+            <div class="history-modal-content">
+              <div class="history-modal-header">
+                <h2>📊 Riwayat Permainan</h2>
+                <h3>${levelName}</h3>
+                <button class="history-close-btn" onclick="closeHistoryModal()">
+                  <i data-feather="x"></i>
+                </button>
+              </div>
+              
+              <div class="history-stats-grid">
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">🎮</div>
+                  <div class="history-stat-value">${
+                    data.statistics.total_attempts
+                  }</div>
+                  <div class="history-stat-label">Total Percobaan</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">✅</div>
+                  <div class="history-stat-value">${
+                    data.statistics.passed_count
+                  }</div>
+                  <div class="history-stat-label">Lulus</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">❌</div>
+                  <div class="history-stat-value">${
+                    data.statistics.failed_count
+                  }</div>
+                  <div class="history-stat-label">Gagal</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">📈</div>
+                  <div class="history-stat-value">${
+                    data.statistics.success_rate
+                  }%</div>
+                  <div class="history-stat-label">Tingkat Keberhasilan</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">🏆</div>
+                  <div class="history-stat-value">${
+                    data.statistics.best_score
+                  }</div>
+                  <div class="history-stat-label">Skor Terbaik</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">⏱️</div>
+                  <div class="history-stat-value">${
+                    data.statistics.best_time_formatted
+                  }</div>
+                  <div class="history-stat-label">Waktu Tercepat</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">📊</div>
+                  <div class="history-stat-value">${data.statistics.average_score.toFixed(
+                    1
+                  )}</div>
+                  <div class="history-stat-label">Rata-rata Skor</div>
+                </div>
+                
+                <div class="history-stat-card">
+                  <div class="history-stat-icon">⏰</div>
+                  <div class="history-stat-value">${
+                    data.statistics.average_time_formatted
+                  }</div>
+                  <div class="history-stat-label">Rata-rata Waktu</div>
+                </div>
+              </div>
+              
+              <div class="history-table-container">
+                <h4>Riwayat Detail</h4>
+                <table class="history-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Tanggal & Waktu</th>
+                      <th>Skor</th>
+                      <th>Persentase</th>
+                      <th>Waktu</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${data.history
+                      .map(
+                        (record, index) => `
+                      <tr class="${record.passed == 1 ? "passed" : "failed"}">
+                        <td>${index + 1}</td>
+                        <td>${record.formatted_date}</td>
+                        <td>${record.score}/${record.max_score}</td>
+                        <td>${record.percentage.toFixed(1)}%</td>
+                        <td>${record.formatted_time}</td>
+                        <td>
+                          <span class="status-badge ${
+                            record.passed == 1
+                              ? "status-passed"
+                              : "status-failed"
+                          }">
+                            ${record.passed == 1 ? "✅ Lulus" : "❌ Gagal"}
+                          </span>
+                        </td>
+                      </tr>
+                    `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+
+          // Add modal to body
+          document.body.appendChild(modal);
+
+          // Re-render feather icons
+          feather.replace();
+
+          // Prevent body scroll
+          document.body.style.overflow = "hidden";
+
+          console.log("✅ History modal displayed");
+        } catch (error) {
+          console.error("❌ Error loading history:", error);
+          alert("Terjadi kesalahan saat memuat riwayat");
+        }
+      }
+
+      /**
+       * Close history modal
+       */
+      function closeHistoryModal() {
+        const modal = document.getElementById("historyModal");
+        if (modal) {
+          modal.remove();
+        }
+        document.body.style.overflow = "auto";
+      }
+
+      // Sidebar Toggle Functionality
+      const sidebarToggle = document.querySelector("#sidebar-toggle");
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".main-content-with-sidebar");
+      let sidebarState = "expanded";
+
+      if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.toggle("active");
+          } else {
+            if (sidebarState === "expanded") {
+              sidebarState = "collapsed";
+              sidebar.classList.add("collapsed");
+              mainContent.classList.add("sidebar-collapsed");
+            } else {
+              sidebarState = "expanded";
+              sidebar.classList.remove("collapsed");
+              mainContent.classList.remove("sidebar-collapsed");
+            }
+          }
+          localStorage.setItem("sidebarState", sidebarState);
+        });
+      }
+
+      const savedSidebarState = localStorage.getItem("sidebarState");
+      if (savedSidebarState && window.innerWidth > 768) {
+        sidebarState = savedSidebarState;
+        if (sidebarState === "collapsed") {
+          sidebar.classList.add("collapsed");
+          mainContent.classList.add("sidebar-collapsed");
+        }
+      }
+
+      if (window.innerWidth <= 768) {
+        sidebar.classList.add("hidden");
+        mainContent.classList.add("expanded");
+        sidebarState = "hidden";
+      }
+
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+          if (
+            !sidebarToggle.contains(e.target) &&
+            !sidebar.contains(e.target)
+          ) {
+            sidebar.classList.remove("active");
+          }
+        }
+      });
+
+      const sidebarLinks = document.querySelectorAll(".sidebar-link");
+      sidebarLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+          }
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove("active");
+          const savedState = localStorage.getItem("sidebarState") || "expanded";
+          sidebarState = savedState;
+          sidebar.classList.remove("hidden", "collapsed");
+          mainContent.classList.remove("expanded", "sidebar-collapsed");
+          if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+            mainContent.classList.add("sidebar-collapsed");
+          } else if (sidebarState === "hidden") {
+            sidebar.classList.add("hidden");
+            mainContent.classList.add("expanded");
+          }
+        } else {
+          sidebar.classList.remove("collapsed");
+          sidebar.classList.add("hidden");
+          mainContent.classList.add("expanded");
+          mainContent.classList.remove("sidebar-collapsed");
+        }
+      });
+    </script>
+
+    <!-- History Modal Styles -->
+    <style>
+      .history-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(5px);
+        z-index: 9998;
+      }
+
+      .history-modal-content {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 90vw;
+        max-height: 90vh;
+        overflow-y: auto;
+        z-index: 9999;
+        box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+        width: 1000px;
+      }
+
+      .history-modal-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+
+      .history-modal-header h2 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        font-size: 2rem;
+      }
+
+      .history-modal-header h3 {
+        color: var(--text-secondary);
+        font-size: 1.2rem;
+        font-weight: 500;
+      }
+
+      .history-close-btn {
+        position: absolute;
+        top: -1rem;
+        right: -1rem;
+        background: var(--danger);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .history-close-btn:hover {
+        transform: rotate(90deg);
+        background: #c0392b;
+      }
+
+      .history-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .history-stat-card {
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.1),
+          rgba(22, 160, 133, 0.1)
+        );
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        border: 2px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .history-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(32, 147, 164, 0.2);
+      }
+
+      .history-stat-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .history-stat-value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.3rem;
+      }
+
+      .history-stat-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .history-table-container {
+        margin-top: 2rem;
+      }
+
+      .history-table-container h4 {
+        color: var(--text-color);
+        margin-bottom: 1rem;
+        font-size: 1.3rem;
+      }
+
+      .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--bg);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .history-table thead {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .history-table th,
+      .history-table td {
+        padding: 1rem;
+        text-align: left;
+      }
+
+      .history-table th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+      }
+
+      .history-table tbody tr {
+        border-bottom: 1px solid var(--border-color);
+        transition: background 0.2s ease;
+      }
+
+      .history-table tbody tr:hover {
+        background: rgba(32, 147, 164, 0.05);
+      }
+
+      .history-table tbody tr.passed {
+        background: rgba(39, 174, 96, 0.05);
+      }
+
+      .history-table tbody tr.failed {
+        background: rgba(231, 76, 60, 0.05);
+      }
+
+      .status-badge {
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+
+      .status-passed {
+        background: rgba(39, 174, 96, 0.2);
+        color: #27ae60;
+      }
+
+      .status-failed {
+        background: rgba(231, 76, 60, 0.2);
+        color: #e74c3c;
+      }
+
+      @media (max-width: 768px) {
+        .history-modal-content {
+          width: 95vw;
+          padding: 1.5rem;
+        }
+
+        .history-stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .history-table {
+          font-size: 0.85rem;
+        }
+
+        .history-table th,
+        .history-table td {
+          padding: 0.7rem 0.5rem;
+        }
+      }
+    </style>
+  </body>
+</html>

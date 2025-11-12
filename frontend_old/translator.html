@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>Konversi Aksara Latin - Aksara Sunda | SIKABAYAN</title>
+    <meta
+      name="description"
+      content="Konversi teks Latin ke Aksara Sunda dengan mudah menggunakan SIKABAYAN Translator"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Noto Sans Sundanese Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sundanese:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <style>
+      /* Navbar Inline Styles - Match index.html */
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --text-color: #fff;
+        --text-secondary: #ccc;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.9);
+        --border-color: #21646e;
+      }
+
+      [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: #ffffff;
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+      }
+
+      body {
+        background-color: var(--bg) !important;
+        color: var(--text-color) !important;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Navbar Logo Dark Mode Styling */
+      [data-theme="dark"] .navbar-logo img {
+        filter: brightness(1.2) contrast(1.1) saturate(1.1);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        padding: 4px;
+        transition: all 0.3s ease;
+      }
+
+      [data-theme="dark"] .navbar-logo:hover img {
+        filter: brightness(1.4) contrast(1.2) saturate(1.2);
+        background: rgba(255, 255, 255, 0.1);
+        transform: scale(1.05);
+      }
+
+      [data-theme="light"] .navbar-logo img {
+        filter: none;
+        background: transparent;
+        transition: all 0.3s ease;
+      }
+
+      [data-theme="light"] .navbar-logo:hover img {
+        transform: scale(1.05);
+      }
+
+      /* Logo Text Styling */
+      .navbar-logo .logo-text {
+        font-weight: 700;
+        font-size: 1.8rem;
+        transition: all 0.3s ease;
+      }
+
+      [data-theme="dark"] .navbar-logo .logo-text {
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(32, 147, 164, 0.5);
+      }
+
+      [data-theme="light"] .navbar-logo .logo-text {
+        color: #2093a4;
+        text-shadow: none;
+      }
+
+      .navbar-logo:hover .logo-text {
+        transform: scale(1.05);
+      }
+
+      /* Navbar height optimization */
+      .navbar {
+        min-height: 60px;
+      }
+
+      /* Theme Switch Styling */
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.3s;
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      .translator-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 8rem 2rem 4rem;
+      }
+
+      .translator-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .translator-header h1 {
+        font-size: 2.8rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .translator-header .subtitle {
+        color: var(--text-secondary);
+        font-size: 1.15rem;
+        line-height: 1.8;
+        max-width: 900px;
+        margin: 0 auto 1.5rem;
+      }
+
+      .translator-header .info-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.2rem 2rem;
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.08),
+          rgba(76, 175, 80, 0.08)
+        );
+        border: 2px solid rgba(32, 147, 164, 0.2);
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-size: 0.95rem;
+        font-weight: 500;
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.1);
+      }
+
+      .translator-header .info-note i {
+        color: var(--primary);
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      .translator-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .translator-box {
+        background: var(--bg-secondary);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 8px 30px var(--shadow-medium);
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+      }
+
+      .translator-box:hover {
+        box-shadow: 0 12px 40px var(--shadow-medium);
+        transform: translateY(-2px);
+      }
+
+      .translator-box h2 {
+        font-size: 1.4rem;
+        color: var(--text-primary);
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 700;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .translator-box h2 i {
+        color: var(--primary);
+        width: 26px;
+        height: 26px;
+      }
+
+      .textarea-wrapper {
+        position: relative;
+      }
+
+      .input-area,
+      .output-area {
+        width: 100%;
+        min-height: 350px;
+        padding: 1.5rem;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-family: "DM Sans", sans-serif;
+        resize: vertical;
+        transition: all 0.3s ease;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.8;
+      }
+
+      .input-area:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(32, 147, 164, 0.12);
+      }
+
+      .input-area::placeholder {
+        color: var(--text-secondary);
+        opacity: 0.6;
+      }
+
+      .output-area {
+        font-family: "Noto Sans Sundanese", "Sundanese Unicode", sans-serif;
+        font-size: 2.4rem;
+        line-height: 2.6;
+        font-weight: 400;
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.03),
+          rgba(76, 175, 80, 0.03)
+        );
+        cursor: text;
+        border-color: rgba(32, 147, 164, 0.2);
+        position: relative;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        padding: 1.5rem;
+        min-height: 350px;
+        border: 2px solid var(--border-color);
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.03),
+          rgba(76, 175, 80, 0.03)
+        );
+        color: var(--text-primary);
+      }
+
+      /* Placeholder untuk output-area div */
+      .output-area:empty:before {
+        content: "Hasil konversi akan muncul di sini...";
+        color: var(--text-secondary);
+        opacity: 0.6;
+      }
+
+      /* Styling khusus untuk simbol pamaéh - diperkecil 1/3 */
+      .output-area .pamaeh {
+        font-size: 0.8rem;
+        vertical-align: text-top;
+        display: inline-block;
+        line-height: 1;
+      }
+
+      .output-area:focus {
+        outline: none;
+        border-color: var(--secondary);
+        box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.12);
+      }
+
+      .char-count {
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        background: var(--bg-secondary);
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-weight: 500;
+      }
+
+      .converter-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .btn-convert,
+      .btn-clear,
+      .btn-copy {
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-convert {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        flex: 1;
+      }
+
+      .btn-convert:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(32, 147, 164, 0.4);
+      }
+
+      .btn-convert:active {
+        transform: translateY(-1px);
+      }
+
+      .btn-clear {
+        background: #6c757d;
+        color: white;
+        min-width: 140px;
+      }
+
+      .btn-clear:hover {
+        background: #5a6268;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(108, 117, 125, 0.3);
+      }
+
+      .btn-copy {
+        background: linear-gradient(135deg, #4caf50, #45a049);
+        color: white;
+        flex: 1;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+      }
+
+      .btn-copy:hover {
+        background: linear-gradient(135deg, #45a049, #3d8b40);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+      }
+
+      .btn-copy:active {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+      }
+
+      .btn-convert i,
+      .btn-clear i,
+      .btn-copy i {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Pamaeh symbol styling - positioned below, 60% size, bold */
+      .pamaeh {
+        font-size: 2rem;
+        font-weight: bold;
+        vertical-align: sub;
+        position: relative;
+        bottom: -2.5em;
+        line-height: 0;
+      }
+
+      .info-box {
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.08),
+          rgba(76, 175, 80, 0.08)
+        );
+        border-left: 5px solid var(--primary);
+        padding: 2rem;
+        border-radius: 12px;
+        margin-top: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-box h3 {
+        color: var(--primary);
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .info-box h3 i {
+        width: 24px;
+        height: 24px;
+      }
+
+      .info-box p {
+        color: var(--text-secondary);
+        line-height: 1.8;
+        margin-bottom: 0.75rem;
+        font-size: 1rem;
+      }
+
+      .info-box p strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .info-box .version {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-style: italic;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid var(--border-color);
+      }
+
+      /* Dark theme support */
+      [data-theme="dark"] .translator-box {
+        background: var(--bg-card);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      [data-theme="dark"] .output-area {
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.05),
+          rgba(76, 175, 80, 0.05)
+        );
+        color: var(--text-primary);
+      }
+
+      [data-theme="dark"] .info-box {
+        background: linear-gradient(
+          135deg,
+          rgba(32, 147, 164, 0.1),
+          rgba(76, 175, 80, 0.1)
+        );
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 968px) {
+        .translator-wrapper {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .translator-container {
+          padding: 6rem 1rem 2rem;
+        }
+
+        .translator-header h1 {
+          font-size: 2.2rem;
+        }
+
+        .translator-header .subtitle {
+          font-size: 1rem;
+        }
+
+        .translator-header .info-note {
+          font-size: 0.85rem;
+          padding: 1rem 1.5rem;
+        }
+
+        .translator-box {
+          padding: 1.5rem;
+        }
+
+        .translator-box h2 {
+          font-size: 1.2rem;
+        }
+
+        .input-area,
+        .output-area {
+          min-height: 250px;
+          font-size: 0.95rem;
+          padding: 1.2rem;
+        }
+
+        .output-area {
+          font-size: 1.6rem;
+          line-height: 2;
+        }
+
+        .converter-actions {
+          flex-direction: column;
+        }
+
+        .btn-convert,
+        .btn-clear,
+        .btn-copy {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .info-box {
+          padding: 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .translator-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .input-area,
+        .output-area {
+          min-height: 200px;
+          font-size: 0.9rem;
+        }
+
+        .output-area {
+          font-size: 1.4rem;
+        }
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Sidebar Toggle Button */
+      .sidebar-toggle-btn {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: linear-gradient(
+          135deg,
+          var(--card-bg) 0%,
+          rgba(32, 147, 164, 0.1) 100%
+        );
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        gap: 0.75rem;
+      }
+
+      .sidebar-toggle-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .sidebar-toggle-btn:hover::before {
+        opacity: 1;
+      }
+
+      .sidebar-toggle-btn:hover {
+        color: white;
+        transform: translateX(4px);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+        border-color: var(--primary);
+      }
+
+      .sidebar-toggle-btn:active {
+        transform: scale(0.98);
+      }
+
+      .sidebar-toggle-btn i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-toggle-btn .menu-text {
+        font-size: 0.95rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-toggle-btn:hover i {
+        transform: rotate(180deg);
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 280px;
+        height: calc(100vh - 70px);
+        background: linear-gradient(
+          135deg,
+          var(--navbar-bg) 0%,
+          rgba(32, 147, 164, 0.05) 100%
+        );
+        border-right: 1px solid var(--border-color);
+        z-index: 999;
+        overflow-y: auto;
+        overflow-x: hidden;
+        transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        backdrop-filter: blur(10px);
+        box-shadow: 2px 0 20px rgba(32, 147, 164, 0.1);
+      }
+
+      .sidebar-toggle-container {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: center;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .sidebar-nav {
+        padding: 1rem 0;
+      }
+
+      .sidebar-nav::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 1rem;
+        right: 1rem;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--border-color),
+          transparent
+        );
+        margin-bottom: 1rem;
+      }
+
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.2rem 1.5rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        border-left: 4px solid transparent;
+        margin: 0.3rem 0.5rem;
+        border-radius: 0 1rem 1rem 0;
+        position: relative;
+        font-weight: 500;
+        overflow: hidden;
+      }
+
+      .sidebar-link::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: -1;
+      }
+
+      .sidebar-link::after {
+        content: "";
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+        width: 6px;
+        height: 6px;
+        border: 2px solid transparent;
+        border-right-color: var(--primary);
+        border-bottom-color: var(--primary);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-link:hover::before {
+        width: 100%;
+      }
+
+      .sidebar-link:hover::after {
+        opacity: 0;
+        transform: translateY(-50%) translateX(5px) rotate(45deg);
+      }
+
+      .sidebar-link:hover {
+        color: white;
+        transform: translateX(8px);
+        border-left-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);
+      }
+
+      .sidebar-link.active {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        border-left-color: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 8px 30px rgba(32, 147, 164, 0.4);
+        transform: translateX(5px);
+      }
+
+      .sidebar-link.active::before {
+        width: 100%;
+      }
+
+      .sidebar-link.active::after {
+        opacity: 1;
+        border-right-color: white;
+        border-bottom-color: white;
+      }
+
+      .sidebar-link i {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-link:hover i {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .sidebar-link.active i {
+        transform: scale(1.1);
+      }
+
+      .sidebar-link span {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .sidebar-link:hover span,
+      .sidebar-link.active span {
+        font-weight: 600;
+      }
+
+      /* Collapsed Sidebar Styles */
+      .sidebar.collapsed {
+        width: 70px;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container {
+        padding: 0.5rem;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-container .sidebar-toggle-btn {
+        justify-content: center;
+        padding: 0.75rem;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+      }
+
+      .sidebar.collapsed .sidebar-toggle-btn .menu-text {
+        opacity: 0;
+        width: 0;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link {
+        padding: 1.2rem 1rem;
+        justify-content: center;
+        border-radius: 0.5rem;
+        margin: 0.3rem 0.5rem;
+        border-left: none;
+        position: relative;
+      }
+
+      .sidebar.collapsed .sidebar-link span {
+        opacity: 0;
+        transform: translateX(-20px);
+        pointer-events: none;
+        position: absolute;
+        left: -9999px;
+      }
+
+      .sidebar.collapsed .sidebar-link::after {
+        display: none;
+      }
+
+      /* Tooltip for collapsed sidebar */
+      .sidebar.collapsed .sidebar-link:hover::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        white-space: nowrap;
+        font-size: 0.9rem;
+        font-weight: 500;
+        z-index: 1000;
+        margin-left: 0.5rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar.collapsed .sidebar-link:hover::after {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%) translateX(-8px);
+        border: 4px solid transparent;
+        border-right-color: var(--primary);
+        z-index: 1000;
+      }
+
+      /* Sidebar Mobile Styles */
+      @media (max-width: 768px) {
+        .sidebar {
+          transform: translateX(-100%);
+          width: 300px;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar Start -->
+    <nav class="navbar" x-data>
+      <a href="index.html" class="navbar-logo">
+        <img
+          src="./img/logo-sikabayan.png?v=1.2.0"
+          alt="Logo Sikabayan"
+          loading="eager"
+          style="height: 40px; margin-right: 10px"
+          onerror="this.style.display='none'"
+        />
+        <!--<span class="logo-text">SIKABAYAN</span>-->
+      </a>
+
+      <div class="navbar-nav" style="display: none">
+        <a href="index.html" data-lang="nav.home">Beranda</a>
+        <a href="materi.html" data-lang="nav.materials">Materi</a>
+        <a href="latihan.html" data-lang="nav.exercises">Latihan</a>
+        <a href="games.html" data-lang="nav.games">Games</a>
+        <a href="translator.html" class="active">Translator</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#" id="search-button"><i data-feather="search"></i></a>
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+
+        <!-- Language Toggle -->
+        <div class="language-toggle-container">
+          <button
+            id="languageToggle"
+            class="language-toggle"
+            aria-label="Switch language"
+          >
+            <span id="languageToggleText">ID</span>
+            <i data-feather="globe" class="globe-icon">🌐</i>
+          </button>
+        </div>
+
+        <!-- User Menu for authenticated users -->
+        <div class="user-menu" id="userMenu" style="display: none">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Login button for non-authenticated users -->
+        <a
+          href="login.html"
+          class="login-btn"
+          id="loginBtn"
+          data-lang="user.login"
+          >Masuk</a
+        >
+
+        <a href="#" id="hamburger-menu" style="display: none"
+          ><i data-feather="menu"></i
+        ></a>
+      </div>
+
+      <!-- Search form start -->
+      <div class="search-form">
+        <input
+          type="search"
+          id="search-box"
+          placeholder="Search here..."
+          data-lang-placeholder="form.search"
+        />
+        <label for="search-box"><i data-feather="search"></i></label>
+      </div>
+      <!-- Search form end -->
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-toggle-container">
+        <button
+          id="sidebar-toggle"
+          class="sidebar-toggle-btn"
+          aria-label="Toggle sidebar"
+        >
+          <i data-feather="menu"></i>
+          <span class="menu-text">Menu</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a
+          href="index.html"
+          class="sidebar-link"
+          data-lang="nav.home"
+          data-tooltip="Beranda"
+        >
+          <i data-feather="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="e-module.html" class="sidebar-link" data-tooltip="E Module">
+          <i data-feather="book-open"></i>
+          <span>E Module</span>
+        </a>
+        <a href="games.html" class="sidebar-link" data-tooltip="Games">
+          <i data-feather="target"></i>
+          <span>Games</span>
+        </a>
+        <a
+          href="buku-digital.html"
+          class="sidebar-link"
+          data-tooltip="Story Book"
+        >
+          <i data-feather="book"></i>
+          <span>Story Book</span>
+        </a>
+        <a
+          href="portopolio.html"
+          class="sidebar-link"
+          data-tooltip="Portopolio"
+        >
+          <i data-feather="briefcase"></i>
+          <span>Portopolio</span>
+        </a>
+        <a
+          href="translator.html"
+          class="sidebar-link active"
+          data-tooltip="Translator"
+        >
+          <i data-feather="type"></i>
+          <span>Translator</span>
+        </a>
+        <!-- Progress Report - Commented for now -->
+        <!-- <a
+          href="progress.html"
+          class="sidebar-link"
+          data-tooltip="Progress Report"
+        >
+          <i data-feather="trending-up"></i>
+          <span>Progress Report</span>
+        </a> -->
+      </nav>
+    </aside>
+
+    <!-- Translator Container -->
+    <div class="translator-container">
+      <!-- Translator Wrapper - 2 Column Layout (Moved to Top) -->
+      <div class="translator-wrapper">
+        <!-- Input Box -->
+        <div class="translator-box">
+          <h2>
+            <i data-feather="edit-3"></i>
+            Teks Latin
+          </h2>
+          <div class="textarea-wrapper">
+            <textarea
+              class="input-area"
+              id="latinInput"
+              placeholder="Ketik teks Latin di sini... Contoh: Aksara Sunda"
+            ></textarea>
+            <span class="char-count" id="charCount">0 karakter</span>
+          </div>
+          <div class="converter-actions">
+            <button class="btn-clear" onclick="clearText()">
+              <i data-feather="x-circle"></i>
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Box -->
+        <div class="translator-box">
+          <h2>
+            <i data-feather="type"></i>
+            Teks Sunda
+          </h2>
+          <div class="textarea-wrapper">
+            <div
+              class="output-area"
+              id="sundaOutput"
+              contenteditable="true"
+              spellcheck="false"
+            ></div>
+          </div>
+          <div class="converter-actions">
+            <button class="btn-copy" onclick="copyToClipboard()">
+              <i data-feather="copy"></i>
+              Salin Teks
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header (Moved Below Translator) -->
+      <div class="translator-header">
+        <h1>Konversi Aksara Latin - Aksara Sunda</h1>
+        <p class="subtitle">
+          Konversi teks Latin ke Aksara Sunda dengan mudah dan cepat. Ketik teks
+          Latin di kolom kiri, dan hasil konversi akan otomatis muncul di kolom
+          kanan dalam Aksara Sunda.
+        </p>
+        <div class="info-note">
+          <i data-feather="info"></i>
+          <span
+            >Agar hasil konversi bisa digunakan pada aplikasi Word dan
+            sejenisnya, <strong>INSTALL</strong> font yang mendukung
+            <strong>Sundanese Unicode</strong> terlebih dulu.</span
+          >
+        </div>
+      </div>
+
+      <!-- Info Box -->
+      <div class="info-box">
+        <h3>
+          <i data-feather="alert-circle"></i>
+          Perhatian
+        </h3>
+        <p>
+          <strong>Font Sunda:</strong> Sundanese Unicode v.2.01 / Noto Sans
+          Sundanese
+        </p>
+        <p><strong>Unicode Block:</strong> U+1B80–U+1BBF (Sundanese)</p>
+        <p>
+          <strong>Konversi menggunakan:</strong> SundaConv.js versi 1.21
+          (revised)
+        </p>
+        <p>
+          <strong>Lisensi:</strong> © 2008-2013 Dian Tresna Nugraha. Released
+          under GNU GPL
+        </p>
+        <p class="version">
+          Font Noto Sans Sundanese telah dimuat otomatis dari Google Fonts.
+          Untuk menggunakan hasil konversi di aplikasi lain (Word, dll), install
+          font <strong>Noto Sans Sundanese</strong> di komputer Anda.
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer Start -->
+    <footer>
+      <!--
+      <div class="socials">
+        <a href="#"><i data-feather="instagram"></i></a>
+        <a href="#"><i data-feather="twitter"></i></a>
+        <a href="#"><i data-feather="facebook"></i></a>
+      </div>-->
+      <div class="links">
+        <a href="index.html" data-lang="nav.home">Beranda</a>
+        <a href="#about" data-lang="nav.about">Tentang</a>
+        <!--<a href="daftar-konten.html" data-lang="nav.content">Daftar Konten</a>-->
+        <a href="#testimoni" data-lang="nav.testimonials">Testimoni</a>
+        <a href="#contact" data-lang="nav.contact">Kontak</a>
+      </div>
+      <div class="credit">
+        <p>
+          <span data-lang="footer.created">Created by</span>
+          <a href="">Sikabayan</a> | &copy; 2025.
+        </p>
+      </div>
+    </footer>
+    <!-- Footer End -->
+
+    <!-- Feather Icons -->
+    <script>
+      if (typeof feather !== "undefined") {
+        feather.replace();
+      }
+    </script>
+
+    <!-- SundaConv.js - Converter Library -->
+    <script src="./js/SundaConv.js"></script>
+
+    <!-- Theme Manager -->
+    <script src="./js/theme.js"></script>
+
+    <!-- Session Manager -->
+    <script src="./js/session-manager.js"></script>
+
+    <!-- Main Script -->
+    <script src="./js/script.js"></script>
+
+    <!-- Sidebar Toggle Script -->
+    <script>
+      const sidebarToggle = document.querySelector("#sidebar-toggle");
+      const sidebar = document.querySelector(".sidebar");
+      const mainContent = document.querySelector(".translator-container");
+      let sidebarState = "expanded";
+
+      if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.toggle("active");
+          } else {
+            if (sidebarState === "expanded") {
+              sidebarState = "collapsed";
+              sidebar.classList.add("collapsed");
+              mainContent.classList.add("sidebar-collapsed");
+            } else {
+              sidebarState = "expanded";
+              sidebar.classList.remove("collapsed");
+              mainContent.classList.remove("sidebar-collapsed");
+            }
+          }
+          localStorage.setItem("sidebarState", sidebarState);
+        });
+      }
+
+      const savedSidebarState = localStorage.getItem("sidebarState");
+      if (savedSidebarState && window.innerWidth > 768) {
+        sidebarState = savedSidebarState;
+        if (sidebarState === "collapsed") {
+          sidebar.classList.add("collapsed");
+          mainContent.classList.add("sidebar-collapsed");
+        }
+      }
+
+      if (window.innerWidth <= 768) {
+        sidebar.classList.add("hidden");
+        mainContent.classList.add("expanded");
+        sidebarState = "hidden";
+      }
+
+      document.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+          if (
+            !sidebarToggle.contains(e.target) &&
+            !sidebar.contains(e.target)
+          ) {
+            sidebar.classList.remove("active");
+          }
+        }
+      });
+
+      const sidebarLinks = document.querySelectorAll(".sidebar-link");
+      sidebarLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768) {
+            sidebar.classList.remove("active");
+          }
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) {
+          sidebar.classList.remove("active");
+          const savedState = localStorage.getItem("sidebarState") || "expanded";
+          sidebarState = savedState;
+          sidebar.classList.remove("hidden", "collapsed");
+          mainContent.classList.remove("expanded", "sidebar-collapsed");
+          if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+            mainContent.classList.add("sidebar-collapsed");
+          }
+        } else {
+          sidebar.classList.remove("collapsed");
+          sidebar.classList.add("hidden");
+          mainContent.classList.add("expanded");
+          mainContent.classList.remove("sidebar-collapsed");
+          sidebarState = "hidden";
+        }
+      });
+
+      // Dropdown Toggle Function
+      function toggleDropdown(event) {
+        if (event) event.stopPropagation();
+        const dropdown = document.getElementById("dropdownMenu");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdown = document.getElementById("dropdownMenu");
+
+        if (userMenu && dropdown && !userMenu.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+
+      // Logout Function
+      function logout() {
+        if (confirm("Apakah Anda yakin ingin keluar?")) {
+          if (typeof AuthManager !== "undefined") {
+            AuthManager.logout();
+          } else {
+            localStorage.removeItem("currentUser");
+            sessionStorage.clear();
+          }
+          window.location.href = "index.html";
+        }
+      }
+    </script>
+
+    <!-- Translator Script -->
+    <script>
+      /**
+       * Convert Latin text to Sundanese script
+       */
+      function convertToSunda() {
+        console.log("🔄 convertToSunda() called");
+        const latinInput = document.getElementById("latinInput");
+        const sundaOutput = document.getElementById("sundaOutput");
+        const latinText = latinInput.value.trim();
+
+        console.log("Input text:", latinText);
+
+        if (!latinText) {
+          sundaOutput.innerHTML = "";
+          return;
+        }
+
+        // Check if SundaConv is available
+        if (typeof SundaConv === "undefined") {
+          console.error("❌ SundaConv.js library is not loaded");
+          sundaOutput.textContent = "Error: Library tidak ditemukan!";
+          return;
+        }
+
+        try {
+          // Convert using SundaConv library
+          const sundaText = SundaConv.latinToSunda(latinText);
+          console.log("✅ Converted:", sundaText);
+
+          // Wrap pamaéh symbol (ʒ) with span for smaller size (1/3)
+          const pamaehChar = "ʒ"; // U+0292
+          const wrappedText = sundaText
+            .split("")
+            .map((char) => {
+              if (char === pamaehChar) {
+                return `<span class="pamaeh">${char}</span>`;
+              }
+              return char;
+            })
+            .join("");
+
+          sundaOutput.innerHTML = wrappedText;
+        } catch (error) {
+          console.error("❌ Error converting text:", error);
+          sundaOutput.textContent = "Error: Gagal konversi!";
+        }
+      }
+
+      /**
+       * Auto-convert while typing (with debounce)
+       */
+      let typingTimer;
+      const typingDelay = 300; // milliseconds
+
+      function handleInput() {
+        console.log("⌨️ handleInput() called");
+        clearTimeout(typingTimer);
+        updateCharCount();
+
+        typingTimer = setTimeout(() => {
+          console.log("⏰ Debounce timeout - calling convertToSunda()");
+          convertToSunda();
+        }, typingDelay);
+      }
+
+      /**
+       * Update character count
+       */
+      function updateCharCount() {
+        const latinInput = document.getElementById("latinInput");
+        const charCount = document.getElementById("charCount");
+        const count = latinInput.value.length;
+        charCount.textContent = `${count} karakter`;
+      }
+
+      /**
+       * Clear all text
+       */
+      function clearText() {
+        const latinInput = document.getElementById("latinInput");
+        const sundaOutput = document.getElementById("sundaOutput");
+        const charCount = document.getElementById("charCount");
+
+        latinInput.value = "";
+        sundaOutput.innerHTML = "";
+        charCount.textContent = "0 karakter";
+        latinInput.focus();
+      }
+
+      /**
+       * Copy Sundanese text to clipboard
+       */
+      function copyToClipboard() {
+        const sundaOutput = document.getElementById("sundaOutput");
+        const text = sundaOutput.textContent || sundaOutput.innerText;
+
+        if (!text) {
+          alert("Tidak ada teks untuk disalin!");
+          return;
+        }
+
+        // Copy to clipboard
+        navigator.clipboard
+          .writeText(text)
+          .then(() => {
+            // Show success message
+            const btn = event.target.closest(".btn-copy");
+            const originalHTML = btn.innerHTML;
+
+            btn.innerHTML = '<i data-feather="check"></i> Tersalin!';
+            feather.replace();
+
+            setTimeout(() => {
+              btn.innerHTML = originalHTML;
+              feather.replace();
+            }, 2000);
+
+            console.log("Text copied to clipboard");
+          })
+          .catch((err) => {
+            console.error("Failed to copy:", err);
+            alert("Teks berhasil disalin!");
+          });
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("🚀 Page loaded - initializing translator");
+        feather.replace();
+
+        // Add input event listener for auto-translate
+        const latinInput = document.getElementById("latinInput");
+
+        if (!latinInput) {
+          console.error("❌ latinInput element not found!");
+          return;
+        }
+
+        console.log("✅ latinInput element found, adding event listener");
+        latinInput.addEventListener("input", handleInput);
+
+        // Optional: Paste event
+        latinInput.addEventListener("paste", () => {
+          console.log("📋 Paste event detected");
+          setTimeout(handleInput, 100);
+        });
+
+        console.log("✅ Translator siap digunakan!");
+        console.log("💡 Ketik teks Latin untuk melihat konversi otomatis");
+        console.log(
+          "📚 SundaConv available:",
+          typeof SundaConv !== "undefined"
+        );
+      });
+    </script>
+  </body>
+</html>

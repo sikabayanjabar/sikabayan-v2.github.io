@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <link rel="icon" href="./img/icon-sikabayan.png" type="image/png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengaturan - Sikabayan</title>
+
+    <!-- Fonts  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <style>
+      /* Existing styles */
+      /* Root variables */
+      :root {
+        --primary: #2093a4;
+        --bg: #232222;
+        --secondary: #1a7a85;
+        --text-color: #fff;
+        --text-secondary: #666666;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        --navbar-bg: rgba(1, 1, 1, 0.95);
+        --border-color: #21646e;
+        --shadow-light: rgba(0, 0, 0, 0.1);
+        --shadow-medium: rgba(0, 0, 0, 0.15);
+        --border-radius: 12px;
+        --border-radius-small: 8px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      [data-theme="light"] {
+        --primary: #2093a4;
+        --bg: #ffffff;
+        --secondary: #1a7a85;
+        --text-color: #333333;
+        --text-secondary: #666666;
+        --card-bg: rgba(0, 0, 0, 0.05);
+        --shadow-color: rgba(0, 0, 0, 0.1);
+        --navbar-bg: rgba(255, 255, 255, 0.95);
+        --border-color: #e0e0e0;
+        --shadow-light: rgba(0, 0, 0, 0.1);
+        --shadow-medium: rgba(0, 0, 0, 0.15);
+        --border-radius: 12px;
+        --border-radius-small: 8px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--bg);
+        color: var(--text-color);
+        line-height: 1.6;
+        transition: var(--transition);
+        padding-top: 70px; /* Account for fixed navbar */
+      }
+
+      /* Navbar Styles */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        background-color: var(--navbar-bg);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 2rem;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar-logo {
+        display: flex;
+        align-items: center;
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: var(--transition);
+      }
+
+      .navbar-logo:hover {
+        transform: translateY(-2px);
+      }
+
+      .navbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .navbar-nav a {
+        color: var(--text-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-nav a:hover {
+        color: var(--primary);
+      }
+
+      .navbar-extra {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .navbar-extra a {
+        color: var(--text-color);
+        margin: 0 0.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        transition: var(--transition);
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+      }
+
+      .navbar-extra a:hover {
+        background: rgba(32, 147, 164, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Theme Toggle Styles */
+      .theme-toggle-container {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .theme-toggle-container:hover {
+        transform: translateY(-1px);
+      }
+
+      .theme-toggle-label {
+        font-size: 0.9rem;
+        color: var(--text-color);
+        opacity: 0.9;
+        transition: var(--transition);
+      }
+
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: var(--transition);
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background: white;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      /* Language Toggle Styles */
+      .language-toggle-container {
+        position: relative;
+      }
+
+      .language-toggle {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--card-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        padding: 8px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: var(--transition);
+        min-width: 60px;
+        justify-content: center;
+      }
+
+      .language-toggle:hover {
+        background: rgba(32, 147, 164, 0.2);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .language-toggle i {
+        width: 14px;
+        height: 14px;
+      }
+
+      /* User Menu Styles */
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.2);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+        color: var(--text-color);
+        box-shadow: 0 2px 8px rgba(32, 147, 164, 0.3);
+      }
+
+      #userName {
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        min-width: 220px;
+        display: none;
+        z-index: 1000;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .dropdown-menu.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+        animation: dropdownFadeIn 0.3s ease-out;
+      }
+
+      @keyframes dropdownFadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(-15px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .dropdown-menu::before {
+        content: "";
+        position: absolute;
+        top: -6px;
+        right: 1rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--card-bg);
+        transform: rotate(45deg);
+        border-left: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        color: var(--text-color);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .dropdown-menu a:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: var(--primary);
+        color: #fff;
+        transform: translateX(5px);
+      }
+
+      .dropdown-menu a i {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Login Button */
+      .login-btn {
+        padding: 0.5rem 1.5rem;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 147, 164, 0.4);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 0 1rem;
+        }
+
+        .navbar-extra {
+          gap: 0.5rem;
+        }
+
+        .theme-toggle-container {
+          padding: 6px 8px;
+        }
+
+        .theme-toggle-label {
+          display: none;
+        }
+
+        .theme-switch {
+          width: 40px;
+          height: 20px;
+        }
+
+        .slider:before {
+          height: 14px;
+          width: 14px;
+          left: 2px;
+          bottom: 2px;
+        }
+
+        input:checked + .slider:before {
+          transform: translateX(20px);
+        }
+
+        .user-info span {
+          display: none;
+        }
+
+        .dropdown-menu {
+          right: -10px;
+          min-width: 180px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .navbar-top {
+          padding: 0.75rem;
+        }
+
+        .navbar-logo span {
+          font-size: 1rem;
+        }
+
+        .navbar-extra a {
+          width: 36px;
+          height: 36px;
+        }
+      }
+
+      /* Settings page specific styles */
+
+      .navbar-extra a {
+        color: var(--text-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-extra a:hover {
+        color: var(--primary);
+      }
+
+      .search-form {
+        position: absolute;
+        top: 100%;
+        right: 7%;
+        background-color: #fff;
+        width: 25rem;
+        height: 3rem;
+        display: flex;
+        align-items: center;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: 0.3s;
+      }
+
+      .search-form.active {
+        transform: scaleY(1);
+      }
+
+      .search-form input {
+        height: 100%;
+        width: 100%;
+        font-size: 1rem;
+        color: var(--bg);
+        padding: 0.5rem 0.8rem;
+        border: none;
+        outline: none;
+      }
+
+      .search-form label {
+        cursor: pointer;
+        font-size: 1.2rem;
+        margin-right: 0.8rem;
+        color: var(--bg);
+      }
+
+      .user-menu {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        transition: background-color 0.3s ease;
+      }
+
+      .user-info:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .user-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1rem;
+      }
+
+      .dropdown-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        background: var(--navbar-bg);
+        border-radius: var(--border-radius-small);
+        box-shadow: 0 8px 32px var(--shadow-color);
+        border: 1px solid var(--border-color);
+        min-width: 200px;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        backdrop-filter: blur(20px);
+      }
+
+      .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem;
+        color: var(--bg);
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+      }
+
+      .dropdown-menu a:hover {
+        background-color: #f5f5f5;
+      }
+
+      .container {
+        padding: 2rem 7%;
+        max-width: 1200px;
+        margin: 0 auto;
+        margin-left: 280px; /* Sidebar width */
+        transition: margin-left 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      
+      .container.sidebar-collapsed {
+        margin-left: 70px; /* Collapsed sidebar width */
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary);
+        text-decoration: none;
+        font-size: 1rem;
+        transition: color 0.3s ease;
+      }
+
+      .back-btn:hover {
+        color: var(--secondary);
+      }
+
+      .page-title {
+        font-size: 2rem;
+        color: var(--primary);
+      }
+
+      .settings-grid {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 2rem;
+      }
+
+      .settings-sidebar {
+        background-color: #333;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        border: 1px solid #666;
+        height: fit-content;
+      }
+
+      .settings-main {
+        background-color: #333;
+        border-radius: 1rem;
+        padding: 2rem;
+        border: 1px solid #666;
+      }
+
+      .settings-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .settings-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        background-color: #444;
+        border-radius: 0.5rem;
+        color: #fff;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .settings-nav-item:hover,
+      .settings-nav-item.active {
+        background-color: rgba(32, 147, 164, 0.2);
+        color: var(--primary);
+      }
+
+      .settings-section {
+        display: none;
+      }
+
+      .settings-section.active {
+        display: block;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .setting-group {
+        background-color: #444;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .setting-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #555;
+      }
+
+      .setting-item:last-child {
+        border-bottom: none;
+      }
+
+      .setting-info {
+        flex: 1;
+      }
+
+      .setting-title {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .setting-description {
+        font-size: 0.9rem;
+        color: #ccc;
+      }
+
+      .setting-control {
+        margin-left: 1rem;
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 50px;
+        height: 24px;
+        background-color: #666;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .toggle-switch.active {
+        background-color: var(--primary);
+      }
+
+      .toggle-switch::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 20px;
+        height: 20px;
+        background-color: #fff;
+        border-radius: 50%;
+        transition: transform 0.3s ease;
+      }
+
+      .toggle-switch.active::before {
+        transform: translateX(26px);
+      }
+
+      .select-control {
+        padding: 0.5rem 1rem;
+        background-color: #555;
+        border: 1px solid #666;
+        border-radius: 0.5rem;
+        color: #fff;
+        font-size: 0.9rem;
+        min-width: 120px;
+      }
+
+      .select-control option {
+        background-color: var(--bg);
+      }
+
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(32, 147, 164, 0.3);
+      }
+
+      .btn-secondary {
+        background-color: #666;
+        color: #fff;
+      }
+
+      .btn-secondary:hover {
+        background-color: #555;
+      }
+
+      .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+      }
+
+      .btn-danger:hover {
+        background-color: #c82333;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        color: #fff;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+      }
+
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 1rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.5rem;
+        color: #fff;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(32, 147, 164, 0.2);
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .success-message,
+      .error-message {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+
+      .success-message {
+        background-color: rgba(40, 167, 69, 0.2);
+        border: 1px solid rgba(40, 167, 69, 0.3);
+        color: #51cf66;
+      }
+
+      .error-message {
+        background-color: rgba(220, 53, 69, 0.2);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        color: #ff6b6b;
+      }
+
+      .danger-zone {
+        background-color: rgba(220, 53, 69, 0.1);
+        border: 1px solid rgba(220, 53, 69, 0.3);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .danger-zone h3 {
+        color: #ff6b6b;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem 5%;
+        }
+
+        .settings-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .setting-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .setting-control {
+          margin-left: 0;
+          align-self: flex-end;
+        }
+
+        #hamburger-menu {
+          display: inline-flex !important;
+        }
+        
+        .navbar-nav {
+          display: none;
+        }
+      }
+
+      /* Theme Switch Styling */
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.3s;
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      .theme-toggle-container {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .theme-toggle-label {
+        font-size: 1rem;
+        color: var(--text-color);
+      }
+
+      /* Sidebar Toggle Button */
+      .sidebar-toggle-btn {display: flex; align-items: center; justify-content: flex-start; width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; background: linear-gradient(135deg, var(--card-bg) 0%, rgba(32, 147, 164, 0.1) 100%); border: 1px solid var(--border-color); color: var(--text-color); cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; gap: 0.75rem;}
+      .sidebar-toggle-btn::before {content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); opacity: 0; transition: opacity 0.3s ease; z-index: -1;}
+      .sidebar-toggle-btn:hover::before {opacity: 1;}
+      .sidebar-toggle-btn:hover {color: white; transform: translateX(4px); box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3); border-color: var(--primary);}
+      .sidebar-toggle-btn:active {transform: scale(0.98);}
+      .sidebar-toggle-btn i {width: 22px; height: 22px; flex-shrink: 0; transition: transform 0.3s ease;}
+      .sidebar-toggle-btn .menu-text {font-size: 0.95rem; font-weight: 600; white-space: nowrap; opacity: 1; transition: all 0.3s ease;}
+      .sidebar-toggle-btn:hover i {transform: rotate(180deg);}
+      .sidebar {position: fixed; top: 70px; left: 0; width: 280px; height: calc(100vh - 70px); background: linear-gradient(135deg, var(--navbar-bg) 0%, rgba(32, 147, 164, 0.05) 100%); border-right: 1px solid var(--border-color); z-index: 999; overflow-y: auto; overflow-x: hidden; transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); backdrop-filter: blur(10px); box-shadow: 2px 0 20px rgba(32, 147, 164, 0.1);}
+      .sidebar-toggle-container {padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: center; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);}
+      .sidebar-nav {padding: 1rem 0;}
+      .sidebar-nav::before {content: ""; position: absolute; top: 0; left: 1rem; right: 1rem; height: 1px; background: linear-gradient(90deg, transparent, var(--border-color), transparent); margin-bottom: 1rem;}
+      .sidebar-link {display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; color: var(--text-color); text-decoration: none; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); border-left: 4px solid transparent; margin: 0.3rem 0.5rem; border-radius: 0 1rem 1rem 0; position: relative; font-weight: 500; overflow: hidden;}
+      .sidebar-link::before {content: ""; position: absolute; left: 0; top: 0; width: 0; height: 100%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: -1;}
+      .sidebar-link::after {content: ""; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%) rotate(45deg); width: 6px; height: 6px; border: 2px solid transparent; border-right-color: var(--primary); border-bottom-color: var(--primary); opacity: 0; transition: all 0.3s ease;}
+      .sidebar-link:hover::before {width: 100%;}
+      .sidebar-link:hover::after {opacity: 0; transform: translateY(-50%) translateX(5px) rotate(45deg);}
+      .sidebar-link:hover {color: white; transform: translateX(8px); border-left-color: rgba(255, 255, 255, 0.8); box-shadow: 0 8px 25px rgba(32, 147, 164, 0.3);}
+      .sidebar-link.active {background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; border-left-color: rgba(255, 255, 255, 0.9); box-shadow: 0 8px 30px rgba(32, 147, 164, 0.4); transform: translateX(5px);}
+      .sidebar-link.active::before {width: 100%;}
+      .sidebar-link.active::after {opacity: 1; border-right-color: white; border-bottom-color: white;}
+      .sidebar-link i {width: 22px; height: 22px; flex-shrink: 0; transition: transform 0.3s ease;}
+      .sidebar-link:hover i {transform: scale(1.1) rotate(5deg);}
+      .sidebar-link.active i {transform: scale(1.1);}
+      .sidebar-link span {font-size: 0.95rem; letter-spacing: 0.5px; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); opacity: 1; transform: translateX(0);}
+      .sidebar-link:hover span, .sidebar-link.active span {font-weight: 600;}
+      .sidebar.collapsed {width: 70px;}
+      .sidebar.collapsed .sidebar-toggle-container {padding: 0.5rem;}
+      .sidebar.collapsed .sidebar-toggle-container .sidebar-toggle-btn {justify-content: center; padding: 0.75rem; width: 42px; height: 42px; border-radius: 50%;}
+      .sidebar.collapsed .sidebar-toggle-btn .menu-text {opacity: 0; width: 0; position: absolute; left: -9999px;}
+      .sidebar.collapsed .sidebar-link {padding: 1.2rem 1rem; justify-content: center; border-radius: 0.5rem; margin: 0.3rem 0.5rem; border-left: none; position: relative;}
+      .sidebar.collapsed .sidebar-link span {opacity: 0; transform: translateX(-20px); pointer-events: none; position: absolute; left: -9999px;}
+      .sidebar.collapsed .sidebar-link::after {display: none;}
+      .sidebar.collapsed .sidebar-link:hover::before {content: attr(data-tooltip); position: absolute; left: 100%; top: 50%; transform: translateY(-50%); background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; white-space: nowrap; font-size: 0.9rem; font-weight: 500; z-index: 1000; margin-left: 0.5rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);}
+      .sidebar.collapsed .sidebar-link:hover::after {content: ""; position: absolute; left: 100%; top: 50%; transform: translateY(-50%) translateX(-8px); border: 4px solid transparent; border-right-color: var(--primary); z-index: 1000;}
+      
+      @media (max-width: 768px) {
+        .container {
+          margin-left: 0 !important;
+        }
+        
+        .sidebar {
+          transform: translateX(-100%);
+          width: 300px;
+        }
+        
+        .sidebar.active {
+          transform: translateX(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Navbar -->
+    <nav class="navbar" x-data>
+      <a href="index.html" class="navbar-logo">
+        <img
+          src="./img/logo-sikabayan.png"
+          alt="Logo Sikabayan"
+          loading="eager"
+          style="height: 40px; margin-right: 10px"
+          onerror="this.style.display='none'"
+        />
+      </a>
+
+      <div class="navbar-nav">
+        <a href="index.html#home" data-lang="nav.home">Beranda</a>
+        <a href="index.html#about" data-lang="nav.about">Tentang</a>
+        <a href="index.html#testimoni" data-lang="nav.testimonials"
+          >Testimoni</a
+        >
+        <a href="index.html#contact" data-lang="nav.contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#" id="search-button"><i data-feather="search"></i></a>
+        <div class="theme-toggle-container">
+          <span class="theme-toggle-label">🌙</span>
+          <label class="theme-switch">
+            <input type="checkbox" id="themeToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-toggle-label">☀️</span>
+        </div>
+
+        <!-- Language Toggle -->
+        <div class="language-toggle-container">
+          <button
+            id="languageToggle"
+            class="language-toggle"
+            aria-label="Switch language"
+          >
+            <span id="languageToggleText">ID</span>
+            <i data-feather="globe" class="globe-icon">🌐</i>
+          </button>
+        </div>
+
+        <!-- User Menu for authenticated users -->
+        <div class="user-menu" id="userMenu" style="display: none">
+          <div class="user-info" onclick="toggleDropdown(event)">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <span id="userName">User</span>
+            <i data-feather="chevron-down"></i>
+          </div>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="dashboard.html">
+              <i data-feather="home"></i>
+              <span data-lang="user.dashboard">Dashboard</span>
+            </a>
+            <a href="profile.html">
+              <i data-feather="user"></i>
+              <span data-lang="user.profile">Profil Saya</span>
+            </a>
+            <a href="settings.html">
+              <i data-feather="settings"></i>
+              <span data-lang="user.settings">Pengaturan</span>
+            </a>
+            <a href="#" onclick="logout()" data-action="logout" id="logoutBtn">
+              <i data-feather="log-out"></i>
+              <span data-lang="user.logout">Keluar</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Login button for non-authenticated users -->
+        <a
+          href="login.html"
+          class="login-btn"
+          id="loginBtn"
+          data-lang="user.login"
+          style="display: none"
+          >Masuk</a
+        >
+
+        <a href="#" id="hamburger-menu" style="display: none"
+          ><i data-feather="menu"></i
+        ></a>
+      </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-toggle-container">
+        <button id="sidebar-toggle" class="sidebar-toggle-btn" aria-label="Toggle sidebar">
+          <i data-feather="menu"></i>
+          <span class="menu-text">Menu</span>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <a
+          href="index.html"
+          class="sidebar-link"
+          data-lang="nav.home"
+          data-tooltip="Beranda"
+        >
+          <i data-feather="home"></i>
+          <span>Beranda</span>
+        </a>
+        <a href="e-module.html" class="sidebar-link" data-tooltip="E Module">
+          <i data-feather="book-open"></i>
+          <span>E Module</span>
+        </a>
+        <a href="games.html" class="sidebar-link" data-tooltip="Games">
+          <i data-feather="target"></i>
+          <span>Games</span>
+        </a>
+        <a
+          href="buku-digital.html"
+          class="sidebar-link"
+          data-tooltip="Story Book"
+        >
+          <i data-feather="book"></i>
+          <span>Story Book</span>
+        </a>
+        <a
+          href="portopolio.html"
+          class="sidebar-link"
+          data-tooltip="Portopolio"
+        >
+          <i data-feather="briefcase"></i>
+          <span>Portopolio</span>
+        </a>
+        <a
+          href="translator.html"
+          class="sidebar-link"
+          data-tooltip="Translator"
+        >
+          <i data-feather="type"></i>
+          <span>Translator</span>
+        </a>
+        <!-- Progress Report - Commented for now -->
+        <!-- <a
+          href="progress.html"
+          class="sidebar-link"
+          data-tooltip="Progress Report"
+        >
+          <i data-feather="trending-up"></i>
+          <span>Progress Report</span>
+        </a> -->
+      </nav>
+    </aside>
+
+    <div class="container">
+    <!-- Sidebar End -->
+
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">Pengaturan</h1>
+      </div>
+
+      <div class="success-message" id="successMessage">
+        Pengaturan berhasil disimpan!
+      </div>
+
+      <div class="error-message" id="errorMessage">
+        Terjadi kesalahan saat menyimpan pengaturan.
+      </div>
+
+      <div class="settings-grid">
+        <div class="settings-sidebar">
+          <div class="settings-nav">
+            <div
+              class="settings-nav-item active"
+              onclick="showSection('general')"
+            >
+              <i data-feather="settings"></i>
+              Umum
+            </div>
+            <div
+              class="settings-nav-item"
+              onclick="showSection('notifications')"
+            >
+              <i data-feather="bell"></i>
+              Notifikasi
+            </div>
+            <div class="settings-nav-item" onclick="showSection('privacy')">
+              <i data-feather="shield"></i>
+              Privasi
+            </div>
+            <div class="settings-nav-item" onclick="showSection('account')">
+              <i data-feather="user"></i>
+              Akun
+            </div>
+            <div class="settings-nav-item" onclick="showSection('about')">
+              <i data-feather="info"></i>
+              Tentang
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-main">
+          <!-- General Settings -->
+          <div id="general" class="settings-section active">
+            <h2 class="section-title">
+              <i data-feather="settings"></i>
+              Pengaturan Umum
+            </h2>
+
+            <div class="setting-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Bahasa Interface</div>
+                  <div class="setting-description">
+                    Pilih bahasa untuk tampilan aplikasi
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <select class="select-control" id="language">
+                    <option value="id">Bahasa Indonesia</option>
+                    <option value="su">Basa Sunda</option>
+                    <option value="en">English</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Tema Gelap</div>
+                  <div class="setting-description">
+                    Aktifkan mode gelap untuk kenyamanan mata
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch active"
+                    id="darkTheme"
+                    onclick="toggleSetting('darkTheme')"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Auto-save Progress</div>
+                  <div class="setting-description">
+                    Simpan progress pembelajaran secara otomatis
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch active"
+                    id="autoSave"
+                    onclick="toggleSetting('autoSave')"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Suara Efek</div>
+                  <div class="setting-description">
+                    Aktifkan suara untuk feedback interaksi
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch"
+                    id="soundEffects"
+                    onclick="toggleSetting('soundEffects')"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Settings -->
+          <div id="notifications" class="settings-section">
+            <h2 class="section-title">
+              <i data-feather="bell"></i>
+              Pengaturan Notifikasi
+            </h2>
+
+            <div class="setting-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Email Notifikasi</div>
+                  <div class="setting-description">
+                    Terima notifikasi melalui email
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch active"
+                    id="emailNotifications"
+                    onclick="toggleSetting('emailNotifications')"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Pengingat Belajar</div>
+                  <div class="setting-description">
+                    Ingatkan untuk belajar setiap hari
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch active"
+                    id="studyReminders"
+                    onclick="toggleSetting('studyReminders')"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Waktu Pengingat</div>
+                  <div class="setting-description">
+                    Pilih waktu untuk pengingat harian
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <select class="select-control" id="reminderTime">
+                    <option value="08:00">08:00</option>
+                    <option value="12:00">12:00</option>
+                    <option value="18:00" selected>18:00</option>
+                    <option value="20:00">20:00</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Newsletter</div>
+                  <div class="setting-description">
+                    Terima informasi terbaru dan tips pembelajaran
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch"
+                    id="newsletter"
+                    onclick="toggleSetting('newsletter')"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacy Settings -->
+          <div id="privacy" class="settings-section">
+            <h2 class="section-title">
+              <i data-feather="shield"></i>
+              Privasi & Keamanan
+            </h2>
+
+            <div class="setting-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Profil Publik</div>
+                  <div class="setting-description">
+                    Izinkan pengguna lain melihat profil Anda
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch"
+                    id="publicProfile"
+                    onclick="toggleSetting('publicProfile')"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Analitik Pembelajaran</div>
+                  <div class="setting-description">
+                    Izinkan pengumpulan data untuk analisis pembelajaran
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <div
+                    class="toggle-switch active"
+                    id="analytics"
+                    onclick="toggleSetting('analytics')"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Two-Factor Authentication</div>
+                  <div class="setting-description">
+                    Tingkatkan keamanan akun dengan 2FA
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <button class="btn btn-primary" onclick="setup2FA()">
+                    Setup 2FA
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <h3 style="color: var(--primary); margin-bottom: 1rem">
+                Ubah Password
+              </h3>
+              <form id="passwordForm">
+                <div class="form-group">
+                  <label for="currentPassword">Password Saat Ini</label>
+                  <input
+                    type="password"
+                    id="currentPassword"
+                    name="currentPassword"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="newPassword">Password Baru</label>
+                  <input
+                    type="password"
+                    id="newPassword"
+                    name="newPassword"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="confirmNewPassword"
+                    >Konfirmasi Password Baru</label
+                  >
+                  <input
+                    type="password"
+                    id="confirmNewPassword"
+                    name="confirmNewPassword"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  <i data-feather="save"></i>
+                  Ubah Password
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Account Settings -->
+          <div id="account" class="settings-section">
+            <h2 class="section-title">
+              <i data-feather="user"></i>
+              Pengaturan Akun
+            </h2>
+
+            <div class="setting-group">
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Export Data</div>
+                  <div class="setting-description">
+                    Unduh semua data pembelajaran Anda
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <button class="btn btn-secondary" onclick="exportData()">
+                    <i data-feather="download"></i>
+                    Export
+                  </button>
+                </div>
+              </div>
+
+              <div class="setting-item">
+                <div class="setting-info">
+                  <div class="setting-title">Reset Progress</div>
+                  <div class="setting-description">
+                    Hapus semua progress dan mulai dari awal
+                  </div>
+                </div>
+                <div class="setting-control">
+                  <button class="btn btn-danger" onclick="resetProgress()">
+                    <i data-feather="refresh-cw"></i>
+                    Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="danger-zone">
+              <h3><i data-feather="alert-triangle"></i> Zona Berbahaya</h3>
+              <p style="color: #ccc; margin-bottom: 1rem">
+                Tindakan di bawah ini tidak dapat dibatalkan. Pastikan Anda
+                benar-benar yakin.
+              </p>
+
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap">
+                <button class="btn btn-danger" onclick="deactivateAccount()">
+                  <i data-feather="user-x"></i>
+                  Nonaktifkan Akun
+                </button>
+                <button class="btn btn-danger" onclick="deleteAccount()">
+                  <i data-feather="trash-2"></i>
+                  Hapus Akun
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Section -->
+          <div id="about" class="settings-section">
+            <h2 class="section-title">
+              <i data-feather="info"></i>
+              Tentang Sikabayan
+            </h2>
+
+            <div class="setting-group">
+              <div style="text-align: center; padding: 2rem">
+                <h3
+                  style="
+                    color: var(--primary);
+                    font-size: 2rem;
+                    margin-bottom: 1rem;
+                  "
+                >
+                  SIKABAYAN
+                </h3>
+                <p style="color: #ccc; margin-bottom: 2rem">
+                  Platform Pembelajaran Aksara Sunda
+                </p>
+
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                    gap: 1rem;
+                    margin: 2rem 0;
+                  "
+                >
+                  <div
+                    style="
+                      background-color: #444;
+                      padding: 1rem;
+                      border-radius: 0.5rem;
+                    "
+                  >
+                    <strong>Versi</strong><br />
+                    <span style="color: #ccc">1.0.0</span>
+                  </div>
+                  <div
+                    style="
+                      background-color: #444;
+                      padding: 1rem;
+                      border-radius: 0.5rem;
+                    "
+                  >
+                    <strong>Developer</strong><br />
+                    <span style="color: #ccc">Tim Sikabayan</span>
+                  </div>
+                  <div
+                    style="
+                      background-color: #444;
+                      padding: 1rem;
+                      border-radius: 0.5rem;
+                    "
+                  >
+                    <strong>License</strong><br />
+                    <span style="color: #ccc">MIT License</span>
+                  </div>
+                </div>
+
+                <div
+                  style="
+                    margin: 2rem 0;
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                    justify-content: center;
+                  "
+                >
+                  <a
+                    href="#"
+                    class="btn btn-secondary"
+                    onclick="checkUpdates()"
+                    style="
+                      flex: 1;
+                      min-width: 180px;
+                      max-width: 220px;
+                      text-align: center;
+                    "
+                  >
+                    <i data-feather="refresh-cw"></i>
+                    Cek Update
+                  </a>
+                  <a
+                    href="#"
+                    class="btn btn-secondary"
+                    onclick="showTerms()"
+                    style="
+                      flex: 1;
+                      min-width: 180px;
+                      max-width: 220px;
+                      text-align: center;
+                    "
+                  >
+                    <i data-feather="file-text"></i>
+                    Syarat & Ketentuan
+                  </a>
+                  <a
+                    href="#"
+                    class="btn btn-secondary"
+                    onclick="showPrivacyPolicy()"
+                    style="
+                      flex: 1;
+                      min-width: 180px;
+                      max-width: 220px;
+                      text-align: center;
+                    "
+                  >
+                    <i data-feather="shield"></i>
+                    Kebijakan Privasi
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+
+    <!-- Session Manager (Universal) -->
+    <script src="./js/session-manager.js?v=1.0.0"></script>
+
+    <script>
+      feather.replace();
+
+      // Check authentication
+      if (!AuthManager.requireAuth()) {
+        // Will redirect to login if not authenticated
+      }
+
+      // Load user data on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserData();
+        loadSettings();
+        initializeSidebarToggle();
+      });
+
+      function initializeSidebarToggle() {
+        const sidebarToggle = document.querySelector("#sidebar-toggle");
+        const sidebar = document.querySelector(".sidebar");
+        const mainContent = document.querySelector(".container");
+        
+        if (!sidebarToggle || !sidebar || !mainContent) {
+          console.warn("⚠️ Sidebar elements not found");
+          return;
+        }
+        
+        let sidebarState = localStorage.getItem("sidebarState") || "expanded";
+        console.log("📌 Initial sidebar state:", sidebarState);
+        
+        // Apply saved state on load (desktop only)
+        if (window.innerWidth > 768) {
+          if (sidebarState === "collapsed") {
+            sidebar.classList.add("collapsed");
+            mainContent.classList.add("sidebar-collapsed");
+          } else {
+            // Ensure expanded state
+            sidebar.classList.remove("collapsed");
+            mainContent.classList.remove("sidebar-collapsed");
+          }
+        }
+        
+        // Toggle button click handler
+        sidebarToggle.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          console.log("🔄 Toggling sidebar, current state:", sidebarState);
+          
+          if (window.innerWidth <= 768) {
+            // Mobile: toggle active class for slide-in/out
+            sidebar.classList.toggle("active");
+          } else {
+            // Desktop: toggle collapsed state
+            if (sidebarState === "expanded") {
+              sidebarState = "collapsed";
+              sidebar.classList.add("collapsed");
+              mainContent.classList.add("sidebar-collapsed");
+            } else {
+              sidebarState = "expanded";
+              sidebar.classList.remove("collapsed");
+              mainContent.classList.remove("sidebar-collapsed");
+            }
+            localStorage.setItem("sidebarState", sidebarState);
+            console.log("✅ New sidebar state:", sidebarState);
+          }
+        });
+        
+        // Click outside sidebar on mobile to close
+        document.addEventListener("click", (e) => {
+          if (window.innerWidth <= 768) {
+            if (!sidebarToggle.contains(e.target) && !sidebar.contains(e.target)) {
+              sidebar.classList.remove("active");
+            }
+          }
+        });
+        
+        // Auto-close sidebar on mobile when clicking a link
+        const sidebarLinks = document.querySelectorAll(".sidebar-link");
+        sidebarLinks.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768) {
+              sidebar.classList.remove("active");
+            }
+          });
+        });
+        
+        // Handle window resize
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 768) {
+            // Desktop mode
+            sidebar.classList.remove("active");
+            const savedState = localStorage.getItem("sidebarState") || "expanded";
+            sidebarState = savedState;
+            
+            sidebar.classList.remove("collapsed");
+            mainContent.classList.remove("sidebar-collapsed");
+            
+            if (sidebarState === "collapsed") {
+              sidebar.classList.add("collapsed");
+              mainContent.classList.add("sidebar-collapsed");
+            }
+          } else {
+            // Mobile mode
+            sidebar.classList.remove("collapsed");
+            mainContent.classList.remove("sidebar-collapsed");
+          }
+        });
+        
+        console.log("✅ Sidebar toggle initialized, state:", sidebarState);
+      }
+
+      function loadUserData() {
+        const currentUser = AuthManager.getCurrentUser();
+        if (!currentUser) return;
+
+        // Update navbar user info
+        const userNameElement = document.getElementById("userName");
+        const userAvatarElement = document.getElementById("userAvatar");
+
+        if (userNameElement) {
+          userNameElement.textContent = currentUser.firstName || "User";
+        }
+        if (userAvatarElement) {
+          userAvatarElement.textContent = (currentUser.firstName || "U")
+            .charAt(0)
+            .toUpperCase();
+        }
+      }
+
+      function loadSettings() {
+        const settings = JSON.parse(
+          localStorage.getItem("userSettings") || "{}"
+        );
+
+        // Load toggle states
+        const toggles = [
+          "darkTheme",
+          "autoSave",
+          "soundEffects",
+          "emailNotifications",
+          "studyReminders",
+          "newsletter",
+          "publicProfile",
+          "analytics",
+        ];
+
+        toggles.forEach((toggle) => {
+          const element = document.getElementById(toggle);
+          if (element && settings[toggle] !== undefined) {
+            element.classList.toggle("active", settings[toggle]);
+          }
+        });
+
+        // Load select values
+        if (settings.language)
+          document.getElementById("language").value = settings.language;
+        if (settings.reminderTime)
+          document.getElementById("reminderTime").value = settings.reminderTime;
+      }
+
+      function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll(".settings-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        // Remove active from nav items
+        document.querySelectorAll(".settings-nav-item").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        // Show selected section
+        document.getElementById(sectionId).classList.add("active");
+
+        // Add active to clicked nav item
+        event.target.classList.add("active");
+      }
+
+      function toggleSetting(settingId) {
+        const toggle = document.getElementById(settingId);
+        toggle.classList.toggle("active");
+
+        // Save setting
+        const settings = JSON.parse(
+          localStorage.getItem("userSettings") || "{}"
+        );
+        settings[settingId] = toggle.classList.contains("active");
+        localStorage.setItem("userSettings", JSON.stringify(settings));
+
+        showMessage("successMessage", "Pengaturan berhasil disimpan!");
+      }
+
+      // Save select changes
+      document
+        .getElementById("language")
+        .addEventListener("change", function () {
+          saveSelectSetting("language", this.value);
+        });
+
+      document
+        .getElementById("reminderTime")
+        .addEventListener("change", function () {
+          saveSelectSetting("reminderTime", this.value);
+        });
+
+      function saveSelectSetting(key, value) {
+        const settings = JSON.parse(
+          localStorage.getItem("userSettings") || "{}"
+        );
+        settings[key] = value;
+        localStorage.setItem("userSettings", JSON.stringify(settings));
+        showMessage("successMessage", "Pengaturan berhasil disimpan!");
+      }
+
+      // Password change form
+      document
+        .getElementById("passwordForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const currentPassword =
+            document.getElementById("currentPassword").value;
+          const newPassword = document.getElementById("newPassword").value;
+          const confirmNewPassword =
+            document.getElementById("confirmNewPassword").value;
+
+          if (newPassword !== confirmNewPassword) {
+            showMessage(
+              "errorMessage",
+              "Password baru dan konfirmasi tidak cocok!"
+            );
+            return;
+          }
+
+          if (newPassword.length < 8) {
+            showMessage(
+              "errorMessage",
+              "Password baru harus minimal 8 karakter!"
+            );
+            return;
+          }
+
+          // In a real app, you would validate current password against server
+          const currentUser = AuthManager.getCurrentUser();
+          if (currentUser && currentUser.password !== currentPassword) {
+            showMessage("errorMessage", "Password saat ini tidak benar!");
+            return;
+          }
+
+          // Update password
+          const users = JSON.parse(localStorage.getItem("users") || "[]");
+          const userIndex = users.findIndex(
+            (user) => user.email === currentUser.email
+          );
+          if (userIndex !== -1) {
+            users[userIndex].password = newPassword;
+            localStorage.setItem("users", JSON.stringify(users));
+          }
+
+          // Clear form
+          this.reset();
+          showMessage("successMessage", "Password berhasil diubah!");
+        });
+
+      function showMessage(elementId, message) {
+        const element = document.getElementById(elementId);
+        element.textContent = message;
+        element.style.display = "block";
+
+        setTimeout(() => {
+          element.style.display = "none";
+        }, 3000);
+      }
+
+      function setup2FA() {
+        alert("Fitur Two-Factor Authentication akan segera tersedia");
+      }
+
+      function exportData() {
+        const currentUser = AuthManager.getCurrentUser();
+        const settings = JSON.parse(
+          localStorage.getItem("userSettings") || "{}"
+        );
+
+        const data = {
+          user: currentUser,
+          settings: settings,
+          exportDate: new Date().toISOString(),
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `sikabayan-data-${
+          new Date().toISOString().split("T")[0]
+        }.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showMessage("successMessage", "Data berhasil diexport!");
+      }
+
+      function resetProgress() {
+        if (
+          confirm(
+            "Apakah Anda yakin ingin mereset semua progress? Tindakan ini tidak dapat dibatalkan."
+          )
+        ) {
+          if (confirm("Konfirmasi sekali lagi: Semua progress akan hilang!")) {
+            // Reset progress data
+            localStorage.removeItem("userProgress");
+            showMessage("successMessage", "Progress berhasil direset!");
+          }
+        }
+      }
+
+      function deactivateAccount() {
+        if (
+          confirm(
+            "Apakah Anda yakin ingin menonaktifkan akun? Anda dapat mengaktifkannya kembali dengan login."
+          )
+        ) {
+          const users = JSON.parse(localStorage.getItem("users") || "[]");
+          const currentUser = AuthManager.getCurrentUser();
+          const userIndex = users.findIndex(
+            (user) => user.email === currentUser.email
+          );
+
+          if (userIndex !== -1) {
+            users[userIndex].isActive = false;
+            localStorage.setItem("users", JSON.stringify(users));
+          }
+
+          AuthManager.logout();
+          window.location.href = "index.html";
+        }
+      }
+
+      function deleteAccount() {
+        if (
+          confirm(
+            "PERINGATAN: Apakah Anda yakin ingin menghapus akun? Semua data akan hilang permanen!"
+          )
+        ) {
+          if (
+            confirm("Konfirmasi terakhir: Tindakan ini TIDAK DAPAT DIBATALKAN!")
+          ) {
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            const currentUser = AuthManager.getCurrentUser();
+            const filteredUsers = users.filter(
+              (user) => user.email !== currentUser.email
+            );
+
+            localStorage.setItem("users", JSON.stringify(filteredUsers));
+            localStorage.removeItem("userSettings");
+            localStorage.removeItem("userProgress");
+
+            AuthManager.logout();
+            alert(
+              "Akun berhasil dihapus. Terima kasih telah menggunakan Sikabayan."
+            );
+            window.location.href = "index.html";
+          }
+        }
+      }
+
+      function checkUpdates() {
+        showMessage("successMessage", "Anda menggunakan versi terbaru!");
+      }
+
+      function showTerms() {
+        alert(
+          "Syarat dan Ketentuan Sikabayan\n\n1. Penggunaan platform hanya untuk tujuan edukasi\n2. Dilarang menyalahgunakan konten pembelajaran\n3. Pengguna bertanggung jawab atas keamanan akun\n4. Sikabayan berhak mengubah ketentuan tanpa pemberitahuan"
+        );
+      }
+
+      function showPrivacyPolicy() {
+        alert(
+          "Kebijakan Privasi Sikabayan\n\n1. Data pribadi Anda aman bersama kami\n2. Informasi tidak dibagikan ke pihak ketiga\n3. Data digunakan untuk meningkatkan layanan\n4. Anda dapat menghapus akun kapan saja\n5. Cookies digunakan untuk pengalaman yang lebih baik"
+        );
+      }
+
+      // Dropdown functionality
+      function toggleDropdown() {
+        const dropdownMenu = document.getElementById("dropdownMenu");
+        if (dropdownMenu) {
+          const isVisible = dropdownMenu.classList.contains("show");
+
+          if (isVisible) {
+            dropdownMenu.classList.remove("show");
+            console.log("🔽 Dropdown closed");
+          } else {
+            dropdownMenu.classList.add("show");
+            console.log("🔼 Dropdown opened");
+          }
+        }
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdownMenu = document.getElementById("dropdownMenu");
+
+        if (dropdownMenu && userMenu) {
+          // Check if click is outside the user menu
+          if (!userMenu.contains(event.target)) {
+            if (dropdownMenu.classList.contains("show")) {
+              dropdownMenu.classList.remove("show");
+              console.log("🔽 Dropdown closed by outside click");
+            }
+          }
+        }
+      });
+
+      // Search functionality
+      const searchButton = document.querySelector("#search-button");
+      const searchForm = document.querySelector(".search-form");
+      const searchBox = document.querySelector("#search-box");
+
+      searchButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        searchForm.classList.toggle("active");
+        searchBox.focus();
+      });
+
+      // Hide search form when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !searchButton.contains(e.target) &&
+          !searchForm.contains(e.target)
+        ) {
+          searchForm.classList.remove("active");
+        }
+      });
+
+      // Handle search
+      searchBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const searchTerm = searchBox.value.trim();
+          if (searchTerm) {
+            // In a real app, this would search content
+            alert(
+              `Mencari: "${searchTerm}" - Fitur pencarian akan segera tersedia`
+            );
+            searchForm.classList.remove("active");
+            searchBox.value = "";
+          }
+        }
+      });
+
+      // Hamburger menu toggle
+      const hamburgerMenu = document.querySelector("#hamburger-menu");
+      const navbarNav = document.querySelector(".navbar-nav");
+
+      hamburgerMenu.addEventListener("click", () => {
+        navbarNav.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !hamburgerMenu.contains(e.target) &&
+          !navbarNav.contains(e.target)
+        ) {
+          navbarNav.classList.remove("active");
+        }
+      });
+
+      // Language toggle functionality
+      const languageToggle = document.getElementById("languageToggle");
+      const languageToggleText = document.getElementById("languageToggleText");
+
+      if (languageToggle && languageToggleText) {
+        languageToggle.addEventListener("click", () => {
+          const currentLang = languageToggleText.textContent;
+          const newLang = currentLang === "ID" ? "SU" : "ID";
+          languageToggleText.textContent = newLang;
+
+          // Here you would typically call a language manager
+          if (typeof LanguageManager !== "undefined") {
+            LanguageManager.switchLanguage(newLang.toLowerCase());
+          }
+        });
+      }
+
+      function toggleDropdown(event) {
+        if (event) event.stopPropagation();
+        const dropdown = document.getElementById("dropdownMenu");
+        dropdown.classList.toggle("show");
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const userMenu = document.querySelector(".user-menu");
+        const dropdown = document.getElementById("dropdownMenu");
+
+        if (!userMenu.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+
+      function logout() {
+        if (confirm("Apakah Anda yakin ingin keluar?")) {
+          AuthManager.logout();
+          window.location.href = "index.html";
+        }
+      }
+    </script>
+  </body>
+</html>
+
